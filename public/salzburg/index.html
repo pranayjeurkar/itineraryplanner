@@ -1,0 +1,2027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Salzburg &amp; Hallstatt Christmas Travel Hub · Dec 22–23, 2026</title>
+  <style>
+    /* Design Tokens & Responsive Variables */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-muted: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --brand-blue: #1a73e8;
+      --brand-blue-dark: #1557b0;
+      --brand-blue-soft: #e8f0fe;
+      --festive-red: #b91c1c;
+      --festive-gold: #b45309;
+      --festive-gold-soft: #fef3c7;
+      --forest-green: #15803d;
+      --forest-soft: #dcfce7;
+      --rail-green: #16a34a;
+      --funicular-red: #dc2626;
+      --ferry-blue: #1d4ed8;
+      --bus-orange: #d97706;
+      --walk-slate: #475569;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Navigation Bar */
+    .site-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .navbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .site-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #15803d, #0f3d7a);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nav-pill {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .nav-pill:hover {
+      background: var(--bg-muted);
+      color: var(--text-primary);
+    }
+
+    .nav-pill.active {
+      background: var(--brand-blue-soft);
+      color: var(--brand-blue);
+      border-color: #bfdbfe;
+    }
+
+    .print-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .print-btn:hover {
+      background: var(--bg-muted);
+    }
+
+    /* Editorial Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #0f294a 0%, #154261 55%, #165b5c 100%);
+      color: #ffffff;
+      padding: 36px 20px 42px;
+      border-bottom: 4px solid #d97706;
+    }
+
+    .hero-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-bottom: 12px;
+    }
+
+    .hero-banner h1 {
+      font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: #e2e8f0;
+      max-width: 820px;
+      margin-bottom: 20px;
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .meta-chip {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-md);
+      padding: 9px 14px;
+      font-size: 0.84rem;
+    }
+
+    .meta-chip span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #bae6fd;
+      font-weight: 700;
+    }
+
+    .meta-chip strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Main Content Container */
+    .page-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border-subtle);
+    }
+
+    .section-heading h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .section-heading p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* Alert Callouts */
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .callout-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--forest-green);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .callout-box.warning {
+      border-left-color: var(--festive-red);
+      background: #fffafb;
+    }
+
+    .callout-box.gold {
+      border-left-color: var(--festive-gold);
+      background: #fffdf7;
+    }
+
+    .callout-box h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+
+    .callout-box p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* Transit Pass Cards */
+    .pass-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 14px;
+    }
+
+    .pass-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pass-day {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand-blue);
+    }
+
+    .pass-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 4px 0;
+    }
+
+    .pass-price {
+      display: inline-block;
+      background: var(--forest-soft);
+      color: var(--forest-green);
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .pass-desc {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* Interactive Map Workspace */
+    .map-workspace {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .map-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: #fafbfc;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-header h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    /* Collapsible Sequence Panel */
+    .collapsible-header {
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s ease;
+    }
+
+    .collapsible-header:hover {
+      background: #f1f5f9;
+    }
+
+    .collapse-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .collapse-toggle-btn:hover {
+      background: var(--bg-muted);
+      color: var(--text-primary);
+    }
+
+    .collapse-chevron {
+      display: inline-block;
+      transition: transform 0.2s ease;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+
+    .collapsible-header.is-collapsed .collapse-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .timeline-list.is-collapsed {
+      display: none;
+    }
+
+    .map-day-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .map-day-btn {
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .map-day-btn.active {
+      background: var(--brand-blue);
+      color: #ffffff;
+      border-color: var(--brand-blue);
+    }
+
+    .svg-container {
+      position: relative;
+      background: #eef4fa;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    svg#transit-svg-map {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 500px;
+      user-select: none;
+    }
+
+    .zoom-stack {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 10;
+    }
+
+    .zoom-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.96);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .zoom-btn:hover {
+      background: var(--bg-muted);
+    }
+
+    .live-hud {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.93);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+    }
+
+    .hud-badge {
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.76rem;
+      color: #ffffff;
+    }
+
+    .animator-controls {
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .action-btn {
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .action-btn:hover:not(:disabled) {
+      background: var(--bg-muted);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .action-btn.primary {
+      background: var(--brand-blue);
+      color: #ffffff;
+      border-color: var(--brand-blue);
+    }
+
+    .action-btn.primary:hover {
+      background: var(--brand-blue-dark);
+    }
+
+    .action-btn.speed.active {
+      background: var(--text-primary);
+      color: #ffffff;
+      border-color: var(--text-primary);
+    }
+
+    .map-legend {
+      padding: 10px 18px 14px;
+      background: #fafbfc;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 20px;
+      height: 4px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    /* Timeline Cards */
+    .timeline-list {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .timeline-item {
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: #ffffff;
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+
+    .timeline-item:hover {
+      border-color: #94a3b8;
+    }
+
+    .timeline-item.active-leg {
+      border-color: var(--brand-blue);
+      background: #f8fbff;
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.08);
+    }
+
+    .time-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .time-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--brand-blue);
+      background: var(--brand-blue-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .item-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .transit-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border-subtle);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 6px 0;
+    }
+
+    .mode-chip {
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 4px;
+    }
+
+    .item-notes {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .item-tip {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--festive-gold-soft);
+      border: 1px solid #fcd34d;
+      font-size: 0.8rem;
+      color: #78350f;
+      font-weight: 600;
+    }
+
+    /* Full Day Blocks */
+    .day-block {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .day-block.hidden-section {
+      display: none;
+    }
+
+    .day-header-card {
+      background: linear-gradient(90deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid var(--border-subtle);
+      border-left: 5px solid var(--forest-green);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .day-header-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .day-header-card p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* Checklist Section */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      padding: 16px 18px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .check-item:hover {
+      background: #f8fafc;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--brand-blue);
+      cursor: pointer;
+    }
+
+    .check-item.checked .check-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .check-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .check-sub {
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    /* Trip City Switcher Strip */
+    .city-strip {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 8px 20px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    .city-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .city-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .city-tab {
+      white-space: nowrap;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+      flex: 0 0 auto;
+      text-decoration: none;
+    }
+
+    .city-num {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--bg-muted);
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+
+    .city-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .city-tab.active {
+      background: var(--brand-blue);
+      border-color: var(--brand-blue);
+      color: #ffffff;
+    }
+
+    .city-tab.active .city-num {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .city-tab.soon {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .city-tab.soon:hover {
+      border-color: var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .city-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    .city-arrow:hover:not(:disabled) {
+      background: var(--bg-muted);
+    }
+
+    .city-arrow:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    /* City swipe toast (mobile / iPad) */
+    .city-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(8px);
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 90;
+      white-space: nowrap;
+    }
+
+    .city-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media print {
+      .site-navbar, .city-strip, .city-toast, .animator-controls, .zoom-stack, .map-day-switcher, .collapse-toggle-btn {
+        display: none !important;
+      }
+      .day-block.hidden-section {
+        display: flex !important;
+      }
+      .timeline-list.is-collapsed {
+        display: flex !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .card, .pass-card, .callout-box {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="site-navbar" aria-label="Primary Navigation">
+    <div class="navbar-inner">
+      <a href="#top" class="site-brand">
+        <div class="brand-icon">SZG</div>
+        <span class="brand-title">Salzburg &amp; Hallstatt Travel Hub</span>
+      </a>
+
+      <div class="nav-pills" role="tablist" aria-label="Itinerary Views">
+        <button type="button" class="nav-pill active" data-view="all">All Days (Dec 22–23)</button>
+        <button type="button" class="nav-pill" data-view="day4">Day 4 · Salzburg (Dec 22)</button>
+        <button type="button" class="nav-pill" data-view="day5">Day 5 · Hallstatt (Dec 23)</button>
+      </div>
+
+      <button type="button" class="print-btn" id="btn-print">&#128424; Print / Save PDF</button>
+    </div>
+
+    <!-- Trip City Switcher Strip -->
+    <div class="city-strip" role="navigation" aria-label="Trip cities">
+      <button type="button" class="city-arrow" id="city-prev" title="Previous city" aria-label="Previous city">&lsaquo;</button>
+      <div class="city-tabs" id="city-tabs">
+        <a class="city-tab" href="/itineraryplanner/munich/"><span class="city-num">1</span>Munich</a>
+        <a class="city-tab active" href="/itineraryplanner/salzburg/" aria-current="page"><span class="city-num">2</span>Salzburg</a>
+        <a class="city-tab soon" aria-disabled="true" tabindex="-1"><span class="city-num">3</span>Vienna</a>
+        <a class="city-tab soon" aria-disabled="true" tabindex="-1"><span class="city-num">4</span>Budapest</a>
+        <a class="city-tab soon" aria-disabled="true" tabindex="-1"><span class="city-num">5</span>Prague</a>
+      </div>
+      <button type="button" class="city-arrow" id="city-next" title="Next city" aria-label="Next city">&rsaquo;</button>
+    </div>
+  </nav>
+
+  <!-- Hero Header -->
+  <header class="hero-banner" id="top">
+    <div class="hero-inner">
+      <div class="hero-kicker">Dec 22 – Dec 23, 2026 · 2 Adults · Salzburg &amp; Hallstatt</div>
+      <h1>Salzburg &amp; Hallstatt Christmas Itinerary &amp; Transit Guide</h1>
+      <p class="hero-subtitle">
+        Complete plan for your <strong>Dec 22 morning train from Munich to Austria Trend Hotel Europa Salzburg</strong>, <strong>FREE Salzburg city rides</strong>, Old Town &amp; Christkindlmarkt, and your <strong>Dec 23 Hallstatt lake &amp; Skywalk excursion</strong>.
+      </p>
+      <div class="meta-chips">
+        <div class="meta-chip">
+          <span>Salzburg Hotel</span>
+          <strong>Austria Trend Hotel Europa Salzburg</strong>
+        </div>
+        <div class="meta-chip">
+          <span>Guest &amp; Room Type</span>
+          <strong>Pranay Jeurkar · Superior, 2 Twin, City View</strong>
+        </div>
+        <div class="meta-chip">
+          <span>Check-In / Check-Out</span>
+          <strong>Tue Dec 22 (5:00 PM) → Thu Dec 24 (12:00 PM)</strong>
+        </div>
+        <div class="meta-chip">
+          <span>Free City Ride Benefit</span>
+          <strong>Salzburg Guest Mobility Ticket (Ask Hotel!)</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-container">
+
+    <!-- Key Winter Guardrails -->
+    <section aria-label="Salzburg and Hallstatt Key Tips">
+      <div class="callout-grid">
+        <div class="callout-box">
+          <h3>FREE Salzburg Transit: Guest Mobility Ticket</h3>
+          <p>Every overnight guest in Salzburg gets the <strong>FREE Salzburg Verkehr Guest Mobility Ticket</strong> (digital wallet/PDF via your hotel for the &euro;0.50/night mobility tax). Request it at <strong>Austria Trend Europa Salzburg</strong> during your 12:00 PM bag drop—it covers all Salzburg trolleybuses (Obus), S-Bahn, and Bus 150 up to Strobl!</p>
+        </div>
+        <div class="callout-box gold">
+          <h3>5:00 PM Check-In? Drop Bags at Noon (2 Min from Train)</h3>
+          <p>Your morning train from Munich arrives at <strong>Salzburg Hbf at 11:46 AM</strong>. <strong>Austria Trend Hotel Europa Salzburg</strong> is directly across Rainerstraße (200m walk). Drop your suitcases at reception, explore Salzburg hands-free, and check into your room after <strong>5:00 PM</strong>.</p>
+        </div>
+        <div class="callout-box warning">
+          <h3>Hallstatt Winter Cutoffs (Wed Dec 23)</h3>
+          <p>The iconic <strong>MS Stefanie Lake Ferry</strong> is <strong>&euro;4 cash only</strong> per adult each way. For the <strong>Salzbergbahn Funicular / Skywalk / Salt Mine</strong>, ride up by <strong>2:00 PM</strong> (last Salt Mine tour 2:50 PM; funicular closes 4:30 PM; alpine sunset ~4:18 PM).</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Best Transit Pass Guide -->
+    <section aria-label="Best Transit Options">
+      <div class="section-heading">
+        <div>
+          <h2>Best Transit Options &amp; Free Rides (Dec 22–23 · 2 Adults)</h2>
+          <p>How to travel from Munich to Salzburg affordably on Dec 22, ride Salzburg city buses for free, and reach Hallstatt smoothly on Dec 23.</p>
+        </div>
+      </div>
+      <div class="pass-grid">
+        <div class="pass-card">
+          <div>
+            <div class="pass-day">Tue Dec 22 · Munich → Salzburg Hotel</div>
+            <div class="pass-name">Bayern-Ticket (2 Passengers, 2nd Class)</div>
+            <span class="pass-price">&euro;47.00 total for both adults</span>
+            <p class="pass-desc">Valid from <strong>09:00 AM</strong> weekdays in the DB Navigator App. Covers your morning Munich Tram/S-Bahn to München Hbf <strong>plus</strong> the direct <strong>09:55 AM BRB RE 5 train</strong> to Salzburg Hbf (arr. 11:46 AM). <em>Prefer leaving before 9 AM? Book advance ÖBB Railjet/WESTbahn (~&euro;15–&euro;25/p).</em></p>
+          </div>
+        </div>
+        <div class="pass-card">
+          <div>
+            <div class="pass-day">Tue Dec 22 – Thu Dec 24 · Salzburg City</div>
+            <div class="pass-name">Salzburg Guest Mobility Ticket (Hotel Perk)</div>
+            <span class="pass-price">FREE with hotel stay (&euro;0.50/night tax)</span>
+            <p class="pass-desc">Issued digitally by <strong>Austria Trend Hotel Europa Salzburg</strong>. Gives unlimited free city rides on Salzburg trolleybuses (Obus 1, 2, 3, 5, 6), local buses, S-Bahn, and regional buses across Salzburg state—no separate city bus tickets needed!</p>
+          </div>
+        </div>
+        <div class="pass-card">
+          <div>
+            <div class="pass-day">Wed Dec 23 · Hallstatt Day Trip</div>
+            <div class="pass-name">Guest Mobility Ticket + Upper Austria Add-On</div>
+            <span class="pass-price">~&euro;12–&euro;18/p RT + &euro;8 cash ferry</span>
+            <p class="pass-desc">Your free Guest Mobility Ticket covers <strong>Bus 150</strong> from Salzburg Hbf to the state border (Strobl). Buy only the Upper Austria add-on to <strong>Hallstatt Bahnhof</strong> (~&euro;6–&euro;9 each way in the ÖBB App), plus <strong>&euro;4 cash each way</strong> for the MS Stefanie lake ferry.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Route Map & Collapsible Transit Sequence -->
+    <section aria-label="Interactive Route Map and Animator">
+      <div class="section-heading">
+        <div>
+          <h2>Interactive Route Mapper &amp; Transit Animator</h2>
+          <p>Switch between Day 4 (Salzburg) and Day 5 (Hallstatt) to animate every train, free city bus, ferry, and funicular leg.</p>
+        </div>
+      </div>
+
+      <div class="map-workspace">
+        <!-- Left: Vector Map -->
+        <div class="card">
+          <div class="card-header">
+            <h3 id="map-title">Day 4 (Tue Dec 22): Munich → Austria Trend Europa → Salzburg Old Town</h3>
+            <div class="map-day-switcher">
+              <button type="button" class="map-day-btn active" data-mapday="salzburg">Day 4 · Salzburg</button>
+              <button type="button" class="map-day-btn" data-mapday="hallstatt">Day 5 · Hallstatt</button>
+            </div>
+          </div>
+
+          <div class="svg-container">
+            <div class="zoom-stack">
+              <button type="button" class="zoom-btn" id="btn-zoom-in" title="Zoom In">+</button>
+              <button type="button" class="zoom-btn" id="btn-zoom-out" title="Zoom Out">&minus;</button>
+              <button type="button" class="zoom-btn" id="btn-zoom-reset" title="Reset View" style="font-size:0.74rem;">Fit</button>
+            </div>
+
+            <svg id="transit-svg-map" viewBox="0 0 820 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Salzburg and Hallstatt Transit Map">
+              <defs>
+                <pattern id="map-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#dce6f2" stroke-width="1" />
+                </pattern>
+                <filter id="pin-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.22" />
+                </filter>
+              </defs>
+
+              <g id="map-viewport" transform="translate(0,0) scale(1)">
+                <rect x="-200" y="-200" width="1220" height="900" fill="#eef4fa" />
+                <rect x="-200" y="-200" width="1220" height="900" fill="url(#map-grid)" />
+
+                <!-- Background Layer 1: Salzburg Geography -->
+                <g id="bg-salzburg">
+                  <!-- Mirabell Gardens -->
+                  <rect x="335" y="162" width="76" height="44" rx="8" fill="#d5eedb" stroke="#86efac" stroke-width="1.5" />
+                  <text x="373" y="188" font-size="9" font-weight="800" fill="#166534" text-anchor="middle">MIRABELL</text>
+                  <!-- Mönchsberg & Festungsberg Hills -->
+                  <ellipse cx="385" cy="405" rx="115" ry="44" fill="#d5eedb" stroke="#b3dec0" stroke-width="1.5" />
+                  <text x="385" y="438" font-size="10" font-weight="800" fill="#166534" text-anchor="middle">FESTUNGSBERG &amp; MÖNCHSBERG</text>
+                  <!-- Kapuzinerberg -->
+                  <ellipse cx="585" cy="272" rx="72" ry="42" fill="#d5eedb" stroke="#b3dec0" stroke-width="1.5" />
+                  <text x="585" y="276" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">KAPUZINERBERG</text>
+                  <!-- Salzach River -->
+                  <path d="M 160 115 Q 295 215 425 275 Q 545 335 660 465" fill="none" stroke="#93c5fd" stroke-width="18" stroke-linecap="round" />
+                  <text x="498" y="346" font-size="10.5" font-weight="800" fill="#1d4ed8" transform="rotate(34 498 346)">SALZACH RIVER</text>
+                  <!-- Altstadt Zone -->
+                  <ellipse cx="410" cy="332" rx="82" ry="48" fill="rgba(255,255,255,0.64)" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6,4" />
+                  <text x="410" y="372" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="middle">SALZBURG OLD TOWN (UNESCO)</text>
+                </g>
+
+                <!-- Background Layer 2: Salzkammergut & Hallstatt Geography -->
+                <g id="bg-hallstatt" style="display:none;">
+                  <!-- Alpine Ridge Backdrop -->
+                  <path d="M 480 465 L 555 375 L 630 430 L 710 355 L 795 465 Z" fill="#e2e8f0" opacity="0.7" />
+                  <text x="665" y="445" font-size="10" font-weight="800" fill="#475569" text-anchor="middle">DACHSTEIN ALPS</text>
+                  <!-- Lake Fuschl -->
+                  <ellipse cx="268" cy="185" rx="34" ry="16" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1.5" transform="rotate(-15 268 185)" />
+                  <text x="268" y="212" font-size="9" font-weight="700" fill="#0369a1" text-anchor="middle">Fuschlsee</text>
+                  <!-- Lake Wolfgang -->
+                  <ellipse cx="385" cy="215" rx="58" ry="18" fill="#bae6fd" stroke="#7dd3fc" stroke-width="1.5" transform="rotate(14 385 215)" />
+                  <text x="385" y="246" font-size="9.5" font-weight="700" fill="#0369a1" text-anchor="middle">Wolfgangsee</text>
+                  <!-- Lake Hallstatt -->
+                  <path d="M 628 245 Q 672 288 662 365 Q 642 402 612 378 Q 598 318 628 245 Z" fill="#93c5fd" stroke="#3b82f6" stroke-width="1.8" />
+                  <text x="636" y="330" font-size="10" font-weight="800" fill="#1e3a8a" text-anchor="middle">LAKE HALLSTATT</text>
+                  <!-- State Border Line -->
+                  <path d="M 425 90 L 425 320" fill="none" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6,6" />
+                  <text x="418" y="106" font-size="9" font-weight="800" fill="#b45309" text-anchor="end">Salzburg (FREE Pass)</text>
+                  <text x="432" y="106" font-size="9" font-weight="800" fill="#b45309" text-anchor="start">Upper Austria</text>
+                </g>
+
+                <!-- Dynamic Active Route Polylines -->
+                <g id="active-routes-layer"></g>
+
+                <!-- Dynamic Stops & Labels -->
+                <g id="active-stops-layer"></g>
+
+                <!-- Animated Traveler Marker -->
+                <g id="traveler-marker" transform="translate(112, 78)" filter="url(#pin-shadow)">
+                  <circle cx="0" cy="0" r="14" fill="#16a34a" stroke="#ffffff" stroke-width="3" />
+                  <text id="traveler-badge" x="0" y="4" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle">RE 5</text>
+                </g>
+              </g>
+            </svg>
+
+            <div class="live-hud">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="hud-badge" id="hud-mode" style="background:#16a34a;">BRB RE 5</span>
+                <strong id="hud-title">09:55 – 11:46: Direct BRB RE 5 Train from Munich Hbf to Salzburg Hbf</strong>
+              </div>
+              <span id="hud-duration" style="color:#fde68a;font-weight:700;">1h 51m</span>
+            </div>
+          </div>
+
+          <div class="animator-controls">
+            <div class="btn-row">
+              <button type="button" class="action-btn primary" id="btn-play">&#9654; Play Route</button>
+              <button type="button" class="action-btn" id="btn-prev">&larr; Prev Leg</button>
+              <button type="button" class="action-btn" id="btn-next">Next Leg &rarr;</button>
+            </div>
+            <div class="btn-row">
+              <span style="font-size:0.78rem;font-weight:600;color:#64748b;">Speed:</span>
+              <button type="button" class="action-btn speed active" data-speed="1">1x</button>
+              <button type="button" class="action-btn speed" data-speed="2">2x</button>
+            </div>
+          </div>
+
+          <div class="map-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--rail-green);"></span>Regional Train / Free Obus</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--funicular-red);"></span>Fortress / Skywalk Funicular</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--ferry-blue);"></span>Lake Hallstatt Ferry</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--bus-orange);"></span>Regional Bus 150</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:repeating-linear-gradient(90deg, #475569 0 5px, transparent 5px 9px);"></span>Walk</span>
+          </div>
+        </div>
+
+        <!-- Right: Collapsible Transit Sequence -->
+        <div class="card" id="legs-panel-card">
+          <div class="card-header collapsible-header" id="legs-panel-header" role="button" tabindex="0" aria-expanded="true" aria-controls="map-legs-list">
+            <h3 id="legs-panel-title">Day 4 Salzburg Transit Sequence (Click to Animate)</h3>
+            <button type="button" class="collapse-toggle-btn" id="btn-toggle-legs" aria-expanded="true" aria-controls="map-legs-list">
+              <span id="toggle-legs-label">Collapse</span>
+              <span class="collapse-chevron" aria-hidden="true">&#9662;</span>
+            </button>
+          </div>
+          <div class="timeline-list" id="map-legs-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Day 4 Full Detailed Schedule -->
+    <section class="day-block" id="section-day4" aria-label="Day 4 Salzburg Schedule">
+      <div class="day-header-card">
+        <div>
+          <h3>Day 4 · Tuesday, December 22, 2026 — Munich → Salzburg Transit, Hotel Drop &amp; Old Town</h3>
+          <p>Morning train from Munich Hbf &rarr; 2-min walk to Austria Trend Hotel Europa Salzburg for luggage drop &amp; FREE city transit pass &rarr; Mirabell, Getreidegasse, Fortress &amp; Christkindlmarkt.</p>
+        </div>
+        <span class="pass-price">Train: &euro;47 Bayern-Ticket · Salzburg City: FREE</span>
+      </div>
+      <div class="timeline-list" style="padding:0;" id="full-day4-list"></div>
+    </section>
+
+    <!-- Day 5 Full Detailed Schedule -->
+    <section class="day-block" id="section-day5" aria-label="Day 5 Hallstatt Schedule">
+      <div class="day-header-card" style="border-left-color:#0369a1;">
+        <div>
+          <h3>Day 5 · Wednesday, December 23, 2026 — Hallstatt Lakeside Village, Ferry &amp; Skywalk</h3>
+          <p>Depart right outside your hotel via Scenic Bus 150 &rarr; ÖBB Train &rarr; MS Stefanie Lake Ferry (&euro;4 cash), explore Hallstatt &amp; World Heritage Skywalk, and return to Salzburg for dinner.</p>
+        </div>
+        <span class="pass-price">Free Pass to Strobl + &Ouml;BB + &euro;4 Cash Ferry</span>
+      </div>
+      <div class="timeline-list" style="padding:0;" id="full-day5-list"></div>
+    </section>
+
+    <!-- Interactive Checklist -->
+    <section class="card" aria-label="Salzburg and Hallstatt Checklist">
+      <div class="card-header">
+        <div>
+          <h3>Salzburg &amp; Hallstatt Prep Checklist</h3>
+          <p style="font-size:0.8rem;color:#64748b;">Saved automatically in your browser</p>
+        </div>
+        <button type="button" class="action-btn" id="btn-reset-checks">Reset Checklist</button>
+      </div>
+      <div class="checklist-grid" id="checklist-container"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // Map Landmarks for Salzburg (Day 4) and Hallstatt (Day 5)
+    const STOPS = {
+      // Salzburg Stops (Day 4)
+      muc_dep: { id: "muc_dep", name: "From Munich Hbf (09:55 AM)", sub: "BRB RE 5 Direct (1h 51m)", x: 112, y: 78, color: "#16a34a", pos: "right" },
+      szg_hbf: { id: "szg_hbf", name: "Salzburg Hbf", sub: "Arr. 11:46 AM · Bus Hub", x: 350, y: 86, color: "#16a34a", pos: "right" },
+      szg_hotel: { id: "szg_hotel", name: "Austria Trend Europa", sub: "Bag Drop + FREE Pass (Check-in 5 PM)", x: 382, y: 118, color: "#0f172a", pos: "right" },
+      mirabell: { id: "mirabell", name: "Mirabell Palace & Gardens", sub: "Free Obus 1/2/3 or 10-min Walk", x: 372, y: 184, color: "#15803d", pos: "left" },
+      getreidegasse: { id: "getreidegasse", name: "Getreidegasse & Mozart", sub: "Historic Lane & Lunch", x: 368, y: 292, color: "#b45309", pos: "left" },
+      domplatz: { id: "domplatz", name: "Domplatz Christkindlmarkt", sub: "Open till 8:30 PM · Cathedral", x: 446, y: 325, color: "#b91c1c", pos: "right" },
+      fortress: { id: "fortress", name: "Hohensalzburg Fortress", sub: "Funicular & Sunset Alpine Views", x: 392, y: 402, color: "#dc2626", pos: "right" },
+
+      // Hallstatt Stops (Day 5)
+      hall_szg: { id: "hall_szg", name: "Salzburg Hbf (Platform F)", sub: "08:15 AM Bus 150 (Outside Hotel)", x: 120, y: 155, color: "#0f172a", pos: "bottom" },
+      st_gilgen: { id: "st_gilgen", name: "St. Gilgen & Strobl", sub: "FREE Guest Pass ends at Strobl", x: 382, y: 188, color: "#d97706", pos: "top" },
+      bad_ischl: { id: "bad_ischl", name: "Bad Ischl Bahnhof", sub: "Transfer to ÖBB Train REX 70", x: 525, y: 192, color: "#16a34a", pos: "top" },
+      hall_bhf: { id: "hall_bhf", name: "Hallstatt Bahnhof", sub: "Board MS Stefanie Ferry (€4 Cash)", x: 668, y: 295, color: "#1d4ed8", pos: "right" },
+      hall_markt: { id: "hall_markt", name: "Hallstatt Markt & Viewpoint", sub: "Lakefront Square & Postcard Spot", x: 604, y: 312, color: "#b91c1c", pos: "left" },
+      hall_skywalk: { id: "hall_skywalk", name: "Salzbergbahn & Skywalk", sub: "Funicular by 2:00 PM · Salt Mine", x: 558, y: 372, color: "#dc2626", pos: "left" }
+    };
+
+    // Animated Map Route Legs
+    const MAP_ROUTES = {
+      salzburg: {
+        bg: "bg-salzburg",
+        title: "Day 4 (Tue Dec 22): Munich → Austria Trend Europa → Salzburg Old Town",
+        legs: [
+          {
+            time: "09:55 – 11:46",
+            title: "Direct BRB RE 5 Train: Munich Hbf → Salzburg Hbf",
+            mode: "BRB RE 5",
+            badge: "RE 5",
+            color: "#16a34a",
+            duration: "1h 51m",
+            transit: "Munich Hbf (09:55 AM) → Direct Regional Train to Salzburg Hbf (€47 Bayern-Ticket for 2)",
+            notes: "Leave your Munich hotel around 09:05 AM. Your €47 Bayern-Ticket (valid from 09:00 AM) covers both your Munich Tram/S-Bahn to Hbf AND this direct train to Salzburg.",
+            path: [[112, 78], [235, 82], [350, 86]],
+            stops: ["muc_dep", "szg_hbf"]
+          },
+          {
+            time: "11:50 – 12:15",
+            title: "2-Min Walk to Austria Trend Europa: Bag Drop & FREE Transit Pass",
+            mode: "Walk (2 min)",
+            badge: "WALK",
+            color: "#475569",
+            duration: "2 mins",
+            transit: "Cross Rainerstraße (200m) to Austria Trend Hotel Europa Salzburg (Rainerstraße 31)",
+            notes: "Room check-in is at 5:00 PM. Drop your suitcases at reception now and collect your FREE Salzburg Guest Mobility Ticket for unlimited city bus rides.",
+            path: [[350, 86], [382, 118]],
+            stops: ["szg_hbf", "szg_hotel"]
+          },
+          {
+            time: "12:15 – 14:30",
+            title: "Mirabell Gardens, Makartsteg Bridge & Getreidegasse Lunch",
+            mode: "Free Obus / Walk",
+            badge: "OBUS",
+            color: "#15803d",
+            duration: "~15 mins",
+            transit: "Free Obus 1/2/3/5/6 (or 10-min walk) to Mirabellplatz → Cross Salzach to Getreidegasse",
+            notes: "Enjoy Sound of Music views at Mirabell Gardens, cross the Makartsteg footbridge, pass Mozart's Birthplace (No. 9), and stop for Austrian lunch in Old Town.",
+            path: [[382, 118], [372, 184], [380, 245], [368, 292]],
+            stops: ["szg_hotel", "mirabell", "getreidegasse"]
+          },
+          {
+            time: "14:45 – 16:45",
+            title: "Hohensalzburg Fortress Funicular & Winter Sunset Views",
+            mode: "Funicular",
+            badge: "FORTRESS",
+            color: "#dc2626",
+            duration: "~15 mins",
+            transit: "Walk via Domplatz to Festungsgasse 4 → 1-min Fortress Funicular ascent",
+            notes: "Head up before the ~4:18 PM winter sunset for panoramic snow-capped alpine views over Salzburg's Baroque domes and the fortress Advent courtyard.",
+            path: [[368, 292], [446, 325], [392, 402]],
+            stops: ["getreidegasse", "domplatz", "fortress"]
+          },
+          {
+            time: "17:00 – 20:30",
+            title: "Salzburg Christkindlmarkt (Domplatz) & Free Bus to 5 PM+ Check-In",
+            mode: "Free Obus",
+            badge: "OBUS",
+            color: "#b91c1c",
+            duration: "~10 mins",
+            transit: "Domplatz & Residenzplatz Market (open till 8:30 PM) → Free Obus 3/5/6 to Salzburg Hbf",
+            notes: "Sip Glühwein under the Cathedral fairy lights, then take a 7-minute free Obus straight back to Austria Trend Europa to check into your Superior Twin City View room.",
+            path: [[392, 402], [446, 325], [405, 225], [382, 118]],
+            stops: ["fortress", "domplatz", "szg_hotel"]
+          }
+        ]
+      },
+      hallstatt: {
+        bg: "bg-hallstatt",
+        title: "Day 5 (Wed Dec 23): Salzburg → Bus 150 → Train → Hallstatt Ferry & Skywalk",
+        legs: [
+          {
+            time: "08:15 – 09:42",
+            title: "Scenic Regional Bus 150: Salzburg Hbf → Bad Ischl",
+            mode: "Bus 150",
+            badge: "BUS 150",
+            color: "#d97706",
+            duration: "1h 27m",
+            transit: "Board at Salzburg Hbf (Platform F, 2 min from hotel) → Past Lake Fuschl & Wolfgangsee",
+            notes: "FREE with your Guest Mobility Ticket up to Strobl (state border); pay only the short Upper Austria stretch (~€4–€5 to driver or in ÖBB App).",
+            path: [[120, 155], [268, 175], [382, 188], [525, 192]],
+            stops: ["hall_szg", "st_gilgen", "bad_ischl"]
+          },
+          {
+            time: "09:50 – 10:15",
+            title: "ÖBB Regional Train (REX 70 / R 70): Bad Ischl → Hallstatt Bahnhof",
+            mode: "ÖBB Train",
+            badge: "REX 70",
+            color: "#16a34a",
+            duration: "~22 mins",
+            transit: "Bad Ischl Bahnhof → Direct regional train south along the Traun Valley to Hallstatt Bahnhof",
+            notes: "Easy transfer at Bad Ischl Bahnhof. Hallstatt's tiny rail stop sits directly on the eastern shore across the lake from the village.",
+            path: [[525, 192], [608, 232], [668, 295]],
+            stops: ["bad_ischl", "hall_bhf"]
+          },
+          {
+            time: "10:18 – 10:28",
+            title: "MS Stefanie Lake Ferry across Lake Hallstatt (€4 Cash Only!)",
+            mode: "Lake Ferry",
+            badge: "FERRY",
+            color: "#1d4ed8",
+            duration: "~8 mins",
+            transit: "Hallstatt Bahnhof Pier → MS Stefanie boat timed to train arrival → Hallstatt Markt",
+            notes: "The classic fairytale approach to Hallstatt! Tickets (€4.00 per adult each way) are bought on board—CASH ONLY.",
+            path: [[668, 295], [638, 304], [604, 312]],
+            stops: ["hall_bhf", "hall_markt"]
+          },
+          {
+            time: "10:30 – 14:30",
+            title: "Postcard Viewpoint, Market Square & Salzbergbahn Skywalk / Salt Mine",
+            mode: "Walk + Funicular",
+            badge: "SKYWALK",
+            color: "#dc2626",
+            duration: "4 hrs",
+            transit: "Gosaumühlstraße Viewpoint → Market Square → Salzbergbahn Funicular (before 2:00 PM)",
+            notes: "Capture the postcard church spire view early, have lakeside lunch, and ride the Salzbergbahn funicular (€29 RT; €49 with Salt Mine) up to the World Heritage Skywalk.",
+            path: [[604, 312], [580, 345], [558, 372]],
+            stops: ["hall_markt", "hall_skywalk"]
+          },
+          {
+            time: "15:45 – 18:15",
+            title: "Return Ferry + ÖBB Train + Bus 150 Back to Salzburg Hbf",
+            mode: "Ferry + Rail + Bus",
+            badge: "RETURN",
+            color: "#16a34a",
+            duration: "~2h 20m",
+            transit: "Hallstatt Markt Ferry (15:45 or 16:45) → Train to Bad Ischl → Bus 150 to Salzburg Hbf",
+            notes: "Watch alpine dusk over Lake Hallstatt on the return boat, arriving right across from Austria Trend Hotel Europa Salzburg around 6:15–7:15 PM.",
+            path: [[558, 372], [604, 312], [668, 295], [525, 192], [382, 188], [120, 155]],
+            stops: ["hall_skywalk", "hall_markt", "hall_bhf", "bad_ischl", "hall_szg"]
+          }
+        ]
+      }
+    };
+
+    // Detailed Full-Page Schedules (Day 4 & Day 5 Only)
+    const FULL_SCHEDULES = {
+      day4: [
+        {
+          time: "08:45 – 09:35 AM",
+          title: "Depart Munich Hotel & Transit to München Hauptbahnhof",
+          mode: "Tram 16/17 or S-Bahn",
+          color: "#475569",
+          transit: "Check out in Munich → Tram 16/17 (Marsstraße) or S-Bahn (Donnersbergerbrücke) → München Hbf (~10 mins)",
+          notes: "Activate your €47 Bayern-Ticket (2 adults, valid from 09:00 AM on weekdays) in the DB Navigator App—it covers this short Munich transfer AND your cross-border train to Salzburg."
+        },
+        {
+          time: "09:55 – 11:46 AM",
+          title: "Direct Scenic Train: München Hbf → Salzburg Hbf",
+          mode: "BRB RE 5 (Direct)",
+          color: "#16a34a",
+          transit: "München Hbf (09:55 AM) → Direct BRB RE 5 via Rosenheim & Lake Chiemsee → Salzburg Hbf (11:46 AM)",
+          notes: "Zero transfers and gorgeous winter views of Lake Chiemsee and the Bavarian Alps. (Alternative if you prefer leaving before 9 AM: 08:16 AM ÖBB Railjet takes 1h 30m—book advance Sparschiene/WESTbahn tickets online)."
+        },
+        {
+          time: "11:50 – 12:15 PM",
+          title: "Transit to Hotel: 2-Min Walk to Austria Trend Europa (Bag Drop & FREE Pass)",
+          mode: "Walk (2 min)",
+          color: "#0f172a",
+          transit: "Exit Salzburg Hbf main doors → Cross Rainerstraße (200m) → Austria Trend Hotel Europa Salzburg (Rainerstraße 31)",
+          notes: "Your Superior, 2 Twin, City View room check-in is at 5:00 PM. Leave your luggage with reception right away and ask for your FREE Salzburg Guest Mobility Ticket (digital wallet/PDF) so all Salzburg city rides are free!",
+          tip: "Pro Tip: Email Austria Trend Hotel Europa Salzburg 2–3 days before arrival so they can send your Guest Mobility Ticket in advance."
+        },
+        {
+          time: "12:15 – 14:30 PM",
+          title: "Mirabell Gardens, Makartsteg Bridge & Getreidegasse Lunch",
+          mode: "Free Obus 1/2/3/5/6",
+          color: "#15803d",
+          transit: "Ride FREE Obus 2 stops (or walk 10 min) to Mirabellplatz → Cross Makartsteg Bridge into Old Town",
+          notes: "Stroll Mirabell Gardens for classic Sound of Music views of the fortress, walk historic Getreidegasse past Mozart's Birthplace (No. 9), and stop for Austrian lunch (St. Peter Stiftskulinarium, Bärenwirt, or Bosna Grill)."
+        },
+        {
+          time: "14:45 – 16:45 PM",
+          title: "Hohensalzburg Fortress (Festung) before Winter Sunset",
+          mode: "Fortress Funicular",
+          color: "#dc2626",
+          transit: "Walk via Domplatz to Festungsgasse 4 → 1-minute funicular ascent to Europe's largest preserved medieval fortress",
+          notes: "Go up by 3:00 PM for golden-hour views over Salzburg's Baroque spires and snow-dusted Alps before the ~4:18 PM winter sunset, plus the intimate Fortress Courtyard Advent Market."
+        },
+        {
+          time: "17:00 – 20:30 PM",
+          title: "Salzburg Christkindlmarkt (Domplatz), Hotel Check-In (5 PM+) & Dinner",
+          mode: "Free Obus 3/5/6",
+          color: "#b91c1c",
+          transit: "Descend to Domplatz & Residenzplatz Market (open till 8:30 PM) → Free Obus 3/5/6 back to Salzburg Hbf",
+          notes: "Enjoy Glühwein, roasted chestnuts, and choir music under Salzburg Cathedral. Whenever you're ready after 5:00 PM, hop on a 7-minute free Obus straight back to Austria Trend Europa to check in and relax with your City View!"
+        }
+      ],
+      day5: [
+        {
+          time: "08:15 – 09:42 AM",
+          title: "Scenic Bus 150 from Salzburg Hbf to Bad Ischl",
+          mode: "Regional Bus 150",
+          color: "#d97706",
+          transit: "Walk 2 min from Austria Trend Europa to Salzburg Hbf Platform F → Direct Bus 150 past Lake Fuschl & Wolfgangsee",
+          notes: "Sit on the right-hand side for lake views! Your FREE Salzburg Guest Mobility Ticket covers Bus 150 up to Strobl (state border); pay only the short Upper Austria add-on (~€4–€5 to driver or in ÖBB App)."
+        },
+        {
+          time: "09:50 – 10:28 AM",
+          title: "ÖBB Train (Bad Ischl → Hallstatt) & MS Stefanie Lake Ferry",
+          mode: "ÖBB Train + Ferry",
+          color: "#1d4ed8",
+          transit: "Bad Ischl Bahnhof → 22-min ÖBB REX 70/R 70 train to Hallstatt Bahnhof → 8-min MS Stefanie Ferry to Hallstatt Markt",
+          notes: "The lake ferry waits for every arriving train and delivers the classic storybook view of Hallstatt rising straight from the water.",
+          tip: "CASH ONLY: The MS Stefanie ferry costs €4.00 per adult each way—paid in Euro cash on board!"
+        },
+        {
+          time: "10:30 – 12:30 PM",
+          title: "Classic Postcard Viewpoint, Market Square & Bone House (Beinhaus)",
+          mode: "Village Walk",
+          color: "#475569",
+          transit: "Walk north along Gosaumühlstraße (10 min) to Aussichtspunkt Hallstatt → Return to Market Square",
+          notes: "Capture the iconic lakeside church spire photo before midday tour buses peak, wander Hallstatt's timber-framed Market Square, and visit St. Michael's Chapel Bone House (painted skulls, ~€2)."
+        },
+        {
+          time: "12:30 – 15:15 PM",
+          title: "Lakeside Lunch, Salzbergbahn Funicular & World Heritage Skywalk",
+          mode: "Salzbergbahn Funicular",
+          color: "#dc2626",
+          transit: "Walk 12 min south to Salzbergstraße 21 → Ride the Salzbergbahn Funicular up to the Skywalk",
+          notes: "Warm up with fresh trout or Austrian soup by the lake, then take the funicular (€29 round-trip for Skywalk views, or €49 combo with the 7,000-year-old Salt Mine).",
+          tip: "WINTER CUTOFF: The hiking trail up is closed in winter; board the funicular by 2:00 PM if doing the Salt Mine tour (last tour 2:50 PM; funicular closes 4:30 PM)."
+        },
+        {
+          time: "15:45 – 18:15 PM",
+          title: "Return Ferry, ÖBB Train & Bus 150 Back to Salzburg",
+          mode: "Ferry + Rail + Bus",
+          color: "#16a34a",
+          transit: "MS Stefanie Ferry (15:45 or 16:45) → ÖBB Train to Bad Ischl → Bus 150 back to Salzburg Hbf",
+          notes: "Arrive back right across from Austria Trend Hotel Europa Salzburg in the early evening—ideal for a cozy dinner in Salzburg (try Augustiner Bräustübl Mülln or Die Weisse). Note: Checkout is Thu Dec 24 at 12:00 PM."
+        }
+      ]
+    };
+
+    const CHECKLIST_ITEMS = [
+      { id: "chk_apps", title: "Download DB Navigator & ÖBB App", sub: "For €47 Bayern-Ticket (Tue Dec 22) & Bad Ischl–Hallstatt rail add-on" },
+      { id: "chk_szg_pass", title: "Email Austria Trend Europa Salzburg for FREE Guest Mobility Ticket", sub: "Request digital pass ahead of Dec 22 & confirm 12:00 PM luggage drop" },
+      { id: "chk_bayern_tix", title: "Book €47 Bayern-Ticket (2 Adults) for Tue Dec 22", sub: "Valid from 09:00 AM for Munich transit + 09:55 AM BRB RE 5 to Salzburg" },
+      { id: "chk_hallstatt_cash", title: "Carry €20+ Euro Cash for Hallstatt Ferry & Markets", sub: "MS Stefanie Lake Ferry (€4/person each way) is CASH ONLY" },
+      { id: "chk_hallstatt_mine", title: "Decide on Hallstatt Skywalk / Salt Mine Tickets (Wed Dec 23)", sub: "Funicular €29 RT (Skywalk) or €49 with Salt Mine (ascend by 2:00 PM)" },
+      { id: "chk_layers", title: "Pack Thermal Layers, Gloves & Waterproof Walking Shoes", sub: "December highs ~0°C to 4°C in Salzburg & Hallstatt; sunset ~4:18 PM" }
+    ];
+
+    // Interactive State
+    let currentMapDay = "salzburg";
+    let activeLegIdx = 0;
+    let isPlaying = false;
+    let speedMultiplier = 1;
+    let legProgress = 0;
+    let rafId = null;
+    let lastTime = 0;
+    let mapZoom = 1;
+
+    // Render Full Editorial Schedules
+    function renderFullSchedules() {
+      ["day4", "day5"].forEach(key => {
+        const container = document.getElementById(`full-${key}-list`);
+        if (!container) return;
+        container.innerHTML = "";
+        FULL_SCHEDULES[key].forEach(item => {
+          const el = document.createElement("div");
+          el.className = "timeline-item";
+          el.style.cursor = "default";
+          el.innerHTML = `
+            <div class="time-row">
+              <span class="time-badge">${item.time}</span>
+              <span class="mode-chip" style="background:${item.color};">${item.mode}</span>
+            </div>
+            <div class="item-title">${item.title}</div>
+            <div class="transit-strip">${item.transit}</div>
+            <p class="item-notes">${item.notes}</p>
+            ${item.tip ? `<div class="item-tip">${item.tip}</div>` : ""}
+          `;
+          container.appendChild(el);
+        });
+      });
+    }
+
+    // Render Collapsible Map Sequence Sidebar
+    function renderMapLegs() {
+      const routeData = MAP_ROUTES[currentMapDay];
+      document.getElementById("map-title").textContent = routeData.title;
+      document.getElementById("legs-panel-title").textContent =
+        currentMapDay === "salzburg"
+          ? "Day 4 Salzburg Transit Sequence (Click to Animate)"
+          : "Day 5 Hallstatt Excursion Sequence (Click to Animate)";
+
+      const listEl = document.getElementById("map-legs-list");
+      listEl.innerHTML = "";
+
+      routeData.legs.forEach((leg, idx) => {
+        const card = document.createElement("div");
+        card.className = `timeline-item ${idx === activeLegIdx ? "active-leg" : ""}`;
+        card.innerHTML = `
+          <div class="time-row">
+            <span class="time-badge">${leg.time}</span>
+            <span style="font-size:0.78rem;font-weight:700;color:#475569;">${leg.duration}</span>
+          </div>
+          <div class="item-title">${idx + 1}. ${leg.title}</div>
+          <div class="transit-strip">
+            <span class="mode-chip" style="background:${leg.color};">${leg.badge}</span>
+            <span>${leg.transit}</span>
+          </div>
+          <p class="item-notes">${leg.notes}</p>
+        `;
+        card.addEventListener("click", () => {
+          stopAnim();
+          activeLegIdx = idx;
+          legProgress = 0;
+          renderMapLegs();
+          renderSvgMap();
+        });
+        listEl.appendChild(card);
+      });
+
+      document.getElementById("btn-prev").disabled = activeLegIdx === 0;
+      document.getElementById("btn-next").disabled = activeLegIdx === routeData.legs.length - 1;
+    }
+
+    // Render Inline SVG Map
+    function renderSvgMap() {
+      const routeData = MAP_ROUTES[currentMapDay];
+      ["bg-salzburg", "bg-hallstatt"].forEach(bgId => {
+        const el = document.getElementById(bgId);
+        if (el) el.style.display = (bgId === routeData.bg) ? "" : "none";
+      });
+
+      const routesLayer = document.getElementById("active-routes-layer");
+      const stopsLayer = document.getElementById("active-stops-layer");
+      routesLayer.innerHTML = "";
+      stopsLayer.innerHTML = "";
+
+      routeData.legs.forEach((leg, idx) => {
+        if (leg.path.length < 2) return;
+        const pts = leg.path.map(p => p.join(",")).join(" ");
+        const isCurrent = idx === activeLegIdx;
+
+        const casing = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        casing.setAttribute("points", pts);
+        casing.setAttribute("fill", "none");
+        casing.setAttribute("stroke", "#ffffff");
+        casing.setAttribute("stroke-width", isCurrent ? "8.5" : "5.5");
+        casing.setAttribute("stroke-linecap", "round");
+        casing.setAttribute("stroke-linejoin", "round");
+        routesLayer.appendChild(casing);
+
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        line.setAttribute("points", pts);
+        line.setAttribute("fill", "none");
+        line.setAttribute("stroke", leg.color);
+        line.setAttribute("stroke-width", isCurrent ? "5" : "3.2");
+        line.setAttribute("stroke-linecap", "round");
+        line.setAttribute("stroke-linejoin", "round");
+        line.setAttribute("opacity", isCurrent ? "1" : "0.42");
+        if (leg.badge === "WALK") {
+          line.setAttribute("stroke-dasharray", "7,6");
+        }
+        routesLayer.appendChild(line);
+      });
+
+      const stopIds = new Set();
+      routeData.legs.forEach(l => l.stops.forEach(s => stopIds.add(s)));
+
+      stopIds.forEach(id => {
+        const st = STOPS[id];
+        if (!st) return;
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+
+        const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        dot.setAttribute("cx", st.x);
+        dot.setAttribute("cy", st.y);
+        dot.setAttribute("r", (id === "szg_hotel" || id === "hall_szg") ? "8.5" : "7");
+        dot.setAttribute("fill", st.color);
+        dot.setAttribute("stroke", "#ffffff");
+        dot.setAttribute("stroke-width", "2.5");
+        dot.setAttribute("filter", "url(#pin-shadow)");
+        g.appendChild(dot);
+
+        let tx = st.x;
+        let ty = st.y - 13;
+        let anchor = "middle";
+        if (st.pos === "right") { tx = st.x + 12; ty = st.y - 2; anchor = "start"; }
+        else if (st.pos === "left") { tx = st.x - 12; ty = st.y - 2; anchor = "end"; }
+        else if (st.pos === "bottom") { tx = st.x; ty = st.y + 19; anchor = "middle"; }
+
+        const title = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        title.setAttribute("x", tx);
+        title.setAttribute("y", ty);
+        title.setAttribute("text-anchor", anchor);
+        title.setAttribute("font-size", "11");
+        title.setAttribute("font-weight", "800");
+        title.setAttribute("fill", "#0f172a");
+        title.setAttribute("paint-order", "stroke");
+        title.setAttribute("stroke", "#ffffff");
+        title.setAttribute("stroke-width", "3.5");
+        title.textContent = st.name;
+        g.appendChild(title);
+
+        const sub = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        sub.setAttribute("x", tx);
+        sub.setAttribute("y", ty + 12);
+        sub.setAttribute("text-anchor", anchor);
+        sub.setAttribute("font-size", "9.2");
+        sub.setAttribute("font-weight", "600");
+        sub.setAttribute("fill", "#475569");
+        sub.setAttribute("paint-order", "stroke");
+        sub.setAttribute("stroke", "#ffffff");
+        sub.setAttribute("stroke-width", "3");
+        sub.textContent = st.sub;
+        g.appendChild(sub);
+
+        stopsLayer.appendChild(g);
+      });
+
+      updateTravelerMarker();
+    }
+
+    // Path Interpolation for Smooth Marker Animation
+    function interpolatePath(path, t) {
+      if (!path || path.length === 0) return [350, 86];
+      if (path.length === 1 || t <= 0) return path[0];
+      if (t >= 1) return path[path.length - 1];
+
+      let total = 0;
+      const lens = [];
+      for (let i = 0; i < path.length - 1; i++) {
+        const d = Math.hypot(path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1]);
+        lens.push(d);
+        total += d;
+      }
+      if (total === 0) return path[0];
+
+      let target = t * total;
+      for (let i = 0; i < lens.length; i++) {
+        if (target <= lens[i] || i === lens.length - 1) {
+          const st = lens[i] === 0 ? 0 : target / lens[i];
+          return [
+            path[i][0] + (path[i + 1][0] - path[i][0]) * st,
+            path[i][1] + (path[i + 1][1] - path[i][1]) * st
+          ];
+        }
+        target -= lens[i];
+      }
+      return path[path.length - 1];
+    }
+
+    function updateTravelerMarker() {
+      const leg = MAP_ROUTES[currentMapDay].legs[activeLegIdx];
+      const hudMode = document.getElementById("hud-mode");
+      hudMode.textContent = leg.mode;
+      hudMode.style.background = leg.color;
+      document.getElementById("hud-title").textContent = `${leg.time}: ${leg.title}`;
+      document.getElementById("hud-duration").textContent = leg.duration;
+
+      const [x, y] = interpolatePath(leg.path, legProgress);
+      const marker = document.getElementById("traveler-marker");
+      marker.setAttribute("transform", `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
+      marker.querySelector("circle").setAttribute("fill", leg.color);
+      document.getElementById("traveler-badge").textContent = leg.badge.length > 5 ? "GO" : leg.badge;
+    }
+
+    function animateStep(ts) {
+      if (!isPlaying) return;
+      if (!lastTime) lastTime = ts;
+      const dt = (ts - lastTime) / 1000;
+      lastTime = ts;
+
+      const legs = MAP_ROUTES[currentMapDay].legs;
+      legProgress += (dt * speedMultiplier) / 2.5;
+
+      if (legProgress >= 1) {
+        if (activeLegIdx < legs.length - 1) {
+          activeLegIdx++;
+          legProgress = 0;
+          renderMapLegs();
+          renderSvgMap();
+        } else {
+          legProgress = 1;
+          updateTravelerMarker();
+          stopAnim();
+          return;
+        }
+      } else {
+        updateTravelerMarker();
+      }
+      rafId = requestAnimationFrame(animateStep);
+    }
+
+    function startAnim() {
+      const legs = MAP_ROUTES[currentMapDay].legs;
+      if (activeLegIdx === legs.length - 1 && legProgress >= 1) {
+        activeLegIdx = 0;
+        legProgress = 0;
+        renderMapLegs();
+        renderSvgMap();
+      }
+      isPlaying = true;
+      lastTime = 0;
+      document.getElementById("btn-play").innerHTML = "&#10074;&#10074; Pause";
+      rafId = requestAnimationFrame(animateStep);
+    }
+
+    function stopAnim() {
+      isPlaying = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      document.getElementById("btn-play").innerHTML = "&#9654; Play Route";
+    }
+
+    // Playback & Map Switcher Controls
+    document.getElementById("btn-play").addEventListener("click", () => {
+      if (isPlaying) stopAnim();
+      else startAnim();
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      stopAnim();
+      if (activeLegIdx > 0) {
+        activeLegIdx--;
+        legProgress = 0;
+        renderMapLegs();
+        renderSvgMap();
+      }
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      stopAnim();
+      const legs = MAP_ROUTES[currentMapDay].legs;
+      if (activeLegIdx < legs.length - 1) {
+        activeLegIdx++;
+        legProgress = 0;
+        renderMapLegs();
+        renderSvgMap();
+      }
+    });
+
+    document.querySelectorAll(".action-btn.speed").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".action-btn.speed").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        speedMultiplier = Number(btn.dataset.speed) || 1;
+      });
+    });
+
+    document.querySelectorAll(".map-day-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".map-day-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        stopAnim();
+        currentMapDay = btn.dataset.mapday;
+        activeLegIdx = 0;
+        legProgress = 0;
+        renderMapLegs();
+        renderSvgMap();
+      });
+    });
+
+    // Top Navigation Filtering
+    document.querySelectorAll(".nav-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".nav-pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        const view = pill.dataset.view;
+
+        ["day4", "day5"].forEach(dayKey => {
+          const sec = document.getElementById(`section-${dayKey}`);
+          if (sec) sec.classList.toggle("hidden-section", view !== "all" && view !== dayKey);
+        });
+
+        const viewToMap = { day4: "salzburg", day5: "hallstatt" };
+        if (viewToMap[view]) {
+          const targetMap = viewToMap[view];
+          stopAnim();
+          currentMapDay = targetMap;
+          activeLegIdx = 0;
+          legProgress = 0;
+          document.querySelectorAll(".map-day-btn").forEach(b => {
+            b.classList.toggle("active", b.dataset.mapday === targetMap);
+          });
+          renderMapLegs();
+          renderSvgMap();
+        }
+      });
+    });
+
+    // Map Zoom Controls
+    function applyMapZoom() {
+      const vp = document.getElementById("map-viewport");
+      const cx = 420;
+      const cy = 240;
+      const tx = cx * (1 - mapZoom);
+      const ty = cy * (1 - mapZoom);
+      vp.setAttribute("transform", `translate(${tx.toFixed(1)}, ${ty.toFixed(1)}) scale(${mapZoom})`);
+    }
+
+    document.getElementById("btn-zoom-in").addEventListener("click", () => {
+      mapZoom = Math.min(1.8, +(mapZoom + 0.2).toFixed(1));
+      applyMapZoom();
+    });
+
+    document.getElementById("btn-zoom-out").addEventListener("click", () => {
+      mapZoom = Math.max(0.8, +(mapZoom - 0.2).toFixed(1));
+      applyMapZoom();
+    });
+
+    document.getElementById("btn-zoom-reset").addEventListener("click", () => {
+      mapZoom = 1;
+      applyMapZoom();
+    });
+
+    // Collapsible Transit Sequence Panel
+    const legsPanelHeader = document.getElementById("legs-panel-header");
+    const btnToggleLegs = document.getElementById("btn-toggle-legs");
+    const toggleLegsLabel = document.getElementById("toggle-legs-label");
+    const mapLegsList = document.getElementById("map-legs-list");
+
+    function toggleLegsPanel() {
+      const isCollapsed = mapLegsList.classList.toggle("is-collapsed");
+      legsPanelHeader.classList.toggle("is-collapsed", isCollapsed);
+      const expanded = String(!isCollapsed);
+      legsPanelHeader.setAttribute("aria-expanded", expanded);
+      btnToggleLegs.setAttribute("aria-expanded", expanded);
+      toggleLegsLabel.textContent = isCollapsed ? "Expand" : "Collapse";
+    }
+
+    legsPanelHeader.addEventListener("click", (e) => {
+      if (e.target.closest("#btn-toggle-legs")) return;
+      toggleLegsPanel();
+    });
+
+    btnToggleLegs.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleLegsPanel();
+    });
+
+    legsPanelHeader.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleLegsPanel();
+      }
+    });
+
+    // Print / Save PDF
+    document.getElementById("btn-print").addEventListener("click", () => {
+      window.print();
+    });
+
+    // LocalStorage Checklist
+    const STORAGE_KEY = "salzburg_hallstatt_dec2026_checklist_v1";
+    function renderChecklist() {
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch (e) {
+        saved = {};
+      }
+
+      const container = document.getElementById("checklist-container");
+      container.innerHTML = "";
+
+      CHECKLIST_ITEMS.forEach(item => {
+        const isChecked = Boolean(saved[item.id]);
+        const label = document.createElement("label");
+        label.className = `check-item ${isChecked ? "checked" : ""}`;
+        label.innerHTML = `
+          <input type="checkbox" ${isChecked ? "checked" : ""} />
+          <span class="check-text">
+            <span class="check-title">${item.title}</span>
+            <span class="check-sub">${item.sub}</span>
+          </span>
+        `;
+        const cb = label.querySelector("input");
+        cb.addEventListener("change", () => {
+          saved[item.id] = cb.checked;
+          label.classList.toggle("checked", cb.checked);
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+          } catch (e) {}
+        });
+        container.appendChild(label);
+      });
+    }
+
+    document.getElementById("btn-reset-checks").addEventListener("click", () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      renderChecklist();
+    });
+
+    // Trip City Switcher (strip + arrows + keyboard + swipe on touch devices)
+    const TRIP_CITIES = [
+      { slug: "munich", name: "Munich", live: true },
+      { slug: "salzburg", name: "Salzburg", live: true },
+      { slug: "vienna", name: "Vienna", live: false },
+      { slug: "budapest", name: "Budapest", live: false },
+      { slug: "prague", name: "Prague", live: false }
+    ];
+    const CURRENT_CITY = "salzburg";
+    const TRIP_BASE = "/itineraryplanner/";
+
+    const liveCities = TRIP_CITIES.filter(c => c.live);
+    const currentIdx = liveCities.findIndex(c => c.slug === CURRENT_CITY);
+
+    const cityPrevBtn = document.getElementById("city-prev");
+    const cityNextBtn = document.getElementById("city-next");
+
+    function updateCityArrows() {
+      cityPrevBtn.disabled = currentIdx <= 0;
+      cityNextBtn.disabled = currentIdx >= liveCities.length - 1;
+    }
+    updateCityArrows();
+
+    function goToCity(slug) {
+      window.location.href = TRIP_BASE + slug + "/";
+    }
+
+    cityPrevBtn.addEventListener("click", () => {
+      if (currentIdx > 0) goToCity(liveCities[currentIdx - 1].slug);
+    });
+    cityNextBtn.addEventListener("click", () => {
+      if (currentIdx < liveCities.length - 1) goToCity(liveCities[currentIdx + 1].slug);
+    });
+
+    // Keyboard: left/right arrows switch city (ignored while typing or on form controls)
+    document.addEventListener("keydown", (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+      if (e.key === "ArrowLeft" && currentIdx > 0) {
+        goToCity(liveCities[currentIdx - 1].slug);
+      } else if (e.key === "ArrowRight" && currentIdx < liveCities.length - 1) {
+        goToCity(liveCities[currentIdx + 1].slug);
+      }
+    });
+
+    // Horizontal swipe navigation between cities (touch devices only)
+    const swipeToast = document.createElement("div");
+    swipeToast.className = "city-toast";
+    document.body.appendChild(swipeToast);
+    let toastTimer = null;
+    function showCityToast(text) {
+      swipeToast.textContent = text;
+      swipeToast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => swipeToast.classList.remove("show"), 1100);
+    }
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchStartT = 0;
+    let swipeHandled = false;
+
+    document.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) { swipeHandled = true; return; }
+      const t = e.target;
+      swipeHandled = Boolean(t.closest(".svg-container, .map-legs-list, button, a, input, select, textarea, label, .nav-pills, .city-tabs"));
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchStartT = Date.now();
+    }, { passive: true });
+
+    document.addEventListener("touchend", (e) => {
+      if (swipeHandled) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      const dt = Date.now() - touchStartT;
+      const absX = Math.abs(dx);
+      if (dt < 650 && absX >= 70 && absX > Math.abs(dy) * 1.6) {
+        if (dx < 0 && currentIdx < liveCities.length - 1) {
+          showCityToast("→ " + liveCities[currentIdx + 1].name);
+          goToCity(liveCities[currentIdx + 1].slug);
+        } else if (dx > 0 && currentIdx > 0) {
+          showCityToast("← " + liveCities[currentIdx - 1].name);
+          goToCity(liveCities[currentIdx - 1].slug);
+        } else {
+          showCityToast(dx < 0 ? "Last city" : "First city");
+        }
+      }
+    }, { passive: true });
+
+    // Initialize Page on Window Load
+    window.onload = function () {
+      renderFullSchedules();
+      renderMapLegs();
+      renderSvgMap();
+      renderChecklist();
+    };
+  </script>
+</body>
+</html>

@@ -767,8 +767,138 @@
       display: block;
     }
 
+    /* Trip City Switcher Strip */
+    .city-strip {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 8px 20px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    .city-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .city-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .city-tab {
+      white-space: nowrap;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+      flex: 0 0 auto;
+      text-decoration: none;
+    }
+
+    .city-num {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--bg-muted);
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+
+    .city-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .city-tab.active {
+      background: var(--brand-blue);
+      border-color: var(--brand-blue);
+      color: #ffffff;
+    }
+
+    .city-tab.active .city-num {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .city-tab.soon {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .city-tab.soon:hover {
+      border-color: var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .city-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    .city-arrow:hover:not(:disabled) {
+      background: var(--bg-muted);
+    }
+
+    .city-arrow:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    /* City swipe toast (mobile / iPad) */
+    .city-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(8px);
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 90;
+      white-space: nowrap;
+    }
+
+    .city-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
     @media print {
-      .site-navbar, .animator-controls, .zoom-stack, .map-day-switcher, .collapse-toggle-btn {
+      .site-navbar, .city-strip, .city-toast, .animator-controls, .zoom-stack, .map-day-switcher, .collapse-toggle-btn {
         display: none !important;
       }
       .day-block.hidden-section {
@@ -806,6 +936,19 @@
       </div>
 
       <button type="button" class="print-btn" id="btn-print">&#128424; Print / Save PDF</button>
+    </div>
+
+    <!-- Trip City Switcher Strip -->
+    <div class="city-strip" role="navigation" aria-label="Trip cities">
+      <button type="button" class="city-arrow" id="city-prev" title="Previous city" aria-label="Previous city">&lsaquo;</button>
+      <div class="city-tabs" id="city-tabs">
+        <a class="city-tab active" href="/itineraryplanner/munich/" aria-current="page"><span class="city-num">1</span>Munich</a>
+        <a class="city-tab" href="/itineraryplanner/salzburg/"><span class="city-num">2</span>Salzburg</a>
+        <a class="city-tab soon" aria-disabled="true" tabindex="-1"><span class="city-num">3</span>Vienna</a>
+        <a class="city-tab soon" aria-disabled="true" tabindex="-1"><span class="city-num">4</span>Budapest</a>
+        <a class="city-tab soon" aria-disabled="true" tabindex="-1"><span class="city-num">5</span>Prague</a>
+      </div>
+      <button type="button" class="city-arrow" id="city-next" title="Next city" aria-label="Next city">&rsaquo;</button>
     </div>
   </nav>
 
@@ -1780,6 +1923,97 @@
       } catch (e) {}
       renderChecklist();
     });
+
+    // Trip City Switcher (strip + arrows + keyboard + swipe on touch devices)
+    const TRIP_CITIES = [
+      { slug: "munich", name: "Munich", live: true },
+      { slug: "salzburg", name: "Salzburg", live: true },
+      { slug: "vienna", name: "Vienna", live: false },
+      { slug: "budapest", name: "Budapest", live: false },
+      { slug: "prague", name: "Prague", live: false }
+    ];
+    const CURRENT_CITY = "munich";
+    const TRIP_BASE = "/itineraryplanner/";
+
+    const liveCities = TRIP_CITIES.filter(c => c.live);
+    const currentIdx = liveCities.findIndex(c => c.slug === CURRENT_CITY);
+
+    const cityPrevBtn = document.getElementById("city-prev");
+    const cityNextBtn = document.getElementById("city-next");
+
+    function updateCityArrows() {
+      cityPrevBtn.disabled = currentIdx <= 0;
+      cityNextBtn.disabled = currentIdx >= liveCities.length - 1;
+    }
+    updateCityArrows();
+
+    function goToCity(slug) {
+      window.location.href = TRIP_BASE + slug + "/";
+    }
+
+    cityPrevBtn.addEventListener("click", () => {
+      if (currentIdx > 0) goToCity(liveCities[currentIdx - 1].slug);
+    });
+    cityNextBtn.addEventListener("click", () => {
+      if (currentIdx < liveCities.length - 1) goToCity(liveCities[currentIdx + 1].slug);
+    });
+
+    // Keyboard: left/right arrows switch city (ignored while typing or on form controls)
+    document.addEventListener("keydown", (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+      if (e.key === "ArrowLeft" && currentIdx > 0) {
+        goToCity(liveCities[currentIdx - 1].slug);
+      } else if (e.key === "ArrowRight" && currentIdx < liveCities.length - 1) {
+        goToCity(liveCities[currentIdx + 1].slug);
+      }
+    });
+
+    // Horizontal swipe navigation between cities (touch devices only)
+    const swipeToast = document.createElement("div");
+    swipeToast.className = "city-toast";
+    document.body.appendChild(swipeToast);
+    let toastTimer = null;
+    function showCityToast(text) {
+      swipeToast.textContent = text;
+      swipeToast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => swipeToast.classList.remove("show"), 1100);
+    }
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchStartT = 0;
+    let swipeHandled = false;
+
+    document.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) { swipeHandled = true; return; }
+      const t = e.target;
+      swipeHandled = Boolean(t.closest(".svg-container, .map-legs-list, button, a, input, select, textarea, label, .nav-pills, .city-tabs"));
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchStartT = Date.now();
+    }, { passive: true });
+
+    document.addEventListener("touchend", (e) => {
+      if (swipeHandled) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      const dt = Date.now() - touchStartT;
+      const absX = Math.abs(dx);
+      if (dt < 650 && absX >= 70 && absX > Math.abs(dy) * 1.6) {
+        if (dx < 0 && currentIdx < liveCities.length - 1) {
+          showCityToast("→ " + liveCities[currentIdx + 1].name);
+          goToCity(liveCities[currentIdx + 1].slug);
+        } else if (dx > 0 && currentIdx > 0) {
+          showCityToast("← " + liveCities[currentIdx - 1].name);
+          goToCity(liveCities[currentIdx - 1].slug);
+        } else {
+          showCityToast(dx < 0 ? "Last city" : "First city");
+        }
+      }
+    }, { passive: true });
 
     // Initialize Page
     renderFullSchedules();
