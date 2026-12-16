@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Munich Christmas Travel Hub · Dec 19–22, 2026</title>
+  <style>
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-muted: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --brand-blue: #1a73e8;
+      --brand-blue-dark: #1557b0;
+      --brand-blue-soft: #e8f0fe;
+      --bavaria-sky: #0284c7;
+      --festive-red: #b91c1c;
+      --festive-gold: #b45309;
+      --festive-gold-soft: #fef3c7;
+      --forest-green: #15803d;
+      --forest-soft: #dcfce7;
+      --sbahn-green: #16a34a;
+      --tram-red: #dc2626;
+      --ubahn-blue: #1d4ed8;
+      --bus-orange: #d97706;
+      --walk-slate: #475569;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Google Site Top Navigation Bar */
+    .site-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .navbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .site-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--brand-blue), #0f3d7a);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nav-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .nav-pill:hover {
+      background: var(--bg-muted);
+      color: var(--text-primary);
+    }
+
+    .nav-pill.active {
+      background: var(--brand-blue-soft);
+      color: var(--brand-blue);
+      border-color: #bfdbfe;
+    }
+
+    .print-btn {
+      padding: 7px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .print-btn:hover {
+      background: var(--bg-muted);
+    }
+
+    /* Editorial Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #0f294a 0%, #173f6e 55%, #1e4e79 100%);
+      color: #ffffff;
+      padding: 36px 20px 42px;
+      border-bottom: 4px solid #d97706;
+    }
+
+    .hero-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-bottom: 12px;
+    }
+
+    .hero-banner h1 {
+      font-size: clamp(1.65rem, 3.2vw, 2.45rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: #e2e8f0;
+      max-width: 780px;
+      margin-bottom: 20px;
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .meta-chip {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-md);
+      padding: 9px 14px;
+      font-size: 0.84rem;
+    }
+
+    .meta-chip span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #bae6fd;
+      font-weight: 700;
+    }
+
+    .meta-chip strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Main Content Container */
+    .page-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    /* Section Header */
+    .section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border-subtle);
+    }
+
+    .section-heading h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .section-heading p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* Alert Callouts */
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .callout-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--brand-blue);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .callout-box.warning {
+      border-left-color: var(--festive-red);
+      background: #fffafb;
+    }
+
+    .callout-box.gold {
+      border-left-color: var(--festive-gold);
+      background: #fffdf7;
+    }
+
+    .callout-box h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+
+    .callout-box p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* MVV Pass Guide Cards */
+    .pass-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 14px;
+    }
+
+    .pass-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pass-day {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand-blue);
+    }
+
+    .pass-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 4px 0;
+    }
+
+    .pass-price {
+      display: inline-block;
+      background: var(--forest-soft);
+      color: var(--forest-green);
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .pass-desc {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* Interactive Map & Route Animator Card */
+    .map-workspace {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .map-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: #fafbfc;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-header h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    .collapsible-header {
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s ease;
+    }
+
+    .collapsible-header:hover {
+      background: #f1f5f9;
+    }
+
+    .collapse-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .collapse-toggle-btn:hover {
+      background: var(--bg-muted);
+      color: var(--text-primary);
+    }
+
+    .collapse-chevron {
+      display: inline-block;
+      transition: transform 0.2s ease;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+
+    .collapsible-header.is-collapsed .collapse-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .timeline-list.is-collapsed {
+      display: none;
+    }
+
+    .map-day-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .map-day-btn {
+      padding: 5px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .map-day-btn.active {
+      background: var(--brand-blue);
+      color: #ffffff;
+      border-color: var(--brand-blue);
+    }
+
+    .svg-container {
+      position: relative;
+      background: #eef4fa;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    svg#munich-svg-map {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 500px;
+      user-select: none;
+    }
+
+    .zoom-stack {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 10;
+    }
+
+    .zoom-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.96);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .zoom-btn:hover {
+      background: var(--bg-muted);
+    }
+
+    .live-hud {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      background: rgba(15, 23, 42, 0.93);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+    }
+
+    .hud-badge {
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.76rem;
+      color: #ffffff;
+    }
+
+    .animator-controls {
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .action-btn {
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .action-btn:hover:not(:disabled) {
+      background: var(--bg-muted);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .action-btn.primary {
+      background: var(--brand-blue);
+      color: #ffffff;
+      border-color: var(--brand-blue);
+    }
+
+    .action-btn.primary:hover {
+      background: var(--brand-blue-dark);
+    }
+
+    .action-btn.speed.active {
+      background: var(--text-primary);
+      color: #ffffff;
+      border-color: var(--text-primary);
+    }
+
+    .map-legend {
+      padding: 10px 18px 14px;
+      background: #fafbfc;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 20px;
+      height: 4px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    /* Timeline Cards */
+    .timeline-list {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .timeline-item {
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: #ffffff;
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+
+    .timeline-item:hover {
+      border-color: #94a3b8;
+    }
+
+    .timeline-item.active-leg {
+      border-color: var(--brand-blue);
+      background: #f8fbff;
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.08);
+    }
+
+    .time-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .time-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--brand-blue);
+      background: var(--brand-blue-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .item-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .transit-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border-subtle);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 6px 0;
+    }
+
+    .mode-chip {
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 4px;
+    }
+
+    .item-notes {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .item-tip {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--festive-gold-soft);
+      border: 1px solid #fcd34d;
+      font-size: 0.8rem;
+      color: #78350f;
+      font-weight: 600;
+    }
+
+    /* Full Itinerary Blocks (Day 1, Day 2, Days 3-4) */
+    .day-block {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .day-block.hidden-section {
+      display: none;
+    }
+
+    .day-header-card {
+      background: linear-gradient(90deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid var(--border-subtle);
+      border-left: 5px solid var(--brand-blue);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .day-header-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .day-header-card p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* Checklist Section */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      padding: 16px 18px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .check-item:hover {
+      background: #f8fafc;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--brand-blue);
+      cursor: pointer;
+    }
+
+    .check-item.checked .check-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .check-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .check-sub {
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    @media print {
+      .site-navbar, .animator-controls, .zoom-stack, .map-day-switcher, .collapse-toggle-btn {
+        display: none !important;
+      }
+      .day-block.hidden-section {
+        display: flex !important;
+      }
+      .timeline-list.is-collapsed {
+        display: flex !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .card, .pass-card, .callout-box {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar (Google Site Style) -->
+  <nav class="site-navbar" aria-label="Primary Navigation">
+    <div class="navbar-inner">
+      <a href="#top" class="site-brand">
+        <div class="brand-icon">MUC</div>
+        <span class="brand-title">Munich Christmas Travel Hub</span>
+      </a>
+
+      <div class="nav-pills" role="tablist" aria-label="Itinerary Views">
+        <button type="button" class="nav-pill active" data-view="all">All Days (Overview)</button>
+        <button type="button" class="nav-pill" data-view="day1">Day 1 · Sat Dec 19</button>
+        <button type="button" class="nav-pill" data-view="day2">Day 2 · Sun Dec 20</button>
+        <button type="button" class="nav-pill" data-view="day34">Days 3–4 · Dec 21–22</button>
+      </div>
+
+      <button type="button" class="print-btn" id="btn-print">&#128424; Print / Save PDF</button>
+    </div>
+  </nav>
+
+  <!-- Hero Header -->
+  <header class="hero-banner" id="top">
+    <div class="hero-inner">
+      <div class="hero-kicker">Dec 19 – Dec 22, 2026 · 2 Adults · Realistic Winter Pacing</div>
+      <h1>Munich Christmas Itinerary &amp; Interactive Transit Guide</h1>
+      <p class="hero-subtitle">
+        Designed around your <strong>06:55 AM arrival at MUC Terminal 1</strong> (leaving airport ~09:00 AM, hotel bag drop ~10:00 AM), your confirmed <strong>Sunday Alte Pinakothek</strong> visit, and Munich's 4:20 PM winter sunset.
+      </p>
+      <div class="meta-chips">
+        <div class="meta-chip">
+          <span>Base Hotel</span>
+          <strong>Novotel Muenchen City Arnulfpark</strong>
+        </div>
+        <div class="meta-chip">
+          <span>Check-In / Check-Out</span>
+          <strong>Sat Dec 19 (15:00) → Tue Dec 22 (12:00)</strong>
+        </div>
+        <div class="meta-chip">
+          <span>Confirmed Art Booking</span>
+          <strong>Alte Pinakothek · Sun Dec 20 (10:00 AM)</strong>
+        </div>
+        <div class="meta-chip">
+          <span>Nearest Transit Hubs</span>
+          <strong>Donnersbergerbrücke (S1–S8) · Marsstraße (Tram 16/17)</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Editorial Content -->
+  <main class="page-container">
+
+    <!-- Key Winter Timing Guardrails -->
+    <section aria-label="Essential Winter Timing Guardrails">
+      <div class="callout-grid">
+        <div class="callout-box">
+          <h3>Realistic Airport-to-Hotel Buffer (09:00 AM Departure)</h3>
+          <p>After landing at 06:55 AM at Terminal 1, clearing passport control, collecting bags, and having coffee, boarding the <strong>09:00 AM S-Bahn (S1 or S8)</strong> puts you at <strong>Novotel Arnulfpark around 10:00 AM</strong> for luggage drop.</p>
+        </div>
+        <div class="callout-box warning">
+          <h3>Munich Residenz 4:00 PM Last-Entry Cutoff</h3>
+          <p>In winter, the Residenz Museum &amp; Treasury close at <strong>5:00 PM (last entry 4:00 PM)</strong>. On Sunday Dec 20, visit <strong>Alte Pinakothek (10:00 AM)</strong> &rarr; <strong>English Garden (1:30 PM)</strong> &rarr; enter <strong>Residenz by 3:00–3:15 PM</strong>.</p>
+        </div>
+        <div class="callout-box gold">
+          <h3>Christmas Market Closing Dates</h3>
+          <p>Most Munich Christmas markets (Marienplatz, Sendlinger Tor, Residenz Village) close on <strong>Dec 22–24</strong>. Visiting them on Saturday Dec 19 and Sunday Dec 20 catches them at peak festive energy.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- MVV Transit Pass Guide -->
+    <section aria-label="MVV Transit Pass Guide">
+      <div class="section-heading">
+        <div>
+          <h2>Which MVV Transit Pass to Book (For 2 Adults)</h2>
+          <p>Group Day Tickets (valid for 2–5 adults until 6:00 AM the next morning) cut your Munich transit costs nearly in half.</p>
+        </div>
+      </div>
+      <div class="pass-grid">
+        <div class="pass-card">
+          <div>
+            <div class="pass-day">Saturday, Dec 19 · Arrival + City</div>
+            <div class="pass-name">Airport-City-Day-Ticket (Group, Zones M–5)</div>
+            <span class="pass-price">&euro;32.60 total for both adults</span>
+            <p class="pass-desc">Buy at MUC Terminal 1 S-Bahn machines or in the <strong>MVV App</strong> before boarding at 09:00 AM. Covers your S1/S8 airport train <strong>plus</strong> unlimited S-Bahn, U-Bahn, trams &amp; buses all Saturday.</p>
+          </div>
+        </div>
+        <div class="pass-card">
+          <div>
+            <div class="pass-day">Sunday, Dec 20 · Museums &amp; Palaces</div>
+            <div class="pass-name">MVV Group Day Ticket (Zone M)</div>
+            <span class="pass-price">&euro;19.70 total for both adults</span>
+            <p class="pass-desc">Covers unlimited Zone M travel across central Munich for both of you from morning until 6:00 AM Monday (Tram 16/17, Bus 100, Bus 54/154, U4/U5).</p>
+          </div>
+        </div>
+        <div class="pass-card">
+          <div>
+            <div class="pass-day">Monday, Dec 21 · Weather Excursion</div>
+            <div class="pass-name">Bayern-Ticket (2 Passengers) or Zone M Group</div>
+            <span class="pass-price">~&euro;39 (Bavaria) or &euro;19.70 (City)</span>
+            <p class="pass-desc">If heading to <strong>Zugspitze</strong> or <strong>Neuschwanstein</strong>, buy a 2-person Bayern-Ticket in the DB Navigator app (includes Munich MVV transit). If staying in Munich, use a &euro;19.70 Zone M Group Day Ticket.</p>
+          </div>
+        </div>
+        <div class="pass-card">
+          <div>
+            <div class="pass-day">Tuesday, Dec 22 · Check-Out (12:00 PM)</div>
+            <div class="pass-name">2x Single Tickets (Zone M) or MVVswipe</div>
+            <span class="pass-price">&euro;4.20 per adult</span>
+            <p class="pass-desc">For your short ride from Marsstraße or Donnersbergerbrücke to Munich Hauptbahnhof for your onward train, single tickets or MVVswipe are all you need.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Map & Transit Animator -->
+    <section aria-label="Interactive Route Map and Animator">
+      <div class="section-heading">
+        <div>
+          <h2>Interactive Munich Route Mapper &amp; Transit Animator</h2>
+          <p>Switch between Day 1 and Day 2 routes to animate step-by-step S-Bahn, Tram, Bus, and walking connections from Novotel Arnulfpark.</p>
+        </div>
+      </div>
+
+      <div class="map-workspace">
+        <!-- Left: Vector Map -->
+        <div class="card">
+          <div class="card-header">
+            <h3 id="map-title">Day 1 (Sat Dec 19): Airport Arrival, Old Town &amp; Markets</h3>
+            <div class="map-day-switcher">
+              <button type="button" class="map-day-btn active" data-mapday="day1">Day 1 Map</button>
+              <button type="button" class="map-day-btn" data-mapday="day2">Day 2 Map</button>
+            </div>
+          </div>
+
+          <div class="svg-container">
+            <div class="zoom-stack">
+              <button type="button" class="zoom-btn" id="btn-zoom-in" title="Zoom In">+</button>
+              <button type="button" class="zoom-btn" id="btn-zoom-out" title="Zoom Out">&minus;</button>
+              <button type="button" class="zoom-btn" id="btn-zoom-reset" title="Reset View" style="font-size:0.74rem;">Fit</button>
+            </div>
+
+            <svg id="munich-svg-map" viewBox="0 0 820 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylized Munich Transit Map">
+              <defs>
+                <pattern id="munich-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#dce6f2" stroke-width="1" />
+                </pattern>
+                <filter id="pin-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.22" />
+                </filter>
+              </defs>
+
+              <g id="map-viewport" transform="translate(0,0) scale(1)">
+                <rect x="-200" y="-200" width="1220" height="900" fill="#eef4fa" />
+                <rect x="-200" y="-200" width="1220" height="900" fill="url(#munich-grid)" />
+
+                <!-- English Garden Green Park -->
+                <path d="M 555 245 Q 585 155 645 45 L 705 62 Q 645 175 612 260 Z" fill="#d5eedb" stroke="#b3dec0" stroke-width="1.5" />
+                <text x="628" y="142" font-size="11" font-weight="800" fill="#166534" transform="rotate(-62 628 142)">ENGLISH GARDEN</text>
+
+                <!-- Hofgarten -->
+                <rect x="505" y="218" width="44" height="32" rx="6" fill="#dcfce7" stroke="#86efac" stroke-width="1" />
+
+                <!-- Isar River -->
+                <path d="M 505 495 Q 535 375 585 265 Q 645 145 715 20" fill="none" stroke="#93c5fd" stroke-width="16" stroke-linecap="round" />
+                <text x="548" y="388" font-size="10.5" font-weight="700" fill="#1d4ed8" transform="rotate(-66 548 388)">ISAR RIVER</text>
+
+                <!-- Altstadt (Old Town) Ring -->
+                <ellipse cx="478" cy="278" rx="74" ry="56" fill="rgba(255,255,255,0.62)" stroke="#cbd5e1" stroke-width="3.5" stroke-dasharray="6,4" />
+                <text x="478" y="346" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="middle">ALTSTADT (OLD TOWN)</text>
+
+                <!-- Background S-Bahn Stammstrecke (Trunk Line) -->
+                <path d="M 110 265 L 225 272 L 365 276 L 425 278 L 485 280 L 555 285" fill="none" stroke="#bbf7d0" stroke-width="4" />
+
+                <!-- Dynamic Active Route Polylines -->
+                <g id="active-routes-layer"></g>
+
+                <!-- Dynamic Stops & Labels -->
+                <g id="active-stops-layer"></g>
+
+                <!-- Animated Traveler Marker -->
+                <g id="traveler-marker" transform="translate(115, 78)" filter="url(#pin-shadow)">
+                  <circle cx="0" cy="0" r="14" fill="#16a34a" stroke="#ffffff" stroke-width="3" />
+                  <text id="traveler-badge" x="0" y="4" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">S8</text>
+                </g>
+              </g>
+            </svg>
+
+            <div class="live-hud">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <span class="hud-badge" id="hud-mode" style="background:#16a34a;">S-Bahn S1 / S8</span>
+                <strong id="hud-title">09:00 AM: MUC Airport Terminal 1 &rarr; Donnersbergerbrücke</strong>
+              </div>
+              <span id="hud-duration" style="color:#fde68a;font-weight:700;">~41 mins</span>
+            </div>
+          </div>
+
+          <div class="animator-controls">
+            <div class="btn-row">
+              <button type="button" class="action-btn primary" id="btn-play">&#9654; Play Route</button>
+              <button type="button" class="action-btn" id="btn-prev">&larr; Prev Leg</button>
+              <button type="button" class="action-btn" id="btn-next">Next Leg &rarr;</button>
+            </div>
+            <div class="btn-row">
+              <span style="font-size:0.78rem;font-weight:600;color:#64748b;">Speed:</span>
+              <button type="button" class="action-btn speed active" data-speed="1">1x</button>
+              <button type="button" class="action-btn speed" data-speed="2">2x</button>
+            </div>
+          </div>
+
+          <div class="map-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--sbahn-green);"></span>S-Bahn (S1–S8)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--tram-red);"></span>Tram (16 / 17 / 27)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--ubahn-blue);"></span>U-Bahn (U4 / U5)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--bus-orange);"></span>Museum Bus 100</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:repeating-linear-gradient(90deg, #475569 0 5px, transparent 5px 9px);"></span>Walk</span>
+          </div>
+        </div>
+
+        <!-- Right: Interactive Leg Cards for Selected Map Day -->
+        <div class="card" id="legs-panel-card">
+          <div class="card-header collapsible-header" id="legs-panel-header" role="button" tabindex="0" aria-expanded="true" aria-controls="map-legs-list">
+            <h3 id="legs-panel-title">Day 1 Transit Sequence (Click to Animate)</h3>
+            <button type="button" class="collapse-toggle-btn" id="btn-toggle-legs" aria-expanded="true" aria-controls="map-legs-list">
+              <span id="toggle-legs-label">Collapse</span>
+              <span class="collapse-chevron" aria-hidden="true">&#9662;</span>
+            </button>
+          </div>
+          <div class="timeline-list" id="map-legs-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Full Day-by-Day Editorial Itinerary Blocks -->
+    <section class="day-block" id="section-day1" aria-label="Day 1 Detailed Schedule">
+      <div class="day-header-card">
+        <div>
+          <h3>Day 1 · Saturday, December 19, 2026 — Arrival, Old Town &amp; Christmas Markets</h3>
+          <p>Realistic post-flight schedule: Depart MUC Airport at 09:00 AM &rarr; Bag drop at Novotel Arnulfpark at 10:00 AM &rarr; Marienplatz &amp; Viktualienmarkt before peak crowds.</p>
+        </div>
+        <span class="pass-price">Pass: Group Airport-City-Day-Ticket (&euro;32.60)</span>
+      </div>
+      <div class="timeline-list" style="padding:0;" id="full-day1-list"></div>
+    </section>
+
+    <section class="day-block" id="section-day2" aria-label="Day 2 Detailed Schedule">
+      <div class="day-header-card" style="border-left-color:#b91c1c;">
+        <div>
+          <h3>Day 2 · Sunday, December 20, 2026 — Alte Pinakothek, English Garden &amp; Munich Residenz</h3>
+          <p>Single West-to-East corridor so every transfer takes 5–15 minutes and you beat the 4:00 PM Residenz last-entry cutoff.</p>
+        </div>
+        <span class="pass-price">Pass: Zone M Group Day Ticket (&euro;19.70)</span>
+      </div>
+      <div class="timeline-list" style="padding:0;" id="full-day2-list"></div>
+    </section>
+
+    <section class="day-block" id="section-day34" aria-label="Days 3 and 4 Overview">
+      <div class="day-header-card" style="border-left-color:#15803d;">
+        <div>
+          <h3>Days 3 &amp; 4 · Monday Dec 21 &amp; Tuesday Dec 22, 2026 — Alpine Day Trip &amp; Check-Out</h3>
+          <p>Keep Monday weather-flexible between Zugspitze (clear skies) and Neuschwanstein Castle (cloudy/castle day), then check out by 12:00 PM Tuesday.</p>
+        </div>
+        <span class="pass-price">Check-out: Tue Dec 22 at 12:00 PM</span>
+      </div>
+      <div class="timeline-list" style="padding:0;" id="full-day34-list"></div>
+    </section>
+
+    <!-- Interactive Booking & Packing Checklist -->
+    <section class="card" aria-label="Interactive Trip Checklist">
+      <div class="card-header">
+        <div>
+          <h3>Pre-Trip Booking &amp; Winter Prep Checklist</h3>
+          <p style="font-size:0.8rem;color:#64748b;">Saved automatically in your browser</p>
+        </div>
+        <button type="button" class="action-btn" id="btn-reset-checks">Reset Checklist</button>
+      </div>
+      <div class="checklist-grid" id="checklist-container"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // Landmarks on 820x500 Vector Map
+    const STOPS = {
+      airport: { id: "airport", name: "MUC Airport (Terminal 1)", sub: "09:00 AM S1 / S8 Train", x: 115, y: 72, color: "#16a34a", pos: "right" },
+      donnersberger: { id: "donnersberger", name: "Donnersbergerbrücke", sub: "S-Bahn Trunk Hub", x: 225, y: 272, color: "#16a34a", pos: "bottom" },
+      hotel: { id: "hotel", name: "Novotel Arnulfpark", sub: "Base Hotel (10:00 AM Drop)", x: 255, y: 235, color: "#0f172a", pos: "top" },
+      hbf: { id: "hbf", name: "München Hauptbahnhof", sub: "Bus 100 / U4 / U5", x: 365, y: 276, color: "#475569", pos: "bottom" },
+      marienplatz: { id: "marienplatz", name: "Marienplatz & Market", sub: "Glockenspiel & Christkindlmarkt", x: 485, y: 280, color: "#b91c1c", pos: "right" },
+      viktualienmarkt: { id: "viktualienmarkt", name: "Viktualienmarkt", sub: "Open-Air Food Stalls", x: 498, y: 312, color: "#b45309", pos: "right" },
+      sendlinger: { id: "sendlinger", name: "Sendlinger Tor & Isartor", sub: "Evening Market & Feuerzangenbowle", x: 452, y: 326, color: "#dc2626", pos: "left" },
+      pinakothek: { id: "pinakothek", name: "Alte Pinakothek", sub: "BOOKED Sun 10:00 AM", x: 438, y: 175, color: "#1a73e8", pos: "left" },
+      universitaet: { id: "universitaet", name: "Universität / Maxvorstadt", sub: "Lunch & Park Entry", x: 505, y: 168, color: "#475569", pos: "top" },
+      eisbach: { id: "eisbach", name: "Eisbachwelle & Monopteros", sub: "English Garden Daylight Walk", x: 575, y: 185, color: "#15803d", pos: "right" },
+      chinesischer: { id: "chinesischer", name: "Chinese Tower Market", sub: "Weekend Park Market", x: 618, y: 122, color: "#15803d", pos: "right" },
+      residenz: { id: "residenz", name: "Munich Residenz & Village", sub: "Enter by 3:15 PM (Closes 5 PM)", x: 515, y: 235, color: "#b91c1c", pos: "right" },
+      odeonsplatz: { id: "odeonsplatz", name: "Odeonsplatz & Brienner Str.", sub: "Chandeliers & U4/U5 Return", x: 492, y: 215, color: "#1d4ed8", pos: "left" }
+    };
+
+    // Map Route Legs for Day 1 and Day 2
+    const MAP_ROUTES = {
+      day1: {
+        title: "Day 1 (Sat Dec 19): MUC Airport (09:00 AM) → Hotel → Old Town Markets",
+        legs: [
+          {
+            time: "09:00 – 09:50",
+            title: "S-Bahn S1/S8 from MUC Airport to Donnersbergerbrücke",
+            mode: "S-Bahn S1 / S8",
+            badge: "S8",
+            color: "#16a34a",
+            duration: "~41 mins",
+            transit: "Board at Flughafen München (09:00 AM) → Direct to Donnersbergerbrücke",
+            notes: "Realistic buffer after 06:55 AM landing at Terminal 1. Activate your €32.60 Group Airport-City-Day-Ticket before boarding.",
+            path: [[115, 72], [155, 155], [195, 225], [225, 272]],
+            stops: ["airport", "donnersberger"]
+          },
+          {
+            time: "09:50 – 10:25",
+            title: "Walk to Novotel Arnulfpark & Drop Luggage",
+            mode: "Walk (6 min)",
+            badge: "WALK",
+            color: "#475569",
+            duration: "6 mins",
+            transit: "Walk 450m north across Arnulfpark footbridge to Arnulfstraße 57",
+            notes: "Leave bags with the concierge (~10:00 AM) so you travel hands-free; room check-in opens at 15:00.",
+            path: [[225, 272], [255, 235]],
+            stops: ["donnersberger", "hotel"]
+          },
+          {
+            time: "10:30 – 14:45",
+            title: "S-Bahn to Marienplatz, Glockenspiel, Viktualienmarkt & Market",
+            mode: "S-Bahn S1–S8",
+            badge: "S-BAHN",
+            color: "#16a34a",
+            duration: "~15 mins",
+            transit: "Donnersbergerbrücke → 3 stops east to Marienplatz → Walk to Viktualienmarkt",
+            notes: "Catch the 11:00 AM or 12:00 PM Glockenspiel, enjoy lunch at Viktualienmarkt, and browse Marienplatz Christkindlmarkt before evening crowds.",
+            path: [[255, 235], [225, 272], [365, 276], [425, 278], [485, 280], [498, 312]],
+            stops: ["hotel", "marienplatz", "viktualienmarkt"]
+          },
+          {
+            time: "15:00 – 17:15",
+            title: "Return to Novotel Arnulfpark for 15:00 Check-In & Rest",
+            mode: "S-Bahn S1–S8",
+            badge: "S-BAHN",
+            color: "#16a34a",
+            duration: "~15 mins",
+            transit: "Marienplatz → 3 stops west to Donnersbergerbrücke → Walk to Hotel",
+            notes: "Check into your room at 15:00, unpack, and recharge after your overnight flight.",
+            path: [[498, 312], [485, 280], [365, 276], [225, 272], [255, 235]],
+            stops: ["hotel"]
+          },
+          {
+            time: "17:30 – 20:30",
+            title: "Tram 16 to Sendlinger Tor Market & Isartor Feuerzangenbowle",
+            mode: "Tram 16",
+            badge: "TRAM 16",
+            color: "#dc2626",
+            duration: "~14 mins",
+            transit: "Marsstraße (2 min from hotel) → Direct Tram 16 to Sendlinger Tor / Isartor",
+            notes: "See the illuminated Sendlinger Tor Christmas Market (open till Dec 22), grab flaming Feuerzangenbowle near Isartor, and enjoy a reserved Bavarian dinner.",
+            path: [[255, 235], [315, 255], [385, 295], [452, 326]],
+            stops: ["hotel", "sendlinger"]
+          }
+        ]
+      },
+      day2: {
+        title: "Day 2 (Sun Dec 20): Alte Pinakothek → English Garden → Munich Residenz",
+        legs: [
+          {
+            time: "09:30 – 10:00",
+            title: "Tram 16/17 + Museum Bus 100 to Alte Pinakothek",
+            mode: "Tram + Bus 100",
+            badge: "BUS 100",
+            color: "#d97706",
+            duration: "~20 mins",
+            transit: "Marsstraße → Tram 16/17 to Hauptbahnhof Nord → Bus 100 to Pinakotheken",
+            notes: "Activate your €19.70 Zone M Group Day Ticket. Arrive right at 10:00 AM for your pre-booked Alte Pinakothek entry.",
+            path: [[255, 235], [365, 276], [405, 225], [438, 175]],
+            stops: ["hotel", "hbf", "pinakothek"]
+          },
+          {
+            time: "12:15 – 15:00",
+            title: "Lunch in Maxvorstadt & English Garden Daylight Walk",
+            mode: "Walk (Park)",
+            badge: "WALK",
+            color: "#15803d",
+            duration: "~25 mins walk",
+            transit: "Alte Pinakothek → Türkenstraße Lunch → Eisbachwelle → Monopteros → Chinese Tower",
+            notes: "Walk through the English Garden while bright daylight lasts: see winter surfers at Eisbachwelle, skyline views at Monopteros, and the Chinese Tower Christmas Market.",
+            path: [[438, 175], [505, 168], [575, 185], [618, 122]],
+            stops: ["pinakothek", "universitaet", "eisbach", "chinesischer"]
+          },
+          {
+            time: "15:00 – 17:00",
+            title: "Enter Munich Residenz by 3:15 PM (Strict 4:00 PM Last Entry)",
+            mode: "Walk / Bus 54",
+            badge: "WALK",
+            color: "#b91c1c",
+            duration: "~15 mins",
+            transit: "Walk south through Hofgarten (or Bus 54/154) → Munich Residenz Entrance",
+            notes: "CRITICAL: Winter hours end at 5:00 PM with last entry at 4:00 PM. Entering by 3:15 PM gives plenty of time for the Antiquarium, Ancestral Gallery & Royal Treasury.",
+            path: [[618, 122], [565, 180], [515, 235]],
+            stops: ["chinesischer", "residenz"]
+          },
+          {
+            time: "17:00 – 19:30",
+            title: "Residenz Christmas Village, Brienner Str. Lights & U4/U5 Return",
+            mode: "U-Bahn U4 / U5",
+            badge: "U4 / U5",
+            color: "#1d4ed8",
+            duration: "~16 mins",
+            transit: "Kaiserhof Courtyard → Odeonsplatz → U4/U5 to Hauptbahnhof → Tram 16/17 to Marsstraße",
+            notes: "Step straight out into the Kaiserhof Christmas Village (open until Dec 22), walk under the illuminated chandeliers on Brienner Straße, and ride U4/U5 + Tram back to your hotel.",
+            path: [[515, 235], [492, 215], [425, 278], [365, 276], [255, 235]],
+            stops: ["residenz", "odeonsplatz", "hbf", "hotel"]
+          }
+        ]
+      }
+    };
+
+    // Detailed Full-Page Schedules
+    const FULL_SCHEDULES = {
+      day1: [
+        {
+          time: "06:55 – 09:00 AM",
+          title: "Land at MUC Terminal 1, Clear Customs & Freshen Up",
+          mode: "MUC Airport",
+          color: "#0284c7",
+          transit: "Terminal 1 Arrivals → Follow green 'S' signs to underground S-Bahn station",
+          notes: "Gives you a comfortable 2-hour cushion for passport control, checked baggage claim, coffee, and buying your €32.60 Group Airport-City-Day-Ticket (Zones M–5) at the ticket machine or MVV App."
+        },
+        {
+          time: "09:00 – 10:15 AM",
+          title: "S-Bahn S1/S8 to Donnersbergerbrücke & Hotel Luggage Drop",
+          mode: "S-Bahn S1 / S8",
+          color: "#16a34a",
+          transit: "Board S1 (dir. Ostbahnhof) or S8 (dir. Herrsching) → Alight Donnersbergerbrücke (~41 min) → Walk 6 min",
+          notes: "Arrive at Novotel Muenchen City Arnulfpark around 10:00 AM. Leave your suitcases at reception (standard check-in is 15:00) and head straight into town refreshed."
+        },
+        {
+          time: "10:30 – 13:30 PM",
+          title: "Marienplatz, Rathaus-Glockenspiel & Viktualienmarkt Lunch",
+          mode: "S-Bahn S1–S8",
+          color: "#16a34a",
+          transit: "Donnersbergerbrücke → Any S-Bahn (3 stops east) → Marienplatz (~15 mins total)",
+          notes: "Watch the Rathaus-Glockenspiel chimes at 11:00 AM or 12:00 PM, stroll Kaufingerstraße, and walk 3 minutes south to Viktualienmarkt (open Saturdays ~8:00 AM – 6:00 PM) for Bavarian lunch specialties and winter stalls."
+        },
+        {
+          time: "13:30 – 14:45 PM",
+          title: "Münchner Christkindlmarkt at Marienplatz",
+          mode: "Walk",
+          color: "#b45309",
+          transit: "3-minute walk back onto Marienplatz square",
+          notes: "Explore the main Christmas Market (open Saturday 10:00 AM – 9:00 PM) in the early afternoon before the heavy Saturday evening crowds arrive.",
+          tip: "Tip: Buy your collectible Munich Christmas market mug early while selection is full!"
+        },
+        {
+          time: "15:00 – 17:15 PM",
+          title: "Hotel Check-In at Novotel Arnulfpark & Afternoon Rest",
+          mode: "S-Bahn S1–S8",
+          color: "#16a34a",
+          transit: "Marienplatz → 3 stops west to Donnersbergerbrücke → Walk 6 min to Hotel",
+          notes: "Check into your room at 15:00, unpack, and take a 90-minute rest after your overnight flight."
+        },
+        {
+          time: "17:30 – 20:30 PM",
+          title: "Sendlinger Tor Market, Isartor Feuerzangenbowle & Bavarian Dinner",
+          mode: "Tram 16",
+          color: "#dc2626",
+          transit: "Walk 2 min to Marsstraße → Tram 16 direct to Sendlinger Tor or Isartor (~14 mins)",
+          notes: "Enjoy the festive evening lights at the Sendlinger Tor Christmas Market (open until Dec 22) and stop by Isartor (Im Tal 50) for Münchner Feuerzangenbowle.",
+          tip: "Dinner Reminder: Reserve a Saturday dinner table ahead at Augustiner Klosterwirt, Zum Franziskaner, or Ratskeller."
+        }
+      ],
+      day2: [
+        {
+          time: "09:30 – 10:00 AM",
+          title: "Morning Transit to Museum Quarter (Kunstareal)",
+          mode: "Tram 16/17 + Bus 100",
+          color: "#d97706",
+          transit: "Marsstraße → Tram 16/17 to Hauptbahnhof Nord → Museum Line Bus 100 to Pinakotheken (~20 mins)",
+          notes: "Activate your €19.70 Zone M Group Day Ticket in the MVV App or at the tram stop before boarding."
+        },
+        {
+          time: "10:00 – 12:15 PM",
+          title: "Alte Pinakothek (Pre-Booked Morning Slot)",
+          mode: "Art Gallery",
+          color: "#1a73e8",
+          transit: "Barer Straße 27 · Sunday Hours: 10:00 AM – 6:00 PM",
+          notes: "Start upstairs with European Old Masters (Albrecht Dürer's Self-Portrait, Peter Paul Rubens, Rembrandt, Leonardo da Vinci, Raphael) and visit the ground floor for 19th-century highlights from Neue Pinakothek."
+        },
+        {
+          time: "12:15 – 13:30 PM",
+          title: "Lunch in Maxvorstadt / Schwabing",
+          mode: "Walk (8 min)",
+          color: "#475569",
+          transit: "Walk east along Theresienstraße or Türkenstraße toward Universität",
+          notes: "Enjoy a relaxed lunch in Munich's lively university neighborhood right beside the entrance to the English Garden."
+        },
+        {
+          time: "13:30 – 15:00 PM",
+          title: "English Garden (Englischer Garten) in Afternoon Daylight",
+          mode: "Daylight Park Walk",
+          color: "#15803d",
+          transit: "Enter near Haus der Kunst → Eisbachwelle → Monopteros → Chinese Tower",
+          notes: "Catch the winter river surfers at Eisbachwelle, climb the Monopteros hill for panoramic city views before the 4:20 PM sunset, and visit the weekend Christmas Market at the Chinese Tower (Chinesischer Turm)."
+        },
+        {
+          time: "15:00 – 17:00 PM",
+          title: "Munich Residenz (State Rooms & Royal Treasury)",
+          mode: "Walk / Bus 54",
+          color: "#b91c1c",
+          transit: "Walk 15 min south via Hofgarten (or take Bus 54/154 to Odeonsplatz / Nationaltheater)",
+          notes: "Tour the breathtaking Renaissance Antiquarium, Ancestral Gallery, and Royal Treasury (Schatzkammer).",
+          tip: "CRITICAL CUTOFF: Winter hours end at 5:00 PM with last entry at 4:00 PM — enter by 3:00–3:15 PM!"
+        },
+        {
+          time: "17:00 – 19:30 PM",
+          title: "Christmas Village at the Residenz & Brienner Straße Chandeliers",
+          mode: "U-Bahn U4 / U5",
+          color: "#1d4ed8",
+          transit: "Kaiserhof Courtyard → Odeonsplatz → U4/U5 to Hauptbahnhof → Tram 16/17 to Marsstraße",
+          notes: "Step directly into the Kaiserhof courtyard for the alpine-style Weihnachtsdorf (open until Dec 22), admire the 16 giant chandeliers along Brienner Straße, and take U4/U5 + Tram back to your hotel."
+        }
+      ],
+      day34: [
+        {
+          time: "Monday, Dec 21 (Full Day)",
+          title: "Weather-Flexible Excursion: Zugspitze Peak OR Neuschwanstein Castle",
+          mode: "Regional Rail (Bayern-Ticket)",
+          color: "#0284c7",
+          transit: "Tram 16/17 to München Hbf → Direct Regional Train to Garmisch-Partenkirchen OR Füssen",
+          notes: "Check the alpine forecast on Sunday evening: pick Zugspitze (2,962m) if skies are clear and sunny, or Neuschwanstein Castle (10:00 AM – 4:00 PM winter hours; book timed tour online) if mountain peaks are cloudy."
+        },
+        {
+          time: "Tuesday, Dec 22 (Until 12:00 PM)",
+          title: "Relaxed Breakfast, Check-Out (12:00 PM) & Onward Departure",
+          mode: "MVV Zone M Single Ticket",
+          color: "#475569",
+          transit: "Check out by 12:00 PM → Tram 16/17 or S-Bahn to München Hauptbahnhof (€4.20/person)",
+          notes: "If you have a morning before your train, take a quick 15-minute ride to Karlsplatz (Stachus) or Marienplatz for last-minute souvenirs before returning to pick up your bags."
+        }
+      ]
+    };
+
+    const CHECKLIST_ITEMS = [
+      { id: "chk_pinakothek", title: "Alte Pinakothek Tickets (Sun Dec 20, 10:00 AM)", sub: "Confirmed — keep QR code saved offline on phone" },
+      { id: "chk_mvv_app", title: "Download MVV App & DB Navigator App", sub: "For €32.60 Sat Group Airport Ticket & €19.70 Sun Group Ticket" },
+      { id: "chk_dinner_sat", title: "Book Saturday Dec 19 Bavarian Dinner Table", sub: "Augustiner Klosterwirt, Zum Franziskaner, or Ratskeller" },
+      { id: "chk_residenz_time", title: "Set 3:00 PM Alarm on Sun Dec 20 for Munich Residenz", sub: "Strict 4:00 PM last-entry cutoff in winter (closes 5:00 PM)" },
+      { id: "chk_day3_choice", title: "Book Day 3 Tickets (Zugspitze or Neuschwanstein)", sub: "Neuschwanstein timed tours sell out early; Zugspitze can be booked 1 day prior" },
+      { id: "chk_layers", title: "Pack Thermal Layers, Gloves & Waterproof Walking Shoes", sub: "December highs ~2°C to 5°C with sunset at ~4:20 PM" }
+    ];
+
+    // State
+    let currentMapDay = "day1";
+    let activeLegIdx = 0;
+    let isPlaying = false;
+    let speedMultiplier = 1;
+    let legProgress = 0;
+    let rafId = null;
+    let lastTime = 0;
+    let mapZoom = 1;
+
+    // Render Full Schedules
+    function renderFullSchedules() {
+      ["day1", "day2", "day34"].forEach(key => {
+        const container = document.getElementById(`full-${key}-list`);
+        container.innerHTML = "";
+        FULL_SCHEDULES[key].forEach(item => {
+          const el = document.createElement("div");
+          el.className = "timeline-item";
+          el.style.cursor = "default";
+          el.innerHTML = `
+            <div class="time-row">
+              <span class="time-badge">${item.time}</span>
+              <span class="mode-chip" style="background:${item.color};">${item.mode}</span>
+            </div>
+            <div class="item-title">${item.title}</div>
+            <div class="transit-strip">${item.transit}</div>
+            <p class="item-notes">${item.notes}</p>
+            ${item.tip ? `<div class="item-tip">${item.tip}</div>` : ""}
+          `;
+          container.appendChild(el);
+        });
+      });
+    }
+
+    // Render Map Legs Sidebar
+    function renderMapLegs() {
+      const routeData = MAP_ROUTES[currentMapDay];
+      document.getElementById("map-title").textContent = routeData.title;
+      document.getElementById("legs-panel-title").textContent =
+        currentMapDay === "day1" ? "Day 1 Transit Sequence (Click to Animate)" : "Day 2 Transit Sequence (Click to Animate)";
+
+      const listEl = document.getElementById("map-legs-list");
+      listEl.innerHTML = "";
+
+      routeData.legs.forEach((leg, idx) => {
+        const card = document.createElement("div");
+        card.className = `timeline-item ${idx === activeLegIdx ? "active-leg" : ""}`;
+        card.innerHTML = `
+          <div class="time-row">
+            <span class="time-badge">${leg.time}</span>
+            <span style="font-size:0.78rem;font-weight:700;color:#475569;">${leg.duration}</span>
+          </div>
+          <div class="item-title">${idx + 1}. ${leg.title}</div>
+          <div class="transit-strip">
+            <span class="mode-chip" style="background:${leg.color};">${leg.badge}</span>
+            <span>${leg.transit}</span>
+          </div>
+          <p class="item-notes">${leg.notes}</p>
+        `;
+        card.addEventListener("click", () => {
+          stopAnim();
+          activeLegIdx = idx;
+          legProgress = 0;
+          renderMapLegs();
+          renderSvgMap();
+        });
+        listEl.appendChild(card);
+      });
+
+      document.getElementById("btn-prev").disabled = activeLegIdx === 0;
+      document.getElementById("btn-next").disabled = activeLegIdx === routeData.legs.length - 1;
+    }
+
+    // Render Inline SVG Map
+    function renderSvgMap() {
+      const routeData = MAP_ROUTES[currentMapDay];
+      const routesLayer = document.getElementById("active-routes-layer");
+      const stopsLayer = document.getElementById("active-stops-layer");
+      routesLayer.innerHTML = "";
+      stopsLayer.innerHTML = "";
+
+      routeData.legs.forEach((leg, idx) => {
+        if (leg.path.length < 2) return;
+        const pts = leg.path.map(p => p.join(",")).join(" ");
+        const isCurrent = idx === activeLegIdx;
+
+        const casing = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        casing.setAttribute("points", pts);
+        casing.setAttribute("fill", "none");
+        casing.setAttribute("stroke", "#ffffff");
+        casing.setAttribute("stroke-width", isCurrent ? "8.5" : "5.5");
+        casing.setAttribute("stroke-linecap", "round");
+        casing.setAttribute("stroke-linejoin", "round");
+        routesLayer.appendChild(casing);
+
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        line.setAttribute("points", pts);
+        line.setAttribute("fill", "none");
+        line.setAttribute("stroke", leg.color);
+        line.setAttribute("stroke-width", isCurrent ? "5" : "3.2");
+        line.setAttribute("stroke-linecap", "round");
+        line.setAttribute("stroke-linejoin", "round");
+        line.setAttribute("opacity", isCurrent ? "1" : "0.42");
+        if (leg.badge === "WALK") {
+          line.setAttribute("stroke-dasharray", "7,6");
+        }
+        routesLayer.appendChild(line);
+      });
+
+      const stopIds = new Set();
+      routeData.legs.forEach(l => l.stops.forEach(s => stopIds.add(s)));
+
+      stopIds.forEach(id => {
+        const st = STOPS[id];
+        if (!st) return;
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+
+        const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        dot.setAttribute("cx", st.x);
+        dot.setAttribute("cy", st.y);
+        dot.setAttribute("r", id === "hotel" ? "8.5" : "7");
+        dot.setAttribute("fill", st.color);
+        dot.setAttribute("stroke", "#ffffff");
+        dot.setAttribute("stroke-width", "2.5");
+        dot.setAttribute("filter", "url(#pin-shadow)");
+        g.appendChild(dot);
+
+        let tx = st.x;
+        let ty = st.y - 13;
+        let anchor = "middle";
+        if (st.pos === "right") { tx = st.x + 12; ty = st.y - 2; anchor = "start"; }
+        else if (st.pos === "left") { tx = st.x - 12; ty = st.y - 2; anchor = "end"; }
+        else if (st.pos === "bottom") { tx = st.x; ty = st.y + 19; anchor = "middle"; }
+
+        const title = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        title.setAttribute("x", tx);
+        title.setAttribute("y", ty);
+        title.setAttribute("text-anchor", anchor);
+        title.setAttribute("font-size", "11");
+        title.setAttribute("font-weight", "800");
+        title.setAttribute("fill", "#0f172a");
+        title.setAttribute("paint-order", "stroke");
+        title.setAttribute("stroke", "#ffffff");
+        title.setAttribute("stroke-width", "3.5");
+        title.textContent = st.name;
+        g.appendChild(title);
+
+        const sub = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        sub.setAttribute("x", tx);
+        sub.setAttribute("y", ty + 12);
+        sub.setAttribute("text-anchor", anchor);
+        sub.setAttribute("font-size", "9.2");
+        sub.setAttribute("font-weight", "600");
+        sub.setAttribute("fill", "#475569");
+        sub.setAttribute("paint-order", "stroke");
+        sub.setAttribute("stroke", "#ffffff");
+        sub.setAttribute("stroke-width", "3");
+        sub.textContent = st.sub;
+        g.appendChild(sub);
+
+        stopsLayer.appendChild(g);
+      });
+
+      updateTravelerMarker();
+    }
+
+    function interpolatePath(path, t) {
+      if (!path || path.length === 0) return [255, 235];
+      if (path.length === 1 || t <= 0) return path[0];
+      if (t >= 1) return path[path.length - 1];
+
+      let total = 0;
+      const lens = [];
+      for (let i = 0; i < path.length - 1; i++) {
+        const d = Math.hypot(path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1]);
+        lens.push(d);
+        total += d;
+      }
+      if (total === 0) return path[0];
+
+      let target = t * total;
+      for (let i = 0; i < lens.length; i++) {
+        if (target <= lens[i] || i === lens.length - 1) {
+          const st = lens[i] === 0 ? 0 : target / lens[i];
+          return [
+            path[i][0] + (path[i + 1][0] - path[i][0]) * st,
+            path[i][1] + (path[i + 1][1] - path[i][1]) * st
+          ];
+        }
+        target -= lens[i];
+      }
+      return path[path.length - 1];
+    }
+
+    function updateTravelerMarker() {
+      const leg = MAP_ROUTES[currentMapDay].legs[activeLegIdx];
+      const hudMode = document.getElementById("hud-mode");
+      hudMode.textContent = leg.mode;
+      hudMode.style.background = leg.color;
+      document.getElementById("hud-title").textContent = `${leg.time}: ${leg.title}`;
+      document.getElementById("hud-duration").textContent = leg.duration;
+
+      const [x, y] = interpolatePath(leg.path, legProgress);
+      const marker = document.getElementById("traveler-marker");
+      marker.setAttribute("transform", `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
+      marker.querySelector("circle").setAttribute("fill", leg.color);
+      document.getElementById("traveler-badge").textContent = leg.badge.length > 5 ? "GO" : leg.badge;
+    }
+
+    function animateStep(ts) {
+      if (!isPlaying) return;
+      if (!lastTime) lastTime = ts;
+      const dt = (ts - lastTime) / 1000;
+      lastTime = ts;
+
+      const legs = MAP_ROUTES[currentMapDay].legs;
+      legProgress += (dt * speedMultiplier) / 2.5;
+
+      if (legProgress >= 1) {
+        if (activeLegIdx < legs.length - 1) {
+          activeLegIdx++;
+          legProgress = 0;
+          renderMapLegs();
+          renderSvgMap();
+        } else {
+          legProgress = 1;
+          updateTravelerMarker();
+          stopAnim();
+          return;
+        }
+      } else {
+        updateTravelerMarker();
+      }
+      rafId = requestAnimationFrame(animateStep);
+    }
+
+    function startAnim() {
+      const legs = MAP_ROUTES[currentMapDay].legs;
+      if (activeLegIdx === legs.length - 1 && legProgress >= 1) {
+        activeLegIdx = 0;
+        legProgress = 0;
+        renderMapLegs();
+        renderSvgMap();
+      }
+      isPlaying = true;
+      lastTime = 0;
+      document.getElementById("btn-play").innerHTML = "&#10074;&#10074; Pause";
+      rafId = requestAnimationFrame(animateStep);
+    }
+
+    function stopAnim() {
+      isPlaying = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      document.getElementById("btn-play").innerHTML = "&#9654; Play Route";
+    }
+
+    // Event Listeners
+    document.getElementById("btn-play").addEventListener("click", () => {
+      if (isPlaying) stopAnim();
+      else startAnim();
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      stopAnim();
+      if (activeLegIdx > 0) {
+        activeLegIdx--;
+        legProgress = 0;
+        renderMapLegs();
+        renderSvgMap();
+      }
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      stopAnim();
+      const legs = MAP_ROUTES[currentMapDay].legs;
+      if (activeLegIdx < legs.length - 1) {
+        activeLegIdx++;
+        legProgress = 0;
+        renderMapLegs();
+        renderSvgMap();
+      }
+    });
+
+    document.querySelectorAll(".action-btn.speed").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".action-btn.speed").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        speedMultiplier = Number(btn.dataset.speed) || 1;
+      });
+    });
+
+    document.querySelectorAll(".map-day-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".map-day-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        stopAnim();
+        currentMapDay = btn.dataset.mapday;
+        activeLegIdx = 0;
+        legProgress = 0;
+        renderMapLegs();
+        renderSvgMap();
+      });
+    });
+
+    // Top Navigation Bar Filtering
+    document.querySelectorAll(".nav-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".nav-pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        const view = pill.dataset.view;
+
+        const day1Sec = document.getElementById("section-day1");
+        const day2Sec = document.getElementById("section-day2");
+        const day34Sec = document.getElementById("section-day34");
+
+        day1Sec.classList.toggle("hidden-section", view !== "all" && view !== "day1");
+        day2Sec.classList.toggle("hidden-section", view !== "all" && view !== "day2");
+        day34Sec.classList.toggle("hidden-section", view !== "all" && view !== "day34");
+
+        if (view === "day1" || view === "day2") {
+          stopAnim();
+          currentMapDay = view;
+          activeLegIdx = 0;
+          legProgress = 0;
+          document.querySelectorAll(".map-day-btn").forEach(b => {
+            b.classList.toggle("active", b.dataset.mapday === view);
+          });
+          renderMapLegs();
+          renderSvgMap();
+        }
+      });
+    });
+
+    // Map Zoom Controls
+    function applyMapZoom() {
+      const vp = document.getElementById("map-viewport");
+      const cx = 420;
+      const cy = 240;
+      const tx = cx * (1 - mapZoom);
+      const ty = cy * (1 - mapZoom);
+      vp.setAttribute("transform", `translate(${tx.toFixed(1)}, ${ty.toFixed(1)}) scale(${mapZoom})`);
+    }
+
+    document.getElementById("btn-zoom-in").addEventListener("click", () => {
+      mapZoom = Math.min(1.8, +(mapZoom + 0.2).toFixed(1));
+      applyMapZoom();
+    });
+
+    document.getElementById("btn-zoom-out").addEventListener("click", () => {
+      mapZoom = Math.max(0.8, +(mapZoom - 0.2).toFixed(1));
+      applyMapZoom();
+    });
+
+    document.getElementById("btn-zoom-reset").addEventListener("click", () => {
+      mapZoom = 1;
+      applyMapZoom();
+    });
+
+    // Collapsible Transit Sequence Panel
+    const legsPanelHeader = document.getElementById("legs-panel-header");
+    const btnToggleLegs = document.getElementById("btn-toggle-legs");
+    const toggleLegsLabel = document.getElementById("toggle-legs-label");
+    const mapLegsList = document.getElementById("map-legs-list");
+
+    function toggleLegsPanel() {
+      const isCollapsed = mapLegsList.classList.toggle("is-collapsed");
+      legsPanelHeader.classList.toggle("is-collapsed", isCollapsed);
+      const expanded = String(!isCollapsed);
+      legsPanelHeader.setAttribute("aria-expanded", expanded);
+      btnToggleLegs.setAttribute("aria-expanded", expanded);
+      toggleLegsLabel.textContent = isCollapsed ? "Expand" : "Collapse";
+    }
+
+    legsPanelHeader.addEventListener("click", (e) => {
+      if (e.target.closest("#btn-toggle-legs")) return;
+      toggleLegsPanel();
+    });
+
+    btnToggleLegs.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleLegsPanel();
+    });
+
+    legsPanelHeader.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleLegsPanel();
+      }
+    });
+
+    // Print Button
+    document.getElementById("btn-print").addEventListener("click", () => {
+      window.print();
+    });
+
+    // Interactive Checklist with LocalStorage
+    const STORAGE_KEY = "munich_dec2026_checklist_v1";
+    function renderChecklist() {
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch (e) {
+        saved = {};
+      }
+
+      const container = document.getElementById("checklist-container");
+      container.innerHTML = "";
+
+      CHECKLIST_ITEMS.forEach(item => {
+        const isChecked = Boolean(saved[item.id]);
+        const label = document.createElement("label");
+        label.className = `check-item ${isChecked ? "checked" : ""}`;
+        label.innerHTML = `
+          <input type="checkbox" ${isChecked ? "checked" : ""} />
+          <span class="check-text">
+            <span class="check-title">${item.title}</span>
+            <span class="check-sub">${item.sub}</span>
+          </span>
+        `;
+        const cb = label.querySelector("input");
+        cb.addEventListener("change", () => {
+          saved[item.id] = cb.checked;
+          label.classList.toggle("checked", cb.checked);
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+          } catch (e) {}
+        });
+        container.appendChild(label);
+      });
+    }
+
+    document.getElementById("btn-reset-checks").addEventListener("click", () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      renderChecklist();
+    });
+
+    // Initialize Page
+    renderFullSchedules();
+    renderMapLegs();
+    renderSvgMap();
+    renderChecklist();
+  </script>
+</body>
+</html>
