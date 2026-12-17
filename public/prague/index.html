@@ -1,0 +1,2208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Prague New Year Travel Hub · Dec 30, 2026 – Jan 3, 2027</title>
+  <style>
+    /* Design Tokens & Responsive Variables */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-muted: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --brand-blue: #1a73e8;
+      --brand-blue-dark: #1557b0;
+      --brand-blue-soft: #e8f0fe;
+      --bohemia-crimson: #991b1b;
+      --festive-red: #b91c1c;
+      --festive-gold: #b45309;
+      --festive-gold-soft: #fef3c7;
+      --forest-green: #15803d;
+      --forest-soft: #dcfce7;
+      --metro-a: #16a34a;
+      --metro-b: #d97706;
+      --tram-red: #dc2626;
+      --airport-blue: #1d4ed8;
+      --walk-slate: #475569;
+      --nye-purple: #6d28d9;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Navigation Bar */
+    .site-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .navbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .site-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #991b1b, #1e3a8a);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nav-pill {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .nav-pill:hover {
+      background: var(--bg-muted);
+      color: var(--text-primary);
+    }
+
+    .nav-pill.active {
+      background: var(--brand-blue-soft);
+      color: var(--brand-blue);
+      border-color: #bfdbfe;
+    }
+
+    .print-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .print-btn:hover {
+      background: var(--bg-muted);
+    }
+
+    /* Editorial Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #2b1331 0%, #5c1928 52%, #1d3557 100%);
+      color: #ffffff;
+      padding: 36px 20px 42px;
+      border-bottom: 4px solid #f59e0b;
+    }
+
+    .hero-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-bottom: 12px;
+    }
+
+    .hero-banner h1 {
+      font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: #e2e8f0;
+      max-width: 840px;
+      margin-bottom: 20px;
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .meta-chip {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-md);
+      padding: 9px 14px;
+      font-size: 0.84rem;
+    }
+
+    .meta-chip span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    .meta-chip strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Main Content Container */
+    .page-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border-subtle);
+    }
+
+    .section-heading h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .section-heading p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* Alert Callouts */
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .callout-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--forest-green);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .callout-box.warning {
+      border-left-color: var(--festive-red);
+      background: #fffafb;
+    }
+
+    .callout-box.gold {
+      border-left-color: var(--festive-gold);
+      background: #fffdf7;
+    }
+
+    .callout-box.purple {
+      border-left-color: var(--nye-purple);
+      background: #faf8ff;
+    }
+
+    .callout-box h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+
+    .callout-box p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* Info / App / NYE Cards */
+    .pass-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .pass-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pass-day {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand-blue);
+    }
+
+    .pass-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 4px 0;
+    }
+
+    .pass-price {
+      display: inline-block;
+      background: var(--forest-soft);
+      color: var(--forest-green);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .pass-price.purple {
+      background: #ede9fe;
+      color: var(--nye-purple);
+    }
+
+    .pass-price.gold {
+      background: var(--festive-gold-soft);
+      color: var(--festive-gold);
+    }
+
+    .pass-desc {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* Interactive Map Workspace */
+    .map-workspace {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .map-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: #fafbfc;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-header h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    /* Collapsible Sequence Panel */
+    .collapsible-header {
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s ease;
+    }
+
+    .collapsible-header:hover {
+      background: #f1f5f9;
+    }
+
+    .collapse-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .collapse-toggle-btn:hover {
+      background: var(--bg-muted);
+      color: var(--text-primary);
+    }
+
+    .collapse-chevron {
+      display: inline-block;
+      transition: transform 0.2s ease;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+
+    .collapsible-header.is-collapsed .collapse-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .timeline-list.is-collapsed {
+      display: none;
+    }
+
+    .map-day-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .map-day-btn {
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .map-day-btn.active {
+      background: var(--brand-blue);
+      color: #ffffff;
+      border-color: var(--brand-blue);
+    }
+
+    .svg-container {
+      position: relative;
+      background: #eef4fa;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    svg#transit-svg-map {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 500px;
+      user-select: none;
+    }
+
+    .zoom-stack {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 10;
+    }
+
+    .zoom-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.96);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .zoom-btn:hover {
+      background: var(--bg-muted);
+    }
+
+    .live-hud {
+      margin: 12px;
+      margin-top: 0;
+      background: rgba(15, 23, 42, 0.93);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+    }
+
+    .hud-badge {
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.76rem;
+      color: #ffffff;
+    }
+
+    .animator-controls {
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .action-btn {
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .action-btn:hover:not(:disabled) {
+      background: var(--bg-muted);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .action-btn.primary {
+      background: var(--brand-blue);
+      color: #ffffff;
+      border-color: var(--brand-blue);
+    }
+
+    .action-btn.primary:hover {
+      background: var(--brand-blue-dark);
+    }
+
+    .action-btn.speed.active {
+      background: var(--text-primary);
+      color: #ffffff;
+      border-color: var(--text-primary);
+    }
+
+    .map-legend {
+      padding: 10px 18px 14px;
+      background: #fafbfc;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 20px;
+      height: 4px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    /* Timeline Cards */
+    .timeline-list {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .timeline-item {
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: #ffffff;
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+
+    .timeline-item:hover {
+      border-color: #94a3b8;
+    }
+
+    .timeline-item.active-leg {
+      border-color: var(--brand-blue);
+      background: #f8fbff;
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.08);
+    }
+
+    .time-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .time-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--brand-blue);
+      background: var(--brand-blue-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .item-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .transit-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border-subtle);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 6px 0;
+    }
+
+    .mode-chip {
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 4px;
+    }
+
+    .item-notes {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .item-tip {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--festive-gold-soft);
+      border: 1px solid #fcd34d;
+      font-size: 0.8rem;
+      color: #78350f;
+      font-weight: 600;
+    }
+
+    /* Full Day Blocks */
+    .day-block {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .day-block.hidden-section {
+      display: none;
+    }
+
+    .day-header-card {
+      background: linear-gradient(90deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid var(--border-subtle);
+      border-left: 5px solid var(--bohemia-crimson);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .day-header-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .day-header-card p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* Checklist Section */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      padding: 16px 18px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .check-item:hover {
+      background: #f8fafc;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--brand-blue);
+      cursor: pointer;
+    }
+
+    .check-item.checked .check-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .check-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .check-sub {
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    .city-strip {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 8px 20px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    .city-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .city-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .city-tab {
+      white-space: nowrap;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+      flex: 0 0 auto;
+      text-decoration: none;
+    }
+
+    .city-num {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--bg-muted);
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+
+    .city-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .city-tab.active {
+      background: var(--brand-blue);
+      border-color: var(--brand-blue);
+      color: #ffffff;
+    }
+
+    .city-tab.active .city-num {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .city-tab.soon {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .city-tab.soon:hover {
+      border-color: var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .city-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    .city-arrow:hover:not(:disabled) {
+      background: var(--bg-muted);
+    }
+
+    .city-arrow:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    /* City swipe toast (mobile / iPad) */
+    .city-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(8px);
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 90;
+      white-space: nowrap;
+    }
+
+    .city-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media print {
+      .site-navbar, .city-strip, .city-toast, .animator-controls, .zoom-stack, .map-day-switcher, .collapse-toggle-btn {
+        display: none !important;
+      }
+      .day-block.hidden-section {
+        display: flex !important;
+      }
+      .timeline-list.is-collapsed {
+        display: flex !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .card, .pass-card, .callout-box {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="site-navbar" aria-label="Primary Navigation">
+    <div class="navbar-inner">
+      <a href="#top" class="site-brand">
+        <div class="brand-icon">PRG</div>
+        <span class="brand-title">Prague New Year Travel Hub</span>
+      </a>
+
+      <div class="nav-pills" role="tablist" aria-label="Itinerary Views">
+        <button type="button" class="nav-pill active" data-view="all">All Days</button>
+        <button type="button" class="nav-pill" data-view="dec30">Dec 30 · Arrival</button>
+        <button type="button" class="nav-pill" data-view="dec31">Dec 31 · NYE</button>
+        <button type="button" class="nav-pill" data-view="jan1">Jan 1 · New Year</button>
+        <button type="button" class="nav-pill" data-view="jan2">Jan 2 · City</button>
+        <button type="button" class="nav-pill" data-view="jan3">Jan 3 · PRG Flight</button>
+      </div>
+
+      <button type="button" class="print-btn" id="btn-print">&#128424; Print / Save PDF</button>
+    </div>
+
+    <!-- Trip City Switcher Strip -->
+    <div class="city-strip" role="navigation" aria-label="Trip cities">
+      <button type="button" class="city-arrow" id="city-prev" title="Previous city" aria-label="Previous city">&lsaquo;</button>
+      <div class="city-tabs" id="city-tabs">
+        <a class="city-tab" href="../munich/"><span class="city-num">1</span>Munich</a>
+        <a class="city-tab" href="../salzburg/"><span class="city-num">2</span>Salzburg</a>
+        <a class="city-tab soon" aria-disabled="true" tabindex="-1"><span class="city-num">3</span>Vienna</a>
+        <a class="city-tab soon" aria-disabled="true" tabindex="-1"><span class="city-num">4</span>Budapest</a>
+        <a class="city-tab active" href="./" aria-current="page"><span class="city-num">5</span>Prague</a>
+      </div>
+      <button type="button" class="city-arrow" id="city-next" title="Next city" aria-label="Next city">&rsaquo;</button>
+    </div>
+  </nav>
+
+  <!-- Hero Header -->
+  <header class="hero-banner" id="top">
+    <div class="hero-inner">
+      <div class="hero-kicker">Dec 30, 2026 – Jan 3, 2027 · Budapest → Prague → Bengaluru</div>
+      <h1>Prague New Year's Eve Itinerary, Apps &amp; Transit Hub</h1>
+      <p class="hero-subtitle">
+        Optimized around your <strong>1:00 PM arrival from Budapest (Wed Dec 30)</strong>, your ultra-central base at <strong>ibis Praha Old Town</strong>, a smart <strong>New Year's Eve plan</strong>, Czech delivery &amp; transit apps, and your <strong>10:20 AM Sunday flight from PRG Terminal 1 to Bengaluru</strong>.
+      </p>
+      <div class="meta-chips">
+        <div class="meta-chip">
+          <span>Hotel &amp; Booking Ref</span>
+          <strong>ibis Praha Old Town · #QVNDJVRT</strong>
+        </div>
+        <div class="meta-chip">
+          <span>Address (Prime Prague 1)</span>
+          <strong>Na Poříčí 5 (2 min to Palladium &amp; Metro B)</strong>
+        </div>
+        <div class="meta-chip">
+          <span>Check-In / Check-Out</span>
+          <strong>Wed Dec 30 (15:00) → Sun Jan 3 (12:00)</strong>
+        </div>
+        <div class="meta-chip">
+          <span>Return Flight to Bengaluru</span>
+          <strong>Sun Jan 3 · PRG 10:20 AM (Leave Hotel ~06:45 AM)</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-container">
+
+    <!-- Smart Prague Efficiency Guardrails -->
+    <section aria-label="Prague Key Guardrails">
+      <div class="callout-grid">
+        <div class="callout-box">
+          <h3>Smart 72-Hour Transit Pass Hack (340 CZK)</h3>
+          <p><strong>Wed Dec 30</strong> is 100% walkable around your hotel! Wait to activate your <strong>72-hour PID Pass (340 CZK / ~&euro;13.50 in PID Lítačka app)</strong> on <strong>Thu Dec 31 at 09:00 AM</strong>—it will stay valid through <strong>Sun Jan 3 at 09:00 AM</strong>, covering all trams, metro, Petřín funicular, AND your airport Trolleybus 59 + luggage!</p>
+        </div>
+        <div class="callout-box purple">
+          <h3>NYE Fireworks Ban &amp; Crowd Strategy</h3>
+          <p>Prague has <strong>no official city fireworks</strong> and strictly bans pyrotechnics in the historic center. Private fireworks still light up the skyline around midnight—skip the chaotic crush on Wenceslas Square and watch from <strong>Letná Park</strong>, a <strong>Vltava River Cruise</strong>, or <strong>Alšovo nábřeží</strong>.</p>
+        </div>
+        <div class="callout-box warning">
+          <h3>Jan 1 Holiday Closures &amp; Saturday Shabbat</h3>
+          <p><strong>Jan 1 (Fri):</strong> Large supermarkets (&gt;200m&sup2;) like Albert in Palladium are closed by law, while Christmas Markets (open until Jan 6!), restaurants, and Wolt/Foodora stay open. <strong>Sat Jan 2:</strong> Jewish Quarter synagogues close for Shabbat—so we placed Josefov on <strong>Wed Dec 30</strong>!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Essential Apps, Transit & Food Delivery Guide -->
+    <section aria-label="Essential Apps and Food Delivery">
+      <div class="section-heading">
+        <div>
+          <h2>Essential Prague Apps, Online Food Delivery &amp; Money Tips</h2>
+          <p>Download and set up these apps before you arrive from Budapest so every tram ride, taxi, and warm meal is effortless.</p>
+        </div>
+      </div>
+      <div class="pass-grid">
+        <div class="pass-card">
+          <div>
+            <div class="pass-day">Public Transit (Metro · Tram · Bus)</div>
+            <div class="pass-name">PID Lítačka (Official App)</div>
+            <span class="pass-price">72h: 340 CZK · 24h: 140 CZK · 30m: 36 CZK</span>
+            <p class="pass-desc">Cheaper than paper tickets! Buy &amp; activate tickets <strong>2 minutes before boarding</strong> (there is a 2-min activation delay). Covers all trams, Metro A/B/C, Petřín Funicular (with 24h/72h pass), and Trolleybus 59 to PRG Airport.</p>
+          </div>
+        </div>
+        <div class="pass-card">
+          <div>
+            <div class="pass-day">Online Food Delivery (Hot Meals)</div>
+            <div class="pass-name">Wolt &amp; Foodora (Dáme jídlo)</div>
+            <span class="pass-price gold">Delivers right to ibis Praha Old Town</span>
+            <p class="pass-desc"><strong>Wolt</strong> has the cleanest English interface and top selection (Czech, Indian, Thai, Ramen, Burgers, cafés) with live GPS tracking. <strong>Foodora</strong> is great for local Czech taverns &amp; late-night bites—lifesavers on cold NYE/Jan 1 nights!</p>
+          </div>
+        </div>
+        <div class="pass-card">
+          <div>
+            <div class="pass-day">Groceries &amp; Quick Supplies</div>
+            <div class="pass-name">Rohlík.cz · Wolt Market · Palladium Mall</div>
+            <span class="pass-price">Albert Supermarket is 2 min walk</span>
+            <p class="pass-desc"><strong>Palladium Mall</strong> (2 min from your hotel) has a large Albert supermarket &amp; pharmacy (stock up on Dec 30 or Dec 31 before 5 PM; closed Jan 1). Need groceries/water on Jan 1? Use <strong>Wolt Market</strong>, <strong>Rohlík.cz</strong>, or nearby <strong>Žabka</strong> convenience stores.</p>
+          </div>
+        </div>
+        <div class="pass-card">
+          <div>
+            <div class="pass-day">Rideshare, Airport &amp; Navigation</div>
+            <div class="pass-name">Bolt · Uber Airport · Mapy.cz</div>
+            <span class="pass-price purple">PRG Airport: ~500–650 CZK (25–30 min)</span>
+            <p class="pass-desc">Use <strong>Bolt</strong> or <strong>Uber</strong> (official PRG partner) for safe, upfront-priced rides—never hail random street taxis. Use <strong>Mapy.cz</strong> for Prague's best walking &amp; hill paths. Always pay by card in <strong>CZK</strong> (decline EUR/INR conversion) and skip Euronet ATMs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- New Year's Eve (Thu Dec 31) Planning Playbook -->
+    <section aria-label="New Year's Eve Planning Guide">
+      <div class="section-heading">
+        <div>
+          <h2>New Year's Eve (Thu Dec 31, 2026) — How &amp; What to Plan</h2>
+          <p>Book your NYE dinner or experience now—Prague's best river cruises, concerts, and restaurants sell out weeks in advance.</p>
+        </div>
+      </div>
+      <div class="pass-grid">
+        <div class="pass-card">
+          <div>
+            <div class="pass-day">Option 1 · Best All-in-One Experience</div>
+            <div class="pass-name">Vltava River NYE Dinner Cruise</div>
+            <span class="pass-price purple">~3,500–5,500 CZK/p · Book Online</span>
+            <p class="pass-desc">Board near Čechův most (12-min walk from ibis Praha Old Town) around 8:00–9:00 PM. Includes heated glass-deck seating, buffet/gala dinner, live music, midnight toast, and unobstructed views near Charles Bridge without freezing in street crowds.</p>
+          </div>
+        </div>
+        <div class="pass-card">
+          <div>
+            <div class="pass-day">Option 2 · Best Free Panoramic View</div>
+            <div class="pass-name">Early Dinner + Letná Park (Metronome)</div>
+            <span class="pass-price">Free Viewpoint · Arrive by 10:30 PM</span>
+            <p class="pass-desc">Book a 6:30–8:30 PM Czech dinner in Old Town/Karlín (e.g., Lokál, Kantýna, Café Imperial), warm up at the hotel, then walk 20 min (or Tram 8/17) to <strong>Letná Plain</strong> by 10:30 PM for sweeping skyline views of the river bend &amp; Prague Castle. Walk back after 12:30 AM.</p>
+          </div>
+        </div>
+        <div class="pass-card">
+          <div>
+            <div class="pass-day">Option 3 · Culture + Festive Market</div>
+            <div class="pass-name">Municipal House Concert + Alšovo nábřeží</div>
+            <span class="pass-price gold">Municipal House is 2 Min from Hotel!</span>
+            <p class="pass-desc">Catch a New Year's Eve classical concert at <strong>Municipal House (Obecní dům)</strong> right next to your hotel or at the <strong>Rudolfinum</strong>, sip hot Svařák at Old Town Square Market (5–8 PM), then watch midnight over the river from <strong>Alšovo nábřeží</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Route Map & Collapsible Transit Sequence -->
+    <section aria-label="Interactive Prague Route Map and Animator">
+      <div class="section-heading">
+        <div>
+          <h2>Interactive Prague Route Mapper &amp; Transit Animator</h2>
+          <p>Switch between Arrival (Dec 30), Castle &amp; NYE (Dec 31), New Year Views (Jan 1–2), and PRG Airport Departure (Jan 3).</p>
+        </div>
+      </div>
+
+      <div class="map-workspace">
+        <!-- Left: Vector Map -->
+        <div class="card">
+          <div class="card-header">
+            <h3 id="map-title">Dec 30 (Wed): Budapest Arrival → ibis Praha Old Town → Old Town &amp; Josefov</h3>
+            <div class="map-day-switcher">
+              <button type="button" class="map-day-btn active" data-mapday="dec30">Dec 30 · Arrival</button>
+              <button type="button" class="map-day-btn" data-mapday="dec31">Dec 31 · Castle &amp; NYE</button>
+              <button type="button" class="map-day-btn" data-mapday="jan12">Jan 1–2 · Views</button>
+              <button type="button" class="map-day-btn" data-mapday="jan3">Jan 3 · PRG Airport</button>
+            </div>
+          </div>
+
+          <div class="svg-container">
+            <div class="zoom-stack">
+              <button type="button" class="zoom-btn" id="btn-zoom-in" title="Zoom In">+</button>
+              <button type="button" class="zoom-btn" id="btn-zoom-out" title="Zoom Out">&minus;</button>
+              <button type="button" class="zoom-btn" id="btn-zoom-reset" title="Reset View" style="font-size:0.74rem;">Fit</button>
+            </div>
+
+            <svg id="transit-svg-map" viewBox="0 0 820 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylized Prague Transit Map">
+              <defs>
+                <pattern id="map-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#dce6f2" stroke-width="1" />
+                </pattern>
+                <filter id="pin-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.22" />
+                </filter>
+              </defs>
+
+              <g id="map-viewport" transform="translate(0,0) scale(1)">
+                <rect x="-200" y="-200" width="1220" height="900" fill="#eef4fa" />
+                <rect x="-200" y="-200" width="1220" height="900" fill="url(#map-grid)" />
+
+                <!-- Prague Geographic Landmarks -->
+                <g id="bg-prague">
+                  <!-- Letná Park -->
+                  <ellipse cx="448" cy="112" rx="76" ry="32" fill="#d5eedb" stroke="#86efac" stroke-width="1.5" />
+                  <text x="448" y="96" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">LETNÁ PARK</text>
+
+                  <!-- Petřín Hill -->
+                  <ellipse cx="242" cy="312" rx="64" ry="44" fill="#d5eedb" stroke="#86efac" stroke-width="1.5" />
+                  <text x="242" y="344" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">PETŘÍN HILL</text>
+
+                  <!-- Vyšehrad Park -->
+                  <ellipse cx="432" cy="452" rx="52" ry="24" fill="#d5eedb" stroke="#86efac" stroke-width="1.5" />
+
+                  <!-- Vltava River Bend -->
+                  <path d="M 385 500 Q 375 390 388 300 Q 402 225 462 178 Q 542 128 655 155" fill="none" stroke="#93c5fd" stroke-width="24" stroke-linecap="round" />
+                  <text x="388" y="378" font-size="10.5" font-weight="800" fill="#1d4ed8" transform="rotate(-84 388 378)">VLTAVA RIVER</text>
+
+                  <!-- Old Town (Staré Město) Highlight -->
+                  <ellipse cx="515" cy="252" rx="88" ry="62" fill="rgba(255,255,255,0.62)" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="6,4" />
+                  <text x="515" y="325" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="middle">STARÉ MĚSTO (OLD TOWN)</text>
+
+                  <!-- Prague Castle Hill -->
+                  <rect x="208" y="168" width="112" height="44" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5" />
+                </g>
+
+                <!-- Dynamic Active Route Polylines -->
+                <g id="active-routes-layer"></g>
+
+                <!-- Dynamic Stops & Labels -->
+                <g id="active-stops-layer"></g>
+
+                <!-- Animated Traveler Marker -->
+                <g id="traveler-marker" transform="translate(658, 295)" filter="url(#pin-shadow)">
+                  <circle cx="0" cy="0" r="14" fill="#16a34a" stroke="#ffffff" stroke-width="3" />
+                  <text id="traveler-badge" x="0" y="4" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle">RAIL</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="live-hud">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="hud-badge" id="hud-mode" style="background:#16a34a;">Arrive ~1:00 PM</span>
+              <strong id="hud-title">13:00 – 13:20: Praha hl.n. / Florenc → ibis Praha Old Town</strong>
+            </div>
+            <span id="hud-duration" style="color:#fde68a;font-weight:700;">10 min walk</span>
+          </div>
+
+          <div class="animator-controls">
+            <div class="btn-row">
+              <button type="button" class="action-btn primary" id="btn-play">&#9654; Play Route</button>
+              <button type="button" class="action-btn" id="btn-prev">&larr; Prev Leg</button>
+              <button type="button" class="action-btn" id="btn-next">Next Leg &rarr;</button>
+            </div>
+            <div class="btn-row">
+              <span style="font-size:0.78rem;font-weight:600;color:#64748b;">Speed:</span>
+              <button type="button" class="action-btn speed active" data-speed="1">1x</button>
+              <button type="button" class="action-btn speed" data-speed="2">2x</button>
+            </div>
+          </div>
+
+          <div class="map-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--tram-red);"></span>Prague Tram (22 / 17 / 8)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--metro-a);"></span>Metro A / Arrival Rail</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--metro-b);"></span>Metro B / Trolleybus 59</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--nye-purple);"></span>NYE Celebration / Cruise</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:repeating-linear-gradient(90deg, #475569 0 5px, transparent 5px 9px);"></span>Walk</span>
+          </div>
+        </div>
+
+        <!-- Right: Collapsible Transit Sequence -->
+        <div class="card" id="legs-panel-card">
+          <div class="card-header collapsible-header" id="legs-panel-header" role="button" tabindex="0" aria-expanded="true" aria-controls="map-legs-list">
+            <h3 id="legs-panel-title">Dec 30 Arrival &amp; Old Town Sequence (Click to Animate)</h3>
+            <button type="button" class="collapse-toggle-btn" id="btn-toggle-legs" aria-expanded="true" aria-controls="map-legs-list">
+              <span id="toggle-legs-label">Collapse</span>
+              <span class="collapse-chevron" aria-hidden="true">&#9662;</span>
+            </button>
+          </div>
+          <div class="timeline-list" id="map-legs-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Day-by-Day Editorial Schedules -->
+    <section class="day-block" id="section-dec30" aria-label="Wed Dec 30 Schedule">
+      <div class="day-header-card">
+        <div>
+          <h3>Day 1 · Wednesday, December 30, 2026 — Budapest Arrival, Josefov &amp; Old Town Lights</h3>
+          <p>Arrive ~1:00 PM &rarr; 10-min walk to ibis Praha Old Town (Bag Drop; Check-in 15:00) &rarr; Jewish Quarter (avoiding Sat Shabbat!) &rarr; Old Town Christmas Market &amp; Charles Bridge by night.</p>
+        </div>
+        <span class="pass-price">Transit Needed: None (100% Walkable!)</span>
+      </div>
+      <div class="timeline-list" style="padding:0;" id="full-dec30-list"></div>
+    </section>
+
+    <section class="day-block" id="section-dec31" aria-label="Thu Dec 31 NYE Schedule">
+      <div class="day-header-card" style="border-left-color:#6d28d9;">
+        <div>
+          <h3>Day 2 · Thursday, December 31, 2026 (New Year's Eve) — Prague Castle, Malá Strana &amp; NYE</h3>
+          <p>Activate 72-hour PID Pass at 09:00 AM &rarr; Prague Castle &amp; St. Vitus early &rarr; Lesser Town &amp; Charles Bridge &rarr; Afternoon recharge &rarr; NYE Dinner, River Cruise or Letná Park Midnight Countdown.</p>
+        </div>
+        <span class="pass-price purple">Activate 72h PID Pass (340 CZK) at 09:00 AM</span>
+      </div>
+      <div class="timeline-list" style="padding:0;" id="full-dec31-list"></div>
+    </section>
+
+    <section class="day-block" id="section-jan1" aria-label="Fri Jan 1 New Year's Day Schedule">
+      <div class="day-header-card" style="border-left-color:#15803d;">
+        <div>
+          <h3>Day 3 · Friday, January 1, 2027 (New Year's Day) — Brunch, Petřín Hill &amp; Vyšehrad Sunset</h3>
+          <p>Relaxed New Year's morning &rarr; Petřín Lookout Tower &amp; Strahov Monastery views &rarr; Vyšehrad Fortress sunset over the Vltava &rarr; Traditional Czech New Year lentil soup (Čočka).</p>
+        </div>
+        <span class="pass-price">Covered by 72h PID Pass (Incl. Funicular)</span>
+      </div>
+      <div class="timeline-list" style="padding:0;" id="full-jan1-list"></div>
+    </section>
+
+    <section class="day-block" id="section-jan2" aria-label="Sat Jan 2 Schedule">
+      <div class="day-header-card" style="border-left-color:#b45309;">
+        <div>
+          <h3>Day 4 · Saturday, January 2, 2027 — Wenceslas Square, Dancing House &amp; Farewell Shopping</h3>
+          <p>National Museum &amp; Wenceslas Square &rarr; Dancing House &amp; Náplavka Riverside &rarr; Last-minute souvenirs at Palladium Mall (2 min from hotel) &rarr; Final Czech feast &amp; pack for early PRG flight.</p>
+        </div>
+        <span class="pass-price gold">Covered by 72h PID Pass · Pack Tonight!</span>
+      </div>
+      <div class="timeline-list" style="padding:0;" id="full-jan2-list"></div>
+    </section>
+
+    <section class="day-block" id="section-jan3" aria-label="Sun Jan 3 Departure Schedule">
+      <div class="day-header-card" style="border-left-color:#1d4ed8;">
+        <div>
+          <h3>Day 5 · Sunday, January 3, 2027 — Early PRG Airport Transfer &amp; 10:20 AM Flight to Bengaluru</h3>
+          <p>Leave ibis Praha Old Town by 06:45 AM for PRG Terminal 1 (Non-Schengen). Choose 25-min Bolt/Uber (~550 CZK) OR free Metro + Trolleybus 59 on your active 72h PID Pass.</p>
+        </div>
+        <span class="pass-price">Flight: PRG Terminal 1 · 10:20 AM → BLR</span>
+      </div>
+      <div class="timeline-list" style="padding:0;" id="full-jan3-list"></div>
+    </section>
+
+    <!-- Interactive Checklist -->
+    <section class="card" aria-label="Prague Pre-Trip Checklist">
+      <div class="card-header">
+        <div>
+          <h3>Prague New Year Prep &amp; App Checklist</h3>
+          <p style="font-size:0.8rem;color:#64748b;">Saved automatically in your browser</p>
+        </div>
+        <button type="button" class="action-btn" id="btn-reset-checks">Reset Checklist</button>
+      </div>
+      <div class="checklist-grid" id="checklist-container"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // Map Landmarks on 820x500 Prague Vector Canvas
+    const STOPS = {
+      hlavni: { id: "hlavni", name: "Praha hl.n. / Florenc", sub: "Arrive ~1:00 PM from Budapest", x: 662, y: 286, color: "#16a34a", pos: "bottom" },
+      hotel: { id: "hotel", name: "ibis Praha Old Town", sub: "Na Poříčí 5 · #QVNDJVRT", x: 584, y: 214, color: "#0f172a", pos: "right" },
+      oldtown: { id: "oldtown", name: "Old Town Square & Clock", sub: "Christmas Market (Open till Jan 6)", x: 492, y: 252, color: "#b91c1c", pos: "bottom" },
+      josefov: { id: "josefov", name: "Josefov (Jewish Quarter)", sub: "Visit Dec 30 (Closed Sat Shabbat)", x: 468, y: 204, color: "#b45309", pos: "top" },
+      bridge: { id: "bridge", name: "Charles Bridge", sub: "Iconic Gothic Statues & Views", x: 392, y: 266, color: "#991b1b", pos: "bottom" },
+      castle: { id: "castle", name: "Prague Castle & St. Vitus", sub: "Tram 22 · Arrive 09:30 AM", x: 262, y: 190, color: "#d97706", pos: "top" },
+      malastrana: { id: "malastrana", name: "Malá Strana (Lesser Town)", sub: "Nerudova St. & Czech Lunch", x: 318, y: 248, color: "#15803d", pos: "left" },
+      letna: { id: "letna", name: "Letná Park / River Cruise", sub: "NYE Midnight Skyline (By 10:30 PM)", x: 448, y: 118, color: "#6d28d9", pos: "top" },
+      petrin: { id: "petrin", name: "Petřín Lookout & Strahov", sub: "Funicular Included in 72h Pass", x: 242, y: 310, color: "#15803d", pos: "left" },
+      vysehrad: { id: "vysehrad", name: "Vyšehrad Fortress", sub: "Golden-Hour River Sunset", x: 432, y: 448, color: "#dc2626", pos: "right" },
+      wenceslas: { id: "wenceslas", name: "Wenceslas Sq & Dancing House", sub: "National Museum & Riverside", x: 525, y: 342, color: "#b45309", pos: "right" },
+      veleslavin: { id: "veleslavin", name: "Nádraží Veleslavín (Metro A)", sub: "Transfer to Trolleybus 59", x: 215, y: 112, color: "#16a34a", pos: "bottom" },
+      airport: { id: "airport", name: "PRG Airport (Terminal 1)", sub: "10:20 AM Flight to Bengaluru", x: 96, y: 84, color: "#1d4ed8", pos: "right" }
+    };
+
+    // Animated Map Route Legs
+    const MAP_ROUTES = {
+      dec30: {
+        title: "Dec 30 (Wed): Budapest Arrival → ibis Praha Old Town → Josefov & Old Town",
+        legs: [
+          {
+            time: "13:00 – 13:20",
+            title: "Arrive from Budapest & Walk to ibis Praha Old Town",
+            mode: "Walk (10 min)",
+            badge: "WALK",
+            color: "#16a34a",
+            duration: "10 mins",
+            transit: "Praha hl.n. (10-min walk or Tram 5/26) or ÚAN Florenc (8-min walk) → Na Poříčí 5",
+            notes: "Drop your suitcases at ibis Praha Old Town (Booking #QVNDJVRT; standard check-in 15:00) and grab a quick Czech lunch nearby at Palladium or Café Imperial.",
+            path: [[662, 286], [625, 250], [584, 214]],
+            stops: ["hlavni", "hotel"]
+          },
+          {
+            time: "14:00 – 16:00",
+            title: "Josefov (Jewish Quarter) — Before Saturday Shabbat!",
+            mode: "Walk (10 min)",
+            badge: "WALK",
+            color: "#b45309",
+            duration: "10 min walk",
+            transit: "Walk west from ibis Praha Old Town via Dlouhá to Spanish Synagogue & Old Cemetery",
+            notes: "Visiting Josefov on Dec 30 avoids Jan 1 holiday crowds and Saturday Shabbat closures. Last winter admission is 16:00 (closes 16:30).",
+            path: [[584, 214], [525, 206], [468, 204]],
+            stops: ["hotel", "josefov"]
+          },
+          {
+            time: "16:15 – 18:15",
+            title: "Check-In, Old Town Square Market & Astronomical Clock",
+            mode: "Walk (6 min)",
+            badge: "WALK",
+            color: "#b91c1c",
+            duration: "6 min walk",
+            transit: "Powder Tower → Celetná Street → Old Town Square Christmas Market (Open till Jan 6)",
+            notes: "See the giant glowing Christmas tree, Astronomical Clock chime on the hour, and sip hot Svařák (mulled wine). Swing by ibis to check in anytime after 15:00.",
+            path: [[468, 204], [492, 252]],
+            stops: ["josefov", "oldtown"]
+          },
+          {
+            time: "18:30 – 20:30",
+            title: "Evening Stroll Across Illuminated Charles Bridge & Dinner",
+            mode: "Walk (8 min)",
+            badge: "WALK",
+            color: "#475569",
+            duration: "8 min walk",
+            transit: "Karlova Street → Charles Bridge night lights → Return to ibis Praha Old Town",
+            notes: "Charles Bridge is magical after dusk with Prague Castle glowing above the Vltava. Dine in Old Town or order Wolt/Foodora back to your room.",
+            path: [[492, 252], [392, 266], [492, 252], [584, 214]],
+            stops: ["oldtown", "bridge", "hotel"]
+          }
+        ]
+      },
+      dec31: {
+        title: "Dec 31 (Thu · NYE): Prague Castle → Malá Strana → NYE Dinner & Midnight View",
+        legs: [
+          {
+            time: "09:00 – 09:30",
+            title: "Activate 72h PID Pass & Ride to Prague Castle",
+            mode: "Metro B/A + Tram 22",
+            badge: "TRAM 22",
+            color: "#dc2626",
+            duration: "~22 mins",
+            transit: "Activate 340 CZK 72h pass in PID Lítačka → Metro B/A to Malostranská → Tram 22 to Pražský hrad",
+            notes: "Activating at 09:00 AM keeps your pass valid right through Sun Jan 3 at 09:00 AM (covering your PRG airport ride!). Arrive early for St. Vitus Cathedral & Golden Lane.",
+            path: [[584, 214], [468, 204], [358, 196], [262, 190]],
+            stops: ["hotel", "castle"]
+          },
+          {
+            time: "12:30 – 15:30",
+            title: "Walk Down Nerudova St. to Malá Strana & Charles Bridge",
+            mode: "Walk (Downhill)",
+            badge: "WALK",
+            color: "#15803d",
+            duration: "20 min walk",
+            transit: "Prague Castle → Nerudova Street → Malá Strana Lunch → Kampa Island & Charles Bridge",
+            notes: "Enjoy an all-downhill baroque walk with classic Czech lunch (roast duck or svíčková) before crossing Charles Bridge back toward Old Town.",
+            path: [[262, 190], [318, 248], [392, 266], [492, 252], [584, 214]],
+            stops: ["castle", "malastrana", "bridge", "hotel"]
+          },
+          {
+            time: "19:30 – 00:30",
+            title: "New Year's Eve Dinner / River Cruise & Letná Midnight Views",
+            mode: "Walk / Tram 17",
+            badge: "NYE",
+            color: "#6d28d9",
+            duration: "~15 mins",
+            transit: "Reserved NYE Dinner or Vltava Cruise (Čechův most) → Letná Park by 22:30 → Walk Home",
+            notes: "Skip crowded Wenceslas Square! Watch midnight skyline fireworks from Letná Park or a river cruise deck, then walk 15–20 min back to ibis Praha Old Town.",
+            path: [[584, 214], [505, 162], [448, 118], [518, 172], [584, 214]],
+            stops: ["hotel", "letna"]
+          }
+        ]
+      },
+      jan12: {
+        title: "Jan 1–2 (Fri–Sat): Petřín Hill, Vyšehrad Sunset & Wenceslas / Dancing House",
+        legs: [
+          {
+            time: "Jan 1 · 12:30",
+            title: "Tram 22 to Petřín Hill, Lookout Tower & Strahov Views",
+            mode: "Tram + Funicular",
+            badge: "TRAM",
+            color: "#15803d",
+            duration: "~20 mins",
+            transit: "Náměstí Republiky → Tram to Újezd → Petřín Funicular (FREE on 72h pass!) to Lookout Tower",
+            notes: "Panoramic New Year's Day views over Prague's red rooftops. Walk 10 min north to Strahov Monastery courtyard for iconic skyline photos.",
+            path: [[584, 214], [450, 266], [345, 292], [242, 310]],
+            stops: ["hotel", "petrin"]
+          },
+          {
+            time: "Jan 1 · 15:30",
+            title: "Tram 17 Along the Vltava to Vyšehrad Fortress Sunset",
+            mode: "Tram 17",
+            badge: "TRAM 17",
+            color: "#dc2626",
+            duration: "~18 mins",
+            transit: "Riverside Tram 17 south to Výtoň → Walk up to Vyšehrad ramparts (~16:12 winter sunset)",
+            notes: "Peaceful medieval fortress overlooking the river bend—much quieter than Prague Castle and stunning at dusk.",
+            path: [[242, 310], [375, 360], [432, 448]],
+            stops: ["petrin", "vysehrad"]
+          },
+          {
+            time: "Jan 2 · 10:00",
+            title: "Wenceslas Square, National Museum, Dancing House & Palladium",
+            mode: "Metro / Walk",
+            badge: "METRO",
+            color: "#b45309",
+            duration: "~15 mins",
+            transit: "ibis Praha Old Town → Wenceslas Square & National Museum → Dancing House → Palladium Mall",
+            notes: "Explore New Town's grand boulevard, snap photos at the Dancing House, and grab last-minute Czech souvenirs & snacks at Palladium Mall (2 min from hotel).",
+            path: [[432, 448], [525, 342], [584, 214]],
+            stops: ["vysehrad", "wenceslas", "hotel"]
+          }
+        ]
+      },
+      jan3: {
+        title: "Jan 3 (Sun): Early 06:45 AM Airport Transfer to PRG Terminal 1 (10:20 AM → BLR)",
+        legs: [
+          {
+            time: "06:45 – 07:10",
+            title: "Option A (Fastest): Bolt / Uber Direct to PRG Terminal 1",
+            mode: "Bolt / Uber",
+            badge: "BOLT",
+            color: "#1d4ed8",
+            duration: "25–30 mins",
+            transit: "Door-to-door from ibis Praha Old Town (Na Poříčí 5) → PRG Terminal 1 (~500–650 CZK)",
+            notes: "Sunday morning traffic is very light. Flights to Bengaluru (Non-Schengen) depart from Terminal 1—arriving by 07:20 AM gives 3 full hours for bags, VAT refund & passport control.",
+            path: [[584, 214], [380, 152], [215, 112], [96, 84]],
+            stops: ["hotel", "airport"]
+          },
+          {
+            time: "06:45 – 07:35",
+            title: "Option B (Free on 72h PID Pass): Metro B → A → Trolleybus 59",
+            mode: "Metro + Bus 59",
+            badge: "BUS 59",
+            color: "#16a34a",
+            duration: "~48 mins",
+            transit: "Náměstí Republiky (Metro B) → Můstek (Metro A) → Nádraží Veleslavín → Trolleybus 59 to T1",
+            notes: "Completely covered (including luggage!) if you activated your 72h PID Pass at 09:00 AM on Dec 31. Trolleybus 59 runs every 5–10 minutes directly to Terminal 1.",
+            path: [[584, 214], [492, 252], [350, 175], [215, 112], [96, 84]],
+            stops: ["hotel", "veleslavin", "airport"]
+          }
+        ]
+      }
+    };
+
+    // Detailed Full-Page Schedules
+    const FULL_SCHEDULES = {
+      dec30: [
+        {
+          time: "13:00 – 13:30",
+          title: "Arrive in Prague from Budapest & Drop Bags at ibis Praha Old Town",
+          mode: "Walk (10 min)",
+          color: "#16a34a",
+          transit: "Praha hlavní nádraží (10–12 min walk or Tram 5/26) OR ÚAN Florenc (8 min walk) → Na Poříčí 5",
+          notes: "Your hotel (Booking #QVNDJVRT) is ideally located right beside Náměstí Republiky and Palladium Mall. Drop luggage at reception (check-in opens 15:00) and grab a coffee or quick Czech lunch nearby."
+        },
+        {
+          time: "14:00 – 16:00",
+          title: "Josefov (Jewish Quarter) — Spanish Synagogue & Old Jewish Cemetery",
+          mode: "Walk (10 min)",
+          color: "#b45309",
+          transit: "Walk 10 min west from ibis Praha Old Town to U Staré školy / Maiselova",
+          notes: "Smart scheduling: Jewish Quarter museums are CLOSED on Saturdays (Shabbat) and busy on Jan 1—visiting on Wed Dec 30 afternoon (last entry 16:00) lets you see Europe's oldest active synagogue smoothly."
+        },
+        {
+          time: "16:00 – 18:15",
+          title: "Hotel Check-In (15:00+), Powder Tower & Old Town Square Christmas Market",
+          mode: "Walk (6 min)",
+          color: "#b91c1c",
+          transit: "Check in at ibis Praha Old Town → Powder Tower (2 min) → Celetná St. → Old Town Square",
+          notes: "Prague's famous Christmas Market runs right through January 6! Watch the Astronomical Clock chime on the hour, admire the giant tree, and enjoy hot Svařák (mulled wine) & fresh Trdelník.",
+          tip: "Stock-Up Tip: Pop into Albert Supermarket inside Palladium Mall (2 min from hotel) for water, snacks & fruit before Jan 1 holiday closures."
+        },
+        {
+          time: "18:30 – 21:00",
+          title: "Charles Bridge Night Lights & Welcome Czech Dinner",
+          mode: "Walk (8 min)",
+          color: "#475569",
+          transit: "Old Town Square → Karlova St. → Charles Bridge → Dinner in Old Town (or Wolt/Foodora)",
+          notes: "Walk across Charles Bridge under the gas lamps with Prague Castle illuminated ahead. For dinner, try Lokál Dlouhááá (classic Pilsner & Czech dishes), Kantýna, or order cozy Wolt delivery to your hotel."
+        }
+      ],
+      dec31: [
+        {
+          time: "09:00 – 09:30",
+          title: "Activate 72-Hour PID Pass (340 CZK) & Ride Tram 22 to Prague Castle",
+          mode: "PID Lítačka + Tram 22",
+          color: "#dc2626",
+          transit: "Activate 72h pass at 09:00 AM → Metro B/A to Malostranská → Tram 22 uphill to Pražský hrad",
+          notes: "Activating at 09:00 AM today means this single 340 CZK pass covers Dec 31, Jan 1, Jan 2, AND your Sun Jan 3 morning ride to PRG Airport (valid until Sun 09:00 AM)!",
+          tip: "Reminder: Activate your digital ticket in the PID Lítačka app 2 minutes BEFORE stepping onto the metro/tram."
+        },
+        {
+          time: "09:30 – 12:30",
+          title: "Prague Castle Complex: St. Vitus Cathedral, Old Royal Palace & Golden Lane",
+          mode: "Castle Walk",
+          color: "#d97706",
+          transit: "Enter via Powder Bridge or 2nd Courtyard (security check is fastest before 10:00 AM)",
+          notes: "Explore the stained glass of St. Vitus Cathedral, St. George's Basilica, and tiny colorful cottages along Golden Lane (check NYE early closing—usually 15:00–16:00 on Dec 31)."
+        },
+        {
+          time: "12:30 – 15:30",
+          title: "Downhill Walk via Nerudova Street, Malá Strana Lunch & Kampa Island",
+          mode: "Walk (Downhill)",
+          color: "#15803d",
+          transit: "Prague Castle → Nerudova St. → Malostranské náměstí → John Lennon Wall → Charles Bridge",
+          notes: "Stop for a hearty Czech lunch in Malá Strana (Lokál U Bílé kuželky or U Glaubiců), stroll Kampa Island & the Lennon Wall, and walk back across Charles Bridge in daylight."
+        },
+        {
+          time: "16:00 – 18:30",
+          title: "Warm Up & Recharge at ibis Praha Old Town",
+          mode: "Hotel Break",
+          color: "#0f172a",
+          transit: "Return to Na Poříčí 5 · Rest & layer up for cold midnight temperatures (-1°C to 3°C)",
+          notes: "Essential NYE pacing! Rest your feet, charge phones/power banks, and put on thermal layers, gloves, and warm socks before heading out for the evening."
+        },
+        {
+          time: "19:30 – 00:45",
+          title: "New Year's Eve Celebration & Midnight Countdown",
+          mode: "NYE Plan",
+          color: "#6d28d9",
+          transit: "Choice of: Vltava River Dinner Cruise (Čechův most) OR Reserved Dinner + Letná Park (by 22:30)",
+          notes: "Prague bans pyrotechnics in the center, so skip Wenceslas Square's chaotic crowds. Enjoy a warm dinner cruise or watch midnight fireworks across the skyline from Letná Park or Alšovo nábřeží, then walk 15–20 min back to your hotel (avoiding surge-priced taxis).",
+          tip: "NYE Booking Alert: Reserve your NYE dinner table, river cruise, or Municipal House concert ASAP—walk-ins are nearly impossible on Dec 31."
+        }
+      ],
+      jan1: [
+        {
+          time: "10:30 – 12:15",
+          title: "Relaxed New Year's Day Brunch (Open Cafés & Restaurants)",
+          mode: "Metro / Walk",
+          color: "#15803d",
+          transit: "Hotel breakfast OR walk to Café Imperial (2 min) / Eska in Karlín (12 min) / Café Savoy",
+          notes: "Enjoy a slow New Year's morning! Note that large supermarkets (>200m²) are closed on Jan 1 by Czech law, but cafés, restaurants, Christmas markets, and Wolt/Foodora are open."
+        },
+        {
+          time: "12:30 – 15:00",
+          title: "Petřín Hill, Lookout Tower & Strahov Monastery Viewpoint",
+          mode: "Tram + Funicular",
+          color: "#16a34a",
+          transit: "Tram to Újezd → Petřín Funicular (included in 72h PID Pass!) → Strahov Monastery",
+          notes: "Climb the mini-Eiffel Petřín Tower for sweeping 360° winter views, visit the Mirror Maze, and stroll over to Strahov Monastery's terrace (and historic brewery)."
+        },
+        {
+          time: "15:30 – 17:30",
+          title: "Vyšehrad Fortress & Golden-Hour Sunset Over the Vltava",
+          mode: "Tram 17",
+          color: "#dc2626",
+          transit: "Scenic riverside Tram 17 south to Výtoň → 10-min walk up to Vyšehrad ramparts",
+          notes: "Watch the ~16:12 PM winter sunset from Vyšehrad's peaceful medieval walls, visit the Basilica of St. Peter & St. Paul, and see the Slavín Cemetery (Dvořák & Smetana)."
+        },
+        {
+          time: "18:00 – 20:30",
+          title: "Old Town Market Mulled Wine & Traditional Czech New Year Dinner",
+          mode: "Metro C / Walk",
+          color: "#b45309",
+          transit: "Metro C (Vyšehrad) or Tram 17 back to Old Town",
+          notes: "Follow Czech New Year's Day tradition by trying lentil soup (Čočka) for prosperity in 2027—or treat yourself to a cozy Indian/Asian feast via Wolt if you're craving spice!"
+        }
+      ],
+      jan2: [
+        {
+          time: "09:30 – 12:30",
+          title: "Wenceslas Square, National Museum & Lucerna Passage",
+          mode: "Walk (10 min)",
+          color: "#b45309",
+          transit: "Walk south from ibis Praha Old Town via Na Příkopě to Wenceslas Square",
+          notes: "Tour the grand neo-Renaissance National Museum (dome viewpoint!) and peek inside Art Nouveau Lucerna Passage to see David Černý's famous upside-down horse statue."
+        },
+        {
+          time: "13:00 – 15:30",
+          title: "Dancing House, Náplavka Riverside & Café Slavia",
+          mode: "Tram 17 / Walk",
+          color: "#dc2626",
+          transit: "Walk or Tram to Jiráskovo náměstí (Dancing House) → Stroll north along the Vltava",
+          notes: "Photograph the iconic curved Dancing House, stroll the riverside embankment (feed swans / browse Saturday market stalls if running), and warm up with strudel at historic Café Slavia."
+        },
+        {
+          time: "16:00 – 19:00",
+          title: "Last-Minute Shopping at Palladium Mall & Packing for Early Flight",
+          mode: "Walk (2 min)",
+          color: "#0f172a",
+          transit: "Palladium Mall & Kotva area right across from ibis Praha Old Town",
+          notes: "Pick up Bohemian crystal, garnet jewelry, Becherovka, or Czech chocolates. Remember to ask for Tax-Free (VAT refund) forms on purchases over 2,000 CZK in a single store!",
+          tip: "Early Night Tip: Pack tonight and check in online for your 10:20 AM PRG → BLR flight so your 06:45 AM departure is stress-free."
+        }
+      ],
+      jan3: [
+        {
+          time: "06:30 – 06:45 AM",
+          title: "Early Check-Out from ibis Praha Old Town",
+          mode: "Hotel Check-Out",
+          color: "#0f172a",
+          transit: "Na Poříčí 5 · Drop room key at 24-hour reception (standard check-out is 12:00)",
+          notes: "Leaving at 06:45 AM puts you at PRG Terminal 1 around 07:15–07:35 AM—giving a smooth ~3-hour buffer for your 10:20 AM international flight to Bengaluru."
+        },
+        {
+          time: "06:45 – 07:30 AM",
+          title: "Transfer to Václav Havel Airport Prague (PRG — Terminal 1)",
+          mode: "Bolt/Uber OR Bus 59",
+          color: "#1d4ed8",
+          transit: "Option A: Bolt/Uber (~25–30 min, 500–650 CZK) · Option B: Free on 72h Pass (Metro B→A→Trolleybus 59, ~48 min)",
+          notes: "Non-Schengen flights (to Bengaluru) depart from TERMINAL 1. (Option C: Airport Express bus from Praha hl.n. costs 200 CZK/person, ~35–40 min).",
+          tip: "VAT Refund Reminder: If claiming Tax-Free refunds, get Czech Customs stamps at Terminal 1 Departure Hall BEFORE checking in your luggage!"
+        },
+        {
+          time: "10:20 AM",
+          title: "Depart PRG Terminal 1 → Bengaluru (BLR)",
+          mode: "International Flight",
+          color: "#16a34a",
+          transit: "PRG Terminal 1 (Non-Schengen) · Passport Control & Security at Gate",
+          notes: "Note that at PRG Terminal 1, security screening happens right at the individual departure gate area—head to your gate ~45–50 minutes before boarding. Safe flight home!"
+        }
+      ]
+    };
+
+    const CHECKLIST_ITEMS = [
+      { id: "prg_apps", title: "Download PID Lítačka, Bolt, Uber, Wolt & Foodora", sub: "Add your payment card before arriving from Budapest" },
+      { id: "prg_nye", title: "Book New Year's Eve Dinner / River Cruise / Concert (Dec 31)", sub: "Top Prague NYE spots sell out weeks ahead; confirm re-entry if watching midnight outside" },
+      { id: "prg_pass", title: "Activate 72h PID Pass (340 CZK) on Thu Dec 31 at 09:00 AM", sub: "Valid until Sun Jan 3 at 09:00 AM—covers Dec 31, Jan 1, Jan 2 & PRG Airport Bus 59" },
+      { id: "prg_stockup", title: "Buy Water & Snacks at Palladium Albert on Dec 30/31", sub: "Large Czech supermarkets (>200m²) are closed by law on Fri Jan 1" },
+      { id: "prg_czk", title: "Always Pay in CZK on Card & Avoid Euronet ATMs", sub: "Decline dynamic currency conversion (EUR/INR) to save 10–15%" },
+      { id: "prg_flight", title: "Check-In Online Sat Jan 2 & Set 06:00 AM Alarm for Sun Jan 3", sub: "Leave ibis Praha Old Town by 06:45 AM for PRG Terminal 1 (10:20 AM → BLR)" }
+    ];
+
+    // Interactive State
+    let currentMapDay = "dec30";
+    let activeLegIdx = 0;
+    let isPlaying = false;
+    let speedMultiplier = 1;
+    let legProgress = 0;
+    let rafId = null;
+    let lastTime = 0;
+    let mapZoom = 1;
+
+    // Render Full Editorial Schedules
+    function renderFullSchedules() {
+      ["dec30", "dec31", "jan1", "jan2", "jan3"].forEach(key => {
+        const container = document.getElementById(`full-${key}-list`);
+        if (!container) return;
+        container.innerHTML = "";
+        FULL_SCHEDULES[key].forEach(item => {
+          const el = document.createElement("div");
+          el.className = "timeline-item";
+          el.style.cursor = "default";
+          el.innerHTML = `
+            <div class="time-row">
+              <span class="time-badge">${item.time}</span>
+              <span class="mode-chip" style="background:${item.color};">${item.mode}</span>
+            </div>
+            <div class="item-title">${item.title}</div>
+            <div class="transit-strip">${item.transit}</div>
+            <p class="item-notes">${item.notes}</p>
+            ${item.tip ? `<div class="item-tip">${item.tip}</div>` : ""}
+          `;
+          container.appendChild(el);
+        });
+      });
+    }
+
+    // Render Collapsible Map Sequence Sidebar
+    function renderMapLegs() {
+      const routeData = MAP_ROUTES[currentMapDay];
+      document.getElementById("map-title").textContent = routeData.title;
+      const panelTitles = {
+        dec30: "Dec 30 Arrival & Old Town Sequence (Click to Animate)",
+        dec31: "Dec 31 Castle & NYE Sequence (Click to Animate)",
+        jan12: "Jan 1–2 Views & City Sequence (Click to Animate)",
+        jan3: "Jan 3 PRG Airport Transfer Options (Click to Animate)"
+      };
+      document.getElementById("legs-panel-title").textContent =
+        panelTitles[currentMapDay] || "Transit Sequence (Click to Animate)";
+
+      const listEl = document.getElementById("map-legs-list");
+      listEl.innerHTML = "";
+
+      routeData.legs.forEach((leg, idx) => {
+        const card = document.createElement("div");
+        card.className = `timeline-item ${idx === activeLegIdx ? "active-leg" : ""}`;
+        card.innerHTML = `
+          <div class="time-row">
+            <span class="time-badge">${leg.time}</span>
+            <span style="font-size:0.78rem;font-weight:700;color:#475569;">${leg.duration}</span>
+          </div>
+          <div class="item-title">${idx + 1}. ${leg.title}</div>
+          <div class="transit-strip">
+            <span class="mode-chip" style="background:${leg.color};">${leg.badge}</span>
+            <span>${leg.transit}</span>
+          </div>
+          <p class="item-notes">${leg.notes}</p>
+        `;
+        card.addEventListener("click", () => {
+          stopAnim();
+          activeLegIdx = idx;
+          legProgress = 0;
+          renderMapLegs();
+          renderSvgMap();
+        });
+        listEl.appendChild(card);
+      });
+
+      document.getElementById("btn-prev").disabled = activeLegIdx === 0;
+      document.getElementById("btn-next").disabled = activeLegIdx === routeData.legs.length - 1;
+    }
+
+    // Render Inline SVG Map
+    function renderSvgMap() {
+      const routeData = MAP_ROUTES[currentMapDay];
+      const routesLayer = document.getElementById("active-routes-layer");
+      const stopsLayer = document.getElementById("active-stops-layer");
+      routesLayer.innerHTML = "";
+      stopsLayer.innerHTML = "";
+
+      routeData.legs.forEach((leg, idx) => {
+        if (leg.path.length < 2) return;
+        const pts = leg.path.map(p => p.join(",")).join(" ");
+        const isCurrent = idx === activeLegIdx;
+
+        const casing = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        casing.setAttribute("points", pts);
+        casing.setAttribute("fill", "none");
+        casing.setAttribute("stroke", "#ffffff");
+        casing.setAttribute("stroke-width", isCurrent ? "8.5" : "5.5");
+        casing.setAttribute("stroke-linecap", "round");
+        casing.setAttribute("stroke-linejoin", "round");
+        routesLayer.appendChild(casing);
+
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        line.setAttribute("points", pts);
+        line.setAttribute("fill", "none");
+        line.setAttribute("stroke", leg.color);
+        line.setAttribute("stroke-width", isCurrent ? "5" : "3.2");
+        line.setAttribute("stroke-linecap", "round");
+        line.setAttribute("stroke-linejoin", "round");
+        line.setAttribute("opacity", isCurrent ? "1" : "0.42");
+        if (leg.badge === "WALK") {
+          line.setAttribute("stroke-dasharray", "7,6");
+        }
+        routesLayer.appendChild(line);
+      });
+
+      const stopIds = new Set();
+      routeData.legs.forEach(l => l.stops.forEach(s => stopIds.add(s)));
+
+      stopIds.forEach(id => {
+        const st = STOPS[id];
+        if (!st) return;
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+
+        const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        dot.setAttribute("cx", st.x);
+        dot.setAttribute("cy", st.y);
+        dot.setAttribute("r", id === "hotel" ? "8.5" : "7");
+        dot.setAttribute("fill", st.color);
+        dot.setAttribute("stroke", "#ffffff");
+        dot.setAttribute("stroke-width", "2.5");
+        dot.setAttribute("filter", "url(#pin-shadow)");
+        g.appendChild(dot);
+
+        let tx = st.x;
+        let ty = st.y - 13;
+        let anchor = "middle";
+        if (st.pos === "right") { tx = st.x + 12; ty = st.y - 2; anchor = "start"; }
+        else if (st.pos === "left") { tx = st.x - 12; ty = st.y - 2; anchor = "end"; }
+        else if (st.pos === "bottom") { tx = st.x; ty = st.y + 19; anchor = "middle"; }
+
+        const title = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        title.setAttribute("x", tx);
+        title.setAttribute("y", ty);
+        title.setAttribute("text-anchor", anchor);
+        title.setAttribute("font-size", "11");
+        title.setAttribute("font-weight", "800");
+        title.setAttribute("fill", "#0f172a");
+        title.setAttribute("paint-order", "stroke");
+        title.setAttribute("stroke", "#ffffff");
+        title.setAttribute("stroke-width", "3.5");
+        title.textContent = st.name;
+        g.appendChild(title);
+
+        const sub = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        sub.setAttribute("x", tx);
+        sub.setAttribute("y", ty + 12);
+        sub.setAttribute("text-anchor", anchor);
+        sub.setAttribute("font-size", "9.2");
+        sub.setAttribute("font-weight", "600");
+        sub.setAttribute("fill", "#475569");
+        sub.setAttribute("paint-order", "stroke");
+        sub.setAttribute("stroke", "#ffffff");
+        sub.setAttribute("stroke-width", "3");
+        sub.textContent = st.sub;
+        g.appendChild(sub);
+
+        stopsLayer.appendChild(g);
+      });
+
+      updateTravelerMarker();
+    }
+
+    // Smooth Marker Interpolation
+    function interpolatePath(path, t) {
+      if (!path || path.length === 0) return [584, 214];
+      if (path.length === 1 || t <= 0) return path[0];
+      if (t >= 1) return path[path.length - 1];
+
+      let total = 0;
+      const lens = [];
+      for (let i = 0; i < path.length - 1; i++) {
+        const d = Math.hypot(path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1]);
+        lens.push(d);
+        total += d;
+      }
+      if (total === 0) return path[0];
+
+      let target = t * total;
+      for (let i = 0; i < lens.length; i++) {
+        if (target <= lens[i] || i === lens.length - 1) {
+          const st = lens[i] === 0 ? 0 : target / lens[i];
+          return [
+            path[i][0] + (path[i + 1][0] - path[i][0]) * st,
+            path[i][1] + (path[i + 1][1] - path[i][1]) * st
+          ];
+        }
+        target -= lens[i];
+      }
+      return path[path.length - 1];
+    }
+
+    function updateTravelerMarker() {
+      const leg = MAP_ROUTES[currentMapDay].legs[activeLegIdx];
+      const hudMode = document.getElementById("hud-mode");
+      hudMode.textContent = leg.mode;
+      hudMode.style.background = leg.color;
+      document.getElementById("hud-title").textContent = `${leg.time}: ${leg.title}`;
+      document.getElementById("hud-duration").textContent = leg.duration;
+
+      const [x, y] = interpolatePath(leg.path, legProgress);
+      const marker = document.getElementById("traveler-marker");
+      marker.setAttribute("transform", `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
+      marker.querySelector("circle").setAttribute("fill", leg.color);
+      document.getElementById("traveler-badge").textContent = leg.badge.length > 5 ? "GO" : leg.badge;
+    }
+
+    function animateStep(ts) {
+      if (!isPlaying) return;
+      if (!lastTime) lastTime = ts;
+      const dt = (ts - lastTime) / 1000;
+      lastTime = ts;
+
+      const legs = MAP_ROUTES[currentMapDay].legs;
+      legProgress += (dt * speedMultiplier) / 2.5;
+
+      if (legProgress >= 1) {
+        if (activeLegIdx < legs.length - 1) {
+          activeLegIdx++;
+          legProgress = 0;
+          renderMapLegs();
+          renderSvgMap();
+        } else {
+          legProgress = 1;
+          updateTravelerMarker();
+          stopAnim();
+          return;
+        }
+      } else {
+        updateTravelerMarker();
+      }
+      rafId = requestAnimationFrame(animateStep);
+    }
+
+    function startAnim() {
+      const legs = MAP_ROUTES[currentMapDay].legs;
+      if (activeLegIdx === legs.length - 1 && legProgress >= 1) {
+        activeLegIdx = 0;
+        legProgress = 0;
+        renderMapLegs();
+        renderSvgMap();
+      }
+      isPlaying = true;
+      lastTime = 0;
+      document.getElementById("btn-play").innerHTML = "&#10074;&#10074; Pause";
+      rafId = requestAnimationFrame(animateStep);
+    }
+
+    function stopAnim() {
+      isPlaying = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      document.getElementById("btn-play").innerHTML = "&#9654; Play Route";
+    }
+
+    // Playback & Map Switcher Controls
+    document.getElementById("btn-play").addEventListener("click", () => {
+      if (isPlaying) stopAnim();
+      else startAnim();
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      stopAnim();
+      if (activeLegIdx > 0) {
+        activeLegIdx--;
+        legProgress = 0;
+        renderMapLegs();
+        renderSvgMap();
+      }
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      stopAnim();
+      const legs = MAP_ROUTES[currentMapDay].legs;
+      if (activeLegIdx < legs.length - 1) {
+        activeLegIdx++;
+        legProgress = 0;
+        renderMapLegs();
+        renderSvgMap();
+      }
+    });
+
+    document.querySelectorAll(".action-btn.speed").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".action-btn.speed").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        speedMultiplier = Number(btn.dataset.speed) || 1;
+      });
+    });
+
+    document.querySelectorAll(".map-day-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".map-day-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        stopAnim();
+        currentMapDay = btn.dataset.mapday;
+        activeLegIdx = 0;
+        legProgress = 0;
+        renderMapLegs();
+        renderSvgMap();
+      });
+    });
+
+    // Top Navigation Filtering
+    document.querySelectorAll(".nav-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".nav-pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        const view = pill.dataset.view;
+
+        ["dec30", "dec31", "jan1", "jan2", "jan3"].forEach(dayKey => {
+          const sec = document.getElementById(`section-${dayKey}`);
+          if (sec) sec.classList.toggle("hidden-section", view !== "all" && view !== dayKey);
+        });
+
+        const viewToMap = { dec30: "dec30", dec31: "dec31", jan1: "jan12", jan2: "jan12", jan3: "jan3" };
+        if (viewToMap[view]) {
+          const targetMap = viewToMap[view];
+          stopAnim();
+          currentMapDay = targetMap;
+          activeLegIdx = 0;
+          legProgress = 0;
+          document.querySelectorAll(".map-day-btn").forEach(b => {
+            b.classList.toggle("active", b.dataset.mapday === targetMap);
+          });
+          renderMapLegs();
+          renderSvgMap();
+        }
+      });
+    });
+
+    // Map Zoom Controls
+    function applyMapZoom() {
+      const vp = document.getElementById("map-viewport");
+      const cx = 420;
+      const cy = 240;
+      const tx = cx * (1 - mapZoom);
+      const ty = cy * (1 - mapZoom);
+      vp.setAttribute("transform", `translate(${tx.toFixed(1)}, ${ty.toFixed(1)}) scale(${mapZoom})`);
+    }
+
+    document.getElementById("btn-zoom-in").addEventListener("click", () => {
+      mapZoom = Math.min(1.8, +(mapZoom + 0.2).toFixed(1));
+      applyMapZoom();
+    });
+
+    document.getElementById("btn-zoom-out").addEventListener("click", () => {
+      mapZoom = Math.max(0.8, +(mapZoom - 0.2).toFixed(1));
+      applyMapZoom();
+    });
+
+    document.getElementById("btn-zoom-reset").addEventListener("click", () => {
+      mapZoom = 1;
+      applyMapZoom();
+    });
+
+    // Collapsible Transit Sequence Panel
+    const legsPanelHeader = document.getElementById("legs-panel-header");
+    const btnToggleLegs = document.getElementById("btn-toggle-legs");
+    const toggleLegsLabel = document.getElementById("toggle-legs-label");
+    const mapLegsList = document.getElementById("map-legs-list");
+
+    function toggleLegsPanel() {
+      const isCollapsed = mapLegsList.classList.toggle("is-collapsed");
+      legsPanelHeader.classList.toggle("is-collapsed", isCollapsed);
+      const expanded = String(!isCollapsed);
+      legsPanelHeader.setAttribute("aria-expanded", expanded);
+      btnToggleLegs.setAttribute("aria-expanded", expanded);
+      toggleLegsLabel.textContent = isCollapsed ? "Expand" : "Collapse";
+    }
+
+    legsPanelHeader.addEventListener("click", (e) => {
+      if (e.target.closest("#btn-toggle-legs")) return;
+      toggleLegsPanel();
+    });
+
+    btnToggleLegs.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleLegsPanel();
+    });
+
+    legsPanelHeader.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleLegsPanel();
+      }
+    });
+
+    // Print / Save PDF
+    document.getElementById("btn-print").addEventListener("click", () => {
+      window.print();
+    });
+
+    // LocalStorage Checklist
+    const STORAGE_KEY = "prague_nye_2026_checklist_v1";
+    function renderChecklist() {
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch (e) {
+        saved = {};
+      }
+
+      const container = document.getElementById("checklist-container");
+      container.innerHTML = "";
+
+      CHECKLIST_ITEMS.forEach(item => {
+        const isChecked = Boolean(saved[item.id]);
+        const label = document.createElement("label");
+        label.className = `check-item ${isChecked ? "checked" : ""}`;
+        label.innerHTML = `
+          <input type="checkbox" ${isChecked ? "checked" : ""} />
+          <span class="check-text">
+            <span class="check-title">${item.title}</span>
+            <span class="check-sub">${item.sub}</span>
+          </span>
+        `;
+        const cb = label.querySelector("input");
+        cb.addEventListener("change", () => {
+          saved[item.id] = cb.checked;
+          label.classList.toggle("checked", cb.checked);
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+          } catch (e) {}
+        });
+        container.appendChild(label);
+      });
+    }
+
+    document.getElementById("btn-reset-checks").addEventListener("click", () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      renderChecklist();
+    });
+
+    // Trip City Switcher (strip + arrows + keyboard + swipe on touch devices)
+    const TRIP_CITIES = [
+      { slug: "munich", name: "Munich", live: true },
+      { slug: "salzburg", name: "Salzburg", live: true },
+      { slug: "vienna", name: "Vienna", live: false },
+      { slug: "budapest", name: "Budapest", live: false },
+      { slug: "prague", name: "Prague", live: true }
+    ];
+    const CURRENT_CITY = "prague";
+    const TRIP_BASE = "../";
+
+    const liveCities = TRIP_CITIES.filter(c => c.live);
+    const currentIdx = liveCities.findIndex(c => c.slug === CURRENT_CITY);
+
+    const cityPrevBtn = document.getElementById("city-prev");
+    const cityNextBtn = document.getElementById("city-next");
+
+    function updateCityArrows() {
+      cityPrevBtn.disabled = currentIdx <= 0;
+      cityNextBtn.disabled = currentIdx >= liveCities.length - 1;
+    }
+    updateCityArrows();
+
+    function goToCity(slug) {
+      window.location.href = TRIP_BASE + slug + "/";
+    }
+
+    cityPrevBtn.addEventListener("click", () => {
+      if (currentIdx > 0) goToCity(liveCities[currentIdx - 1].slug);
+    });
+    cityNextBtn.addEventListener("click", () => {
+      if (currentIdx < liveCities.length - 1) goToCity(liveCities[currentIdx + 1].slug);
+    });
+
+    // Keyboard: left/right arrows switch city (ignored while typing or on form controls)
+    document.addEventListener("keydown", (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+      if (e.key === "ArrowLeft" && currentIdx > 0) {
+        goToCity(liveCities[currentIdx - 1].slug);
+      } else if (e.key === "ArrowRight" && currentIdx < liveCities.length - 1) {
+        goToCity(liveCities[currentIdx + 1].slug);
+      }
+    });
+
+    // Horizontal swipe navigation between cities (touch devices only)
+    const swipeToast = document.createElement("div");
+    swipeToast.className = "city-toast";
+    document.body.appendChild(swipeToast);
+    let toastTimer = null;
+    function showCityToast(text) {
+      swipeToast.textContent = text;
+      swipeToast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => swipeToast.classList.remove("show"), 1100);
+    }
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchStartT = 0;
+    let swipeHandled = false;
+
+    document.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) { swipeHandled = true; return; }
+      const t = e.target;
+      swipeHandled = Boolean(t.closest(".svg-container, .map-legs-list, button, a, input, select, textarea, label, .nav-pills, .city-tabs"));
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchStartT = Date.now();
+    }, { passive: true });
+
+    document.addEventListener("touchend", (e) => {
+      if (swipeHandled) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      const dt = Date.now() - touchStartT;
+      const absX = Math.abs(dx);
+      if (dt < 650 && absX >= 70 && absX > Math.abs(dy) * 1.6) {
+        if (dx < 0 && currentIdx < liveCities.length - 1) {
+          showCityToast("→ " + liveCities[currentIdx + 1].name);
+          goToCity(liveCities[currentIdx + 1].slug);
+        } else if (dx > 0 && currentIdx > 0) {
+          showCityToast("← " + liveCities[currentIdx - 1].name);
+          goToCity(liveCities[currentIdx - 1].slug);
+        } else {
+          showCityToast(dx < 0 ? "Last city" : "First city");
+        }
+      }
+    }, { passive: true });
+
+    // Initialize Page on Window Load
+    window.onload = function () {
+      renderFullSchedules();
+      renderMapLegs();
+      renderSvgMap();
+      renderChecklist();
+    };
+  </script>
+</body>
+</html>

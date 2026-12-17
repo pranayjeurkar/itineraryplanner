@@ -17,6 +17,7 @@ const nextConfig: NextConfig = {
       // Add a line for every new city page.
       { source: "/munich", destination: "/munich/index.html", permanent: false },
       { source: "/salzburg", destination: "/salzburg/index.html", permanent: false },
+      { source: "/prague", destination: "/prague/index.html", permanent: false },
     ];
   },
   /* config options here */
