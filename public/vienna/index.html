@@ -1,0 +1,2131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vienna Christmas Travel Hub · Dec 24–27, 2026</title>
+  <style>
+    /* Design Tokens & Responsive Variables */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-muted: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --brand-blue: #1a73e8;
+      --brand-blue-dark: #1557b0;
+      --brand-blue-soft: #e8f0fe;
+      --imperial-crimson: #991b1b;
+      --imperial-gold: #b45309;
+      --festive-gold-soft: #fef3c7;
+      --forest-green: #15803d;
+      --forest-soft: #dcfce7;
+      --u1-red: #dc2626;
+      --u2-purple: #7c3aed;
+      --u4-green: #16a34a;
+      --tram-d: #d97706;
+      --rail-blue: #1d4ed8;
+      --walk-slate: #475569;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Navigation Bar */
+    .site-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .navbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .site-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #991b1b, #b45309);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nav-pill {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .nav-pill:hover {
+      background: var(--bg-muted);
+      color: var(--text-primary);
+    }
+
+    .nav-pill.active {
+      background: var(--brand-blue-soft);
+      color: var(--brand-blue);
+      border-color: #bfdbfe;
+    }
+
+    .print-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .print-btn:hover {
+      background: var(--bg-muted);
+    }
+
+    /* Imperial Vienna Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #450a0a 0%, #7f1d1d 52%, #1e293b 100%);
+      color: #ffffff;
+      padding: 36px 20px 42px;
+      border-bottom: 4px solid #f59e0b;
+    }
+
+    .hero-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-bottom: 12px;
+    }
+
+    .hero-banner h1 {
+      font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: #e2e8f0;
+      max-width: 860px;
+      margin-bottom: 20px;
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .meta-chip {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-md);
+      padding: 9px 14px;
+      font-size: 0.84rem;
+    }
+
+    .meta-chip span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    .meta-chip strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Main Content Container */
+    .page-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border-subtle);
+    }
+
+    .section-heading h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .section-heading p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* Alert Callouts */
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .callout-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--forest-green);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .callout-box.warning {
+      border-left-color: var(--imperial-crimson);
+      background: #fffafb;
+    }
+
+    .callout-box.gold {
+      border-left-color: var(--imperial-gold);
+      background: #fffdf7;
+    }
+
+    .callout-box.blue {
+      border-left-color: var(--brand-blue);
+      background: #f8fbff;
+    }
+
+    .callout-box h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+
+    .callout-box p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* Info / Transit / Market Cards */
+    .pass-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .pass-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pass-day {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand-blue);
+    }
+
+    .pass-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 4px 0;
+    }
+
+    .pass-price {
+      display: inline-block;
+      background: var(--forest-soft);
+      color: var(--forest-green);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .pass-price.crimson {
+      background: #fee2e2;
+      color: var(--imperial-crimson);
+    }
+
+    .pass-price.gold {
+      background: var(--festive-gold-soft);
+      color: var(--imperial-gold);
+    }
+
+    .pass-price.blue {
+      background: var(--brand-blue-soft);
+      color: var(--brand-blue);
+    }
+
+    .pass-desc {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* Interactive Map Workspace */
+    .map-workspace {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .map-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: #fafbfc;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-header h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    /* Collapsible Sequence Panel */
+    .collapsible-header {
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s ease;
+    }
+
+    .collapsible-header:hover {
+      background: #f1f5f9;
+    }
+
+    .collapse-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .collapse-toggle-btn:hover {
+      background: var(--bg-muted);
+      color: var(--text-primary);
+    }
+
+    .collapse-chevron {
+      display: inline-block;
+      transition: transform 0.2s ease;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+
+    .collapsible-header.is-collapsed .collapse-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .timeline-list.is-collapsed {
+      display: none;
+    }
+
+    .map-day-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .map-day-btn {
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .map-day-btn.active {
+      background: var(--brand-blue);
+      color: #ffffff;
+      border-color: var(--brand-blue);
+    }
+
+    .svg-container {
+      position: relative;
+      background: #eef4fa;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    svg#transit-svg-map {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 500px;
+      user-select: none;
+    }
+
+    .zoom-stack {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 10;
+    }
+
+    .zoom-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.96);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .zoom-btn:hover {
+      background: var(--bg-muted);
+    }
+
+    .live-hud {
+      margin: 12px;
+      margin-top: 0;
+      background: rgba(15, 23, 42, 0.93);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+    }
+
+    .hud-badge {
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.76rem;
+      color: #ffffff;
+    }
+
+    .animator-controls {
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .action-btn {
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .action-btn:hover:not(:disabled) {
+      background: var(--bg-muted);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .action-btn.primary {
+      background: var(--brand-blue);
+      color: #ffffff;
+      border-color: var(--brand-blue);
+    }
+
+    .action-btn.primary:hover {
+      background: var(--brand-blue-dark);
+    }
+
+    .action-btn.speed.active {
+      background: var(--text-primary);
+      color: #ffffff;
+      border-color: var(--text-primary);
+    }
+
+    .map-legend {
+      padding: 10px 18px 14px;
+      background: #fafbfc;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 20px;
+      height: 4px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    /* Timeline Cards */
+    .timeline-list {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .timeline-item {
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: #ffffff;
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+
+    .timeline-item:hover {
+      border-color: #94a3b8;
+    }
+
+    .timeline-item.active-leg {
+      border-color: var(--brand-blue);
+      background: #f8fbff;
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.08);
+    }
+
+    .time-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .time-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--brand-blue);
+      background: var(--brand-blue-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .item-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .transit-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border-subtle);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 6px 0;
+    }
+
+    .mode-chip {
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 4px;
+    }
+
+    .item-notes {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .item-tip {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--festive-gold-soft);
+      border: 1px solid #fcd34d;
+      font-size: 0.8rem;
+      color: #78350f;
+      font-weight: 600;
+    }
+
+    /* Full Day Blocks */
+    .day-block {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .day-block.hidden-section {
+      display: none;
+    }
+
+    .day-header-card {
+      background: linear-gradient(90deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid var(--border-subtle);
+      border-left: 5px solid var(--imperial-crimson);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .day-header-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .day-header-card p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* Checklist Section */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      padding: 16px 18px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .check-item:hover {
+      background: #f8fafc;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--brand-blue);
+      cursor: pointer;
+    }
+
+    .check-item.checked .check-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .check-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .check-sub {
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    /* Trip City Switcher Strip */
+    .city-strip {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 8px 20px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    .city-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .city-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .city-tab {
+      white-space: nowrap;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+      flex: 0 0 auto;
+      text-decoration: none;
+    }
+
+    .city-num {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--bg-muted);
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+
+    .city-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .city-tab.active {
+      background: var(--brand-blue);
+      border-color: var(--brand-blue);
+      color: #ffffff;
+    }
+
+    .city-tab.active .city-num {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .city-tab.soon {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .city-tab.soon:hover {
+      border-color: var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .city-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    .city-arrow:hover:not(:disabled) {
+      background: var(--bg-muted);
+    }
+
+    .city-arrow:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    /* City swipe toast (mobile / iPad) */
+    .city-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(8px);
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 90;
+      white-space: nowrap;
+    }
+
+    .city-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media print {
+      .site-navbar, .city-strip, .city-toast, .animator-controls, .zoom-stack, .map-day-switcher, .collapse-toggle-btn {
+        display: none !important;
+      }
+      .day-block.hidden-section {
+        display: flex !important;
+      }
+      .timeline-list.is-collapsed {
+        display: flex !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .card, .pass-card, .callout-box {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="site-navbar" aria-label="Primary Navigation">
+    <div class="navbar-inner">
+      <a href="#top" class="site-brand">
+        <div class="brand-icon">VIE</div>
+        <span class="brand-title">Vienna Christmas Travel Hub</span>
+      </a>
+
+      <div class="nav-pills" role="tablist" aria-label="Itinerary Views">
+        <button type="button" class="nav-pill active" data-view="all">All Days (Dec 24–27)</button>
+        <button type="button" class="nav-pill" data-view="dec24">Dec 24 · Christmas Eve</button>
+        <button type="button" class="nav-pill" data-view="dec25">Dec 25 · Belvedere &amp; KHM</button>
+        <button type="button" class="nav-pill" data-view="dec26">Dec 26 · Schönbrunn</button>
+        <button type="button" class="nav-pill" data-view="dec27">Dec 27 · To Budapest</button>
+      </div>
+
+      <button type="button" class="print-btn" id="btn-print">&#128424; Print / Save PDF</button>
+    </div>
+    <!-- Trip City Switcher Strip -->
+    <div class="city-strip" role="navigation" aria-label="Trip cities">
+      <button type="button" class="city-arrow" id="city-prev" title="Previous city" aria-label="Previous city">&lsaquo;</button>
+      <div class="city-tabs" id="city-tabs">
+        <a class="city-tab" href="../munich/"><span class="city-num">1</span>Munich</a>
+        <a class="city-tab" href="../salzburg/"><span class="city-num">2</span>Salzburg</a>
+        <a class="city-tab active" href="./" aria-current="page"><span class="city-num">3</span>Vienna</a>
+        <a class="city-tab" href="../budapest/"><span class="city-num">4</span>Budapest</a>
+        <a class="city-tab" href="../prague/"><span class="city-num">5</span>Prague</a>
+      </div>
+      <button type="button" class="city-arrow" id="city-next" title="Next city" aria-label="Next city">&rsaquo;</button>
+    </div>
+  </nav>
+
+  <!-- Hero Header -->
+  <header class="hero-banner" id="top">
+    <div class="hero-inner">
+      <div class="hero-kicker">Dec 24 – Dec 27, 2026 · Salzburg → Vienna → Budapest · 2 Adults</div>
+      <h1>Vienna Christmas Itinerary, Booked Museums &amp; Transit Hub</h1>
+      <p class="hero-subtitle">
+        Built around your direct U1 base at <strong>ibis Wien Messe</strong>, your confirmed <strong>Christmas Day (Dec 25)</strong> bookings for <strong>Upper Belvedere (09:30 AM)</strong> and <strong>Kunsthistorisches Museum (02:30 PM)</strong>, exact <strong>Christmas Eve/Day market hours</strong>, and smooth rail transfers from Salzburg and onward to Budapest.
+      </p>
+      <div class="meta-chips">
+        <div class="meta-chip">
+          <span>Vienna Hotel (U1 Direct)</span>
+          <strong>ibis Wien Messe · Lassallestraße 7A (2 min to U1 Vorgartenstraße)</strong>
+        </div>
+        <div class="meta-chip">
+          <span>Check-In / Check-Out</span>
+          <strong>Thu Dec 24 (15:00) → Sun Dec 27 (12:00)</strong>
+        </div>
+        <div class="meta-chip">
+          <span>BOOKED · Fri Dec 25 (09:30 AM)</span>
+          <strong>Upper Belvedere · 2 Tickets (€46.00 · 15-min window)</strong>
+        </div>
+        <div class="meta-chip">
+          <span>BOOKED · Fri Dec 25 (02:30 PM)</span>
+          <strong>Kunsthistorisches Museum (€22.00 · Verify 2nd Ticket!)</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-container">
+
+    <!-- Key Christmas Guardrails -->
+    <section aria-label="Vienna Christmas Guardrails">
+      <div class="callout-grid">
+        <div class="callout-box warning">
+          <h3>Christmas Eve (Thu Dec 24) Early Closures</h3>
+          <p>In Austria, <strong>Dec 24 (Heiliger Abend)</strong> is a quiet family evening. Shops close by <strong>1:00–2:00 PM</strong>, and most restaurants close by 4–6 PM unless pre-booked. Hit <strong>Rathausplatz Christkindlmarkt</strong> (open until <strong>6:30 PM</strong>) or <strong>Prater Wintermarkt</strong> (till <strong>5:00 PM</strong>), and reserve a Christmas Eve dinner table!</p>
+        </div>
+        <div class="callout-box gold">
+          <h3>Confirmed Dec 25 Art Day: Zero-Transfer Tram D Link!</h3>
+          <p>Your two bookings pair seamlessly: enter <strong>Upper Belvedere at 09:30 AM</strong> (arrive by 09:15 for the 15-min window), browse the Belvedere Market (opens 11 AM), then ride direct <strong>Tram D</strong> along the Ringstraße straight to <strong>Kunsthistorisches Museum</strong> for your <strong>2:30 PM</strong> slot! <em>(Quick check: your KHM order shows €22 for 1 adult—double-check if you need a 2nd KHM ticket!)</em></p>
+        </div>
+        <div class="callout-box">
+          <h3>ibis Wien Messe = Direct U1 Superpower</h3>
+          <p><strong>U1 Vorgartenstraße</strong> is 2 minutes from your hotel and connects you directly with zero transfers to <strong>Wien Hauptbahnhof (11 min)</strong> for Salzburg/Budapest trains, <strong>Stephansplatz (5 min)</strong>, and <strong>Karlsplatz (7 min)</strong>—completely bypassing Vienna's 2026 inner-city S-Bahn construction!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transit Pass, Apps & Christmas Market Hours -->
+    <section aria-label="Vienna Transit, Apps and Market Hours">
+      <div class="section-heading">
+        <div>
+          <h2>Best 2026 Vienna Transit Pass, Apps &amp; Dec 24–26 Market Hours</h2>
+          <p>Wiener Linien updated its pass structure in 2026—here is the cheapest pass for your 4-day stay plus which markets stay open on Christmas.</p>
+        </div>
+      </div>
+      <div class="pass-grid">
+        <div class="pass-card">
+          <div>
+            <div class="pass-day">Best Transit Pass · Dec 24–27</div>
+            <div class="pass-name">Digital 7-Day VIENNA Ticket (WienMobil App)</div>
+            <span class="pass-price">&euro;25.20 / adult (Cheaper than 3&times; 24h!)</span>
+            <p class="pass-desc">In 2026, a single ride is &euro;3.00 digital (&euro;3.20 paper) and 24h is &euro;10.20. For 4 days (Dec 24–27), the <strong>Digital 7-Day Ticket (&euro;25.20)</strong> in the <strong>WienMobil</strong> app gives unlimited U-Bahn, Tram D, and buses all stay—covering your arrivals &amp; departures to Wien Hbf!</p>
+          </div>
+        </div>
+        <div class="pass-card">
+          <div>
+            <div class="pass-day">Intercity Trains · Salzburg &amp; Budapest</div>
+            <div class="pass-name">ÖBB Railjet / WESTbahn / RegioJet</div>
+            <span class="pass-price blue">Salzburg: ~2h 25m · Budapest: ~2h 40m</span>
+            <p class="pass-desc"><strong>Dec 24:</strong> Direct ÖBB Railjet arrives at <strong>Wien Hbf</strong> (direct U1 to hotel!). <em>(WESTbahn arrives at Westbahnhof—take U3→U1).</em> <strong>Dec 27:</strong> Direct ÖBB Railjet/EC trains depart Wien Hbf every 1–2h to <strong>Budapest-Keleti</strong>. Book early in the <strong>ÖBB App</strong>!</p>
+          </div>
+        </div>
+        <div class="pass-card">
+          <div>
+            <div class="pass-day">Markets Open Dec 24, 25 &amp; 26</div>
+            <div class="pass-name">2026 Vienna Christmas Market Hours</div>
+            <span class="pass-price crimson">Most Close Dec 26 · Prater &amp; Schönbrunn Jan 6</span>
+            <p class="pass-desc"><strong>Rathausplatz:</strong> Dec 24 till 6:30 PM; Dec 25–26 till 10 PM.<br/><strong>Maria-Theresien-Platz (at KHM):</strong> Dec 24–25: 11–4 PM; Dec 26: 10–3 PM.<br/><strong>Belvedere Market:</strong> Dec 24–27: 11–5 PM.<br/><strong>Schönbrunn &amp; Prater:</strong> Open through Jan 6!</p>
+          </div>
+        </div>
+        <div class="pass-card">
+          <div>
+            <div class="pass-day">Food Delivery &amp; Rideshare Apps</div>
+            <div class="pass-name">Lieferando · Wolt · Foodora · Uber / Bolt</div>
+            <span class="pass-price gold">Holiday Lifesavers on Dec 24–25</span>
+            <p class="pass-desc">Supermarkets (Billa/Spar) are closed Dec 24 afternoon through Dec 26 (except tiny train-station shops like <strong>Interspar Pronto at Wien Hbf / Praterstern</strong>!). For hot meals delivered to <strong>ibis Wien Messe</strong>, use <strong>Wolt</strong>, <strong>Foodora</strong>, or <strong>Lieferando</strong>.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Route Map & Collapsible Transit Sequence -->
+    <section aria-label="Interactive Vienna Route Map and Animator">
+      <div class="section-heading">
+        <div>
+          <h2>Interactive Vienna Route Mapper &amp; Transit Animator</h2>
+          <p>Switch between Christmas Eve (Dec 24), Booked Art Day (Dec 25), Schönbrunn &amp; Hofburg (Dec 26), and Budapest Departure (Dec 27).</p>
+        </div>
+      </div>
+
+      <div class="map-workspace">
+        <!-- Left: Vector Map -->
+        <div class="card">
+          <div class="card-header">
+            <h3 id="map-title">Dec 24 (Thu · Christmas Eve): Wien Hbf → ibis Wien Messe → Rathausplatz &amp; Prater</h3>
+            <div class="map-day-switcher">
+              <button type="button" class="map-day-btn active" data-mapday="dec24">Dec 24 · Eve</button>
+              <button type="button" class="map-day-btn" data-mapday="dec25">Dec 25 · Art Day</button>
+              <button type="button" class="map-day-btn" data-mapday="dec26">Dec 26 · Schönbrunn</button>
+              <button type="button" class="map-day-btn" data-mapday="dec27">Dec 27 · Budapest</button>
+            </div>
+          </div>
+
+          <div class="svg-container">
+            <div class="zoom-stack">
+              <button type="button" class="zoom-btn" id="btn-zoom-in" title="Zoom In">+</button>
+              <button type="button" class="zoom-btn" id="btn-zoom-out" title="Zoom Out">&minus;</button>
+              <button type="button" class="zoom-btn" id="btn-zoom-reset" title="Reset View" style="font-size:0.74rem;">Fit</button>
+            </div>
+
+            <svg id="transit-svg-map" viewBox="0 0 820 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylized Vienna Transit Map">
+              <defs>
+                <pattern id="map-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#dce6f2" stroke-width="1" />
+                </pattern>
+                <filter id="pin-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.22" />
+                </filter>
+              </defs>
+
+              <g id="map-viewport" transform="translate(0,0) scale(1)">
+                <rect x="-200" y="-200" width="1220" height="900" fill="#eef4fa" />
+                <rect x="-200" y="-200" width="1220" height="900" fill="url(#map-grid)" />
+
+                <!-- Vienna Geographic Landmarks -->
+                <g id="bg-vienna">
+                  <!-- Danube River (Northeast) -->
+                  <path d="M 650 0 Q 720 110 795 225" fill="none" stroke="#93c5fd" stroke-width="26" stroke-linecap="round" />
+                  <text x="730" y="102" font-size="10" font-weight="800" fill="#1d4ed8" transform="rotate(52 730 102)">DANUBE</text>
+
+                  <!-- Danube Canal (Donaukanal) -->
+                  <path d="M 420 0 Q 495 140 580 265 Q 645 355 715 495" fill="none" stroke="#bfdbfe" stroke-width="14" stroke-linecap="round" />
+                  <text x="530" y="176" font-size="9" font-weight="700" fill="#1e40af" transform="rotate(55 530 176)">DONAUKANAL</text>
+
+                  <!-- Prater Green Park -->
+                  <ellipse cx="678" cy="218" rx="68" ry="48" fill="#d5eedb" stroke="#86efac" stroke-width="1.5" />
+                  <text x="678" y="248" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">PRATER PARK</text>
+
+                  <!-- Schönbrunn Palace Park -->
+                  <ellipse cx="122" cy="368" rx="62" ry="38" fill="#d5eedb" stroke="#86efac" stroke-width="1.5" />
+                  <text x="122" y="396" font-size="9" font-weight="800" fill="#166534" text-anchor="middle">SCHÖNBRUNN PARK</text>
+
+                  <!-- Belvedere Gardens -->
+                  <rect x="464" y="346" width="54" height="58" rx="10" fill="#d5eedb" stroke="#86efac" stroke-width="1.5" />
+
+                  <!-- Ringstraße & Innere Stadt Highlight -->
+                  <ellipse cx="415" cy="242" rx="88" ry="62" fill="rgba(255,255,255,0.65)" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6,4" />
+                  <text x="415" y="196" font-size="9.2" font-weight="800" fill="#b45309" text-anchor="middle">INNERE STADT · RINGSTRASSE</text>
+                </g>
+
+                <!-- Dynamic Active Route Polylines -->
+                <g id="active-routes-layer"></g>
+
+                <!-- Dynamic Stops & Labels -->
+                <g id="active-stops-layer"></g>
+
+                <!-- Animated Traveler Marker -->
+                <g id="traveler-marker" transform="translate(476, 456)" filter="url(#pin-shadow)">
+                  <circle cx="0" cy="0" r="14" fill="#dc2626" stroke="#ffffff" stroke-width="3" />
+                  <text id="traveler-badge" x="0" y="4" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle">U1</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="live-hud">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="hud-badge" id="hud-mode" style="background:#dc2626;">U1 Direct</span>
+              <strong id="hud-title">13:15 – 13:35: Wien Hauptbahnhof → ibis Wien Messe (U1 Vorgartenstraße)</strong>
+            </div>
+            <span id="hud-duration" style="color:#fde68a;font-weight:700;">~14 mins</span>
+          </div>
+
+          <div class="animator-controls">
+            <div class="btn-row">
+              <button type="button" class="action-btn primary" id="btn-play">&#9654; Play Route</button>
+              <button type="button" class="action-btn" id="btn-prev">&larr; Prev Leg</button>
+              <button type="button" class="action-btn" id="btn-next">Next Leg &rarr;</button>
+            </div>
+            <div class="btn-row">
+              <span style="font-size:0.78rem;font-weight:600;color:#64748b;">Speed:</span>
+              <button type="button" class="action-btn speed active" data-speed="1">1x</button>
+              <button type="button" class="action-btn speed" data-speed="2">2x</button>
+            </div>
+          </div>
+
+          <div class="map-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--u1-red);"></span>Metro U1 (Direct from Hotel)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--tram-d);"></span>Tram D (Belvedere ↔ KHM)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--u4-green);"></span>Metro U4 (Schönbrunn)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--rail-blue);"></span>ÖBB Railjet (Salzburg / Budapest)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:repeating-linear-gradient(90deg, #475569 0 5px, transparent 5px 9px);"></span>Walk</span>
+          </div>
+        </div>
+
+        <!-- Right: Collapsible Transit Sequence -->
+        <div class="card" id="legs-panel-card">
+          <div class="card-header collapsible-header" id="legs-panel-header" role="button" tabindex="0" aria-expanded="true" aria-controls="map-legs-list">
+            <h3 id="legs-panel-title">Dec 24 Arrival &amp; Christmas Eve Sequence (Click to Animate)</h3>
+            <button type="button" class="collapse-toggle-btn" id="btn-toggle-legs" aria-expanded="true" aria-controls="map-legs-list">
+              <span id="toggle-legs-label">Collapse</span>
+              <span class="collapse-chevron" aria-hidden="true">&#9662;</span>
+            </button>
+          </div>
+          <div class="timeline-list" id="map-legs-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Day-by-Day Editorial Schedules -->
+    <section class="day-block" id="section-dec24" aria-label="Thu Dec 24 Schedule">
+      <div class="day-header-card">
+        <div>
+          <h3>Day 1 · Thursday, December 24, 2026 (Christmas Eve) — Salzburg → ibis Wien Messe &amp; Markets</h3>
+          <p>Morning train from Salzburg Hbf to Wien Hbf &rarr; Direct U1 (11 min) to ibis Wien Messe (Check-in 15:00) &rarr; Stephansplatz &amp; Rathausplatz Christkindlmarkt (open till 6:30 PM) &rarr; Christmas Eve Dinner.</p>
+        </div>
+        <span class="pass-price">Activate Digital 7-Day Pass (&euro;25.20/p) in WienMobil</span>
+      </div>
+      <div class="timeline-list" style="padding:0;" id="full-dec24-list"></div>
+    </section>
+
+    <section class="day-block" id="section-dec25" aria-label="Fri Dec 25 Booked Art Day Schedule">
+      <div class="day-header-card" style="border-left-color:#b45309;">
+        <div>
+          <h3>Day 2 · Friday, December 25, 2026 (Christmas Day) — Upper Belvedere (09:30) &amp; KHM (14:30)</h3>
+          <p>Your confirmed masterworks day: Upper Belvedere (Klimt's <em>The Kiss</em>) &rarr; Belvedere Market &rarr; Direct Tram D along Ringstraße &rarr; Kunsthistorisches Museum &rarr; Maria-Theresien-Platz &amp; Rathausplatz Lights.</p>
+        </div>
+        <span class="pass-price gold">BOOKED: Upper Belvedere 09:30 AM · KHM 02:30 PM</span>
+      </div>
+      <div class="timeline-list" style="padding:0;" id="full-dec25-list"></div>
+    </section>
+
+    <section class="day-block" id="section-dec26" aria-label="Sat Dec 26 Schönbrunn Schedule">
+      <div class="day-header-card" style="border-left-color:#15803d;">
+        <div>
+          <h3>Day 3 · Saturday, December 26, 2026 (St. Stephen's Day) — Schönbrunn Palace, Hofburg &amp; Prater</h3>
+          <p>Imperial morning at Schönbrunn Palace &amp; Christmas Market &rarr; Hofburg &amp; Classic Viennese Coffeehouse &rarr; Final evening at Rathausplatz Market (closes Dec 26) or Prater Giant Ferris Wheel next to hotel.</p>
+        </div>
+        <span class="pass-price">Covered by Digital 7-Day Pass (U1 + U4)</span>
+      </div>
+      <div class="timeline-list" style="padding:0;" id="full-dec26-list"></div>
+    </section>
+
+    <section class="day-block" id="section-dec27" aria-label="Sun Dec 27 Budapest Departure Schedule">
+      <div class="day-header-card" style="border-left-color:#1d4ed8;">
+        <div>
+          <h3>Day 4 · Sunday, December 27, 2026 — Check-Out (12:00 PM) &amp; Direct Train to Budapest</h3>
+          <p>Relaxed morning near Prater/Donauinsel or Naschmarkt &rarr; Check-out from ibis Wien Messe by 12:00 PM &rarr; Direct U1 (11 min) to Wien Hauptbahnhof &rarr; ÖBB Railjet/EC (~2h 40m) to Budapest-Keleti.</p>
+        </div>
+        <span class="pass-price blue">Wien Hbf → Budapest-Keleti (~2h 40m Direct)</span>
+      </div>
+      <div class="timeline-list" style="padding:0;" id="full-dec27-list"></div>
+    </section>
+
+    <!-- Interactive Checklist -->
+    <section class="card" aria-label="Vienna Pre-Trip Checklist">
+      <div class="card-header">
+        <div>
+          <h3>Vienna Christmas Prep &amp; Ticket Checklist</h3>
+          <p style="font-size:0.8rem;color:#64748b;">Saved automatically in your browser</p>
+        </div>
+        <button type="button" class="action-btn" id="btn-reset-checks">Reset Checklist</button>
+      </div>
+      <div class="checklist-grid" id="checklist-container"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // Map Landmarks on 820x500 Vienna Vector Canvas
+    const STOPS = {
+      hbf: { id: "hbf", name: "Wien Hauptbahnhof", sub: "Salzburg & Budapest Trains · U1", x: 476, y: 456, color: "#1d4ed8", pos: "right" },
+      hotel: { id: "hotel", name: "ibis Wien Messe", sub: "Lassallestraße 7A · U1 Vorgartenstr.", x: 642, y: 126, color: "#0f172a", pos: "left" },
+      prater: { id: "prater", name: "Prater & Riesenrad", sub: "5-min Walk · Market till Jan 6", x: 648, y: 198, color: "#7c3aed", pos: "right" },
+      stephans: { id: "stephans", name: "Stephansplatz & Graben", sub: "U1 (5 min) · Market till Dec 26", x: 432, y: 238, color: "#dc2626", pos: "right" },
+      rathaus: { id: "rathaus", name: "Rathausplatz Market", sub: "Open Dec 24 till 6:30 PM!", x: 325, y: 204, color: "#b91c1c", pos: "top" },
+      belvedere: { id: "belvedere", name: "Upper Belvedere", sub: "BOOKED Dec 25 · 09:30 AM", x: 492, y: 376, color: "#d97706", pos: "right" },
+      khm: { id: "khm", name: "Kunsthistorisches Museum", sub: "BOOKED Dec 25 · 02:30 PM", x: 344, y: 282, color: "#b45309", pos: "left" },
+      karlsplatz: { id: "karlsplatz", name: "Karlsplatz (U1 ↔ U4)", sub: "Opera & Transfer to Schönbrunn", x: 416, y: 318, color: "#16a34a", pos: "bottom" },
+      hofburg: { id: "hofburg", name: "Hofburg & Café Central", sub: "Imperial Palace & Coffeehouses", x: 382, y: 244, color: "#991b1b", pos: "top" },
+      schonbrunn: { id: "schonbrunn", name: "Schönbrunn Palace", sub: "U4 Direct · Market till Jan 6", x: 122, y: 368, color: "#15803d", pos: "top" },
+      budapest: { id: "budapest", name: "To Budapest-Keleti →", sub: "Direct ÖBB Railjet (~2h 40m)", x: 735, y: 456, color: "#1d4ed8", pos: "top" }
+    };
+
+    // Animated Map Route Legs
+    const MAP_ROUTES = {
+      dec24: {
+        title: "Dec 24 (Thu · Christmas Eve): Wien Hbf → ibis Wien Messe → Stephansplatz & Rathausplatz",
+        legs: [
+          {
+            time: "13:15 – 13:35",
+            title: "Direct Metro U1: Wien Hauptbahnhof → ibis Wien Messe",
+            mode: "Metro U1",
+            badge: "U1",
+            color: "#dc2626",
+            duration: "~14 mins",
+            transit: "Arrive Wien Hbf from Salzburg → Direct U1 (dir. Leopoldau) 6 stops to Vorgartenstraße → 2-min walk",
+            notes: "Activate your Digital 7-Day VIENNA Ticket (€25.20/p) in WienMobil before boarding! Drop bags at ibis Wien Messe (check-in opens 15:00).",
+            path: [[476, 456], [448, 382], [416, 318], [432, 238], [568, 178], [642, 126]],
+            stops: ["hbf", "hotel"]
+          },
+          {
+            time: "14:15 – 16:00",
+            title: "Stephansplatz Christmas Market, Graben Lights & St. Stephen's Cathedral",
+            mode: "Metro U1 (5 min)",
+            badge: "U1",
+            color: "#dc2626",
+            duration: "5 min ride",
+            transit: "Vorgartenstraße → U1 (3 stops) → Stephansplatz (Market open till 4:00 PM on Dec 24!)",
+            notes: "Catch Stephansplatz Market before its 4:00 PM Christmas Eve close, step inside St. Stephen's Cathedral, and walk under the giant golden chandeliers on Graben.",
+            path: [[642, 126], [568, 178], [432, 238]],
+            stops: ["hotel", "stephans"]
+          },
+          {
+            time: "16:15 – 18:30",
+            title: "Rathausplatz Christkindlmarkt (Open till 6:30 PM!) & Christmas Eve Dinner",
+            mode: "Walk (12 min)",
+            badge: "WALK",
+            color: "#b91c1c",
+            duration: "Evening Glow",
+            transit: "Walk west from Stephansplatz past Hofburg & Burgtheater → Rathausplatz → U1/U2 back to hotel",
+            notes: "Rathausplatz is Vienna's largest Christmas Market and stays open until 6:30 PM on Dec 24—grab Punsch, roast chestnuts, and head to your reserved Christmas Eve dinner.",
+            path: [[432, 238], [382, 244], [325, 204], [432, 238], [642, 126]],
+            stops: ["stephans", "rathaus", "hotel"]
+          }
+        ]
+      },
+      dec25: {
+        title: "Dec 25 (Fri · Christmas Day): Upper Belvedere (09:30) → Tram D → KHM (14:30)",
+        legs: [
+          {
+            time: "08:40 – 09:15",
+            title: "Metro U1 + Tram D to Upper Belvedere (Arrive 15 min before 09:30 Slot!)",
+            mode: "U1 + Tram D",
+            badge: "TRAM D",
+            color: "#dc2626",
+            duration: "~25 mins",
+            transit: "U1 Vorgartenstraße → Südtiroler Platz / Hauptbahnhof → Tram D (2 stops) to Schloss Belvedere",
+            notes: "CONFIRMED BOOKING: 2 Tickets for Upper Belvedere at 09:30 AM (15-min entry window; €46.00). See Klimt's 'The Kiss', Schiele, and the Baroque Marble Hall before midday crowds.",
+            path: [[642, 126], [432, 238], [476, 456], [492, 376]],
+            stops: ["hotel", "hbf", "belvedere"]
+          },
+          {
+            time: "12:15 – 14:15",
+            title: "Belvedere Market + Direct Scenic Tram D to Kunsthistorisches Museum",
+            mode: "Tram D Direct",
+            badge: "TRAM D",
+            color: "#d97706",
+            duration: "~12 mins",
+            transit: "Schloss Belvedere → Direct Tram D along Ringstraße past Opera → Burgring / Kunsthistorisches Museum",
+            notes: "Browse the Belvedere K&K Christmas Market (opens 11:00 AM), grab lunch nearby or at KHM's famous Cupola Café, and stroll Maria-Theresien-Platz Market (open till 4:00 PM) before your 2:30 PM KHM entry!",
+            path: [[492, 376], [452, 336], [416, 318], [344, 282]],
+            stops: ["belvedere", "khm"]
+          },
+          {
+            time: "17:00 – 20:30",
+            title: "Christmas Day Evening: Rathausplatz Market (Open till 10 PM) → ibis Wien Messe",
+            mode: "Walk + U1",
+            badge: "WALK",
+            color: "#b91c1c",
+            duration: "Festive Evening",
+            transit: "Walk 8 min north from KHM to Rathausplatz (open till 10:00 PM on Dec 25) → U2/U1 back to hotel",
+            notes: "After finishing KHM (~5:00–5:30 PM), soak in the illuminated City Hall ice rink and Christmas stalls at Rathausplatz, then ride U2 to Praterstern (5-min walk to ibis).",
+            path: [[344, 282], [325, 204], [432, 238], [642, 126]],
+            stops: ["khm", "rathaus", "hotel"]
+          }
+        ]
+      },
+      dec26: {
+        title: "Dec 26 (Sat · St. Stephen's Day): Schönbrunn Palace → Hofburg → Prater Riesenrad",
+        legs: [
+          {
+            time: "09:15 – 09:45",
+            title: "Metro U1 + U4 to Schönbrunn Palace & Christmas Market",
+            mode: "U1 + U4",
+            badge: "U4",
+            color: "#16a34a",
+            duration: "~25 mins",
+            transit: "U1 Vorgartenstraße → Karlsplatz → U4 (dir. Hütteldorf) to Schönbrunn",
+            notes: "Tour the Habsburg Summer Palace (Grand Tour — book timed tickets ahead!), stroll the Gloriette gardens, and enjoy the Schönbrunn Christmas Market (open 10:00 AM–7:00 PM).",
+            path: [[642, 126], [432, 238], [416, 318], [268, 345], [122, 368]],
+            stops: ["hotel", "karlsplatz", "schonbrunn"]
+          },
+          {
+            time: "13:30 – 17:00",
+            title: "U4 Back to Center: Hofburg Palace, Kohlmarkt & Viennese Coffeehouse",
+            mode: "Metro U4 + Walk",
+            badge: "U4",
+            color: "#991b1b",
+            duration: "~15 mins",
+            transit: "U4 Schönbrunn → Karlsplatz → Walk via State Opera & Albertina to Hofburg & Café Central / Demel",
+            notes: "Explore the Hofburg Imperial Apartments & Sisi Museum (or Austrian National Library State Hall), then warm up with Apfelstrudel or Sachertorte at a grand Viennese café.",
+            path: [[122, 368], [268, 345], [416, 318], [382, 244]],
+            stops: ["schonbrunn", "karlsplatz", "hofburg"]
+          },
+          {
+            time: "17:30 – 20:30",
+            title: "Evening at Prater Giant Ferris Wheel (Riesenrad) & Wintermarkt",
+            mode: "U1 + 5-min Walk",
+            badge: "PRATER",
+            color: "#7c3aed",
+            duration: "~10 mins",
+            transit: "U1 Stephansplatz → Praterstern (2 stops) → Wintermarkt am Riesenradplatz → 5-min walk to ibis",
+            notes: "Right in your hotel's backyard! Ride Vienna's iconic 1897 Giant Ferris Wheel for glittering night views over the city and enjoy live music at the Prater Winter Market.",
+            path: [[382, 244], [432, 238], [648, 198], [642, 126]],
+            stops: ["hofburg", "prater", "hotel"]
+          }
+        ]
+      },
+      dec27: {
+        title: "Dec 27 (Sun): Check-Out ibis Wien Messe (12:00) → Wien Hbf → Train to Budapest",
+        legs: [
+          {
+            time: "11:15 – 11:35",
+            title: "Direct Metro U1: ibis Wien Messe → Wien Hauptbahnhof",
+            mode: "Metro U1",
+            badge: "U1",
+            color: "#dc2626",
+            duration: "~14 mins",
+            transit: "Check out by 12:00 PM → 2-min walk to U1 Vorgartenstraße → Direct U1 (6 stops) to Südtiroler Platz / Hbf",
+            notes: "Still covered by your Digital 7-Day VIENNA Ticket! Grab coffee and travel snacks at Wien Hauptbahnhof's Interspar Pronto or bakeries (open Sundays).",
+            path: [[642, 126], [568, 178], [432, 238], [416, 318], [476, 456]],
+            stops: ["hotel", "hbf"]
+          },
+          {
+            time: "12:40 – 15:19",
+            title: "Direct ÖBB Railjet / EuroCity: Wien Hbf → Budapest-Keleti",
+            mode: "ÖBB Railjet",
+            badge: "RJX",
+            color: "#1d4ed8",
+            duration: "~2h 40m",
+            transit: "Wien Hauptbahnhof → Direct high-speed train east across Hungary → Budapest-Keleti",
+            notes: "Trains run every 1–2 hours (e.g., 10:40, 11:40, 12:40, 13:40). Book early on ÖBB or RegioJet for the lowest fares and reserved seats.",
+            path: [[476, 456], [610, 456], [735, 456]],
+            stops: ["hbf", "budapest"]
+          }
+        ]
+      }
+    };
+
+    // Detailed Full-Page Schedules
+    const FULL_SCHEDULES = {
+      dec24: [
+        {
+          time: "10:00 – 13:15",
+          title: "Morning Train: Salzburg Hbf → Wien Hauptbahnhof",
+          mode: "ÖBB Railjet (~2h 25m)",
+          color: "#1d4ed8",
+          transit: "Salzburg Hbf (e.g., 10:07 or 11:07 ÖBB Railjet) → Direct to Wien Hauptbahnhof",
+          notes: "Arriving at Wien Hauptbahnhof (via ÖBB Railjet) is far more convenient than Westbahnhof because Metro U1 runs directly from Wien Hbf to your hotel in 11 minutes!"
+        },
+        {
+          time: "13:15 – 14:15",
+          title: "Direct U1 to ibis Wien Messe (Bag Drop; Check-In 15:00)",
+          mode: "Metro U1 (11 min)",
+          color: "#dc2626",
+          transit: "Wien Hbf → U1 (dir. Leopoldau) 6 stops to Vorgartenstraße → 2-min walk to Lassallestraße 7A",
+          notes: "Buy and activate your Digital 7-Day VIENNA Ticket (€25.20/adult) in the WienMobil App. Drop your suitcases at ibis Wien Messe reception and head straight out to catch Christmas Eve markets!",
+          tip: "Supermarket Alert: Pick up bottled water & snacks at Interspar Pronto inside Wien Hbf or Praterstern—regular Vienna supermarkets close by 1:00–2:00 PM on Dec 24 and stay closed Dec 25–26!"
+        },
+        {
+          time: "14:15 – 16:00",
+          title: "Stephansplatz Christmas Market, St. Stephen's Cathedral & Graben Lights",
+          mode: "Metro U1 (5 min)",
+          color: "#dc2626",
+          transit: "U1 Vorgartenstraße → 3 stops to Stephansplatz",
+          notes: "Catch the Stephansplatz Christmas Market before its 4:00 PM Christmas Eve close, admire the Gothic spires of Stephansdom, and walk under the iconic chandelier lights of Graben & Kohlmarkt."
+        },
+        {
+          time: "16:15 – 18:30",
+          title: "Rathausplatz Christkindlmarkt (Open till 6:30 PM on Christmas Eve!)",
+          mode: "Walk (12 min)",
+          color: "#b91c1c",
+          transit: "Walk west from Graben past Hofburg & Burgtheater → Rathausplatz (City Hall)",
+          notes: "Vienna's grandest Christmas market stays open until 6:30 PM on Dec 24—sip hot Christkindl Punsch, watch skaters glide along the Ice Dream trails, and enjoy the festive choir glow."
+        },
+        {
+          time: "19:00 – 21:30",
+          title: "Christmas Eve Dinner & Hotel Check-In / Optional Midnight Mass",
+          mode: "Pre-Book Dinner!",
+          color: "#0f172a",
+          transit: "Return to ibis Wien Messe via U2 (Rathaus → Praterstern) or U1 (Stephansplatz → Vorgartenstraße)",
+          notes: "IMPORTANT: Most traditional Viennese restaurants close on Christmas Eve night. Reserve a Christmas Eve menu in advance (e.g., hotel restaurants, Figlmüller/Plachutta if open, or Indian/Asian spots) or order via Wolt/Foodora.",
+          tip: "Special Experience: St. Stephen's Cathedral holds a traditional Christmas Eve Midnight Mass (Christmette at 11:30 PM/midnight) with organ & choir—arrive 45 min early for a seat."
+        }
+      ],
+      dec25: [
+        {
+          time: "08:40 – 09:20",
+          title: "Morning Transit to Upper Belvedere (Arrive 15 Min Before 09:30 Slot)",
+          mode: "U1 + Tram D (~25 min)",
+          color: "#dc2626",
+          transit: "U1 Vorgartenstraße → Südtiroler Platz / Hbf → Tram D (2 stops) to Schloss Belvedere",
+          notes: "Your ticket has a strict 15-minute entry window starting at 09:30 AM—leaving ibis Wien Messe by 08:40 AM ensures a relaxed arrival at Prinz Eugen-Straße 27."
+        },
+        {
+          time: "09:30 – 11:45",
+          title: "BOOKED: Upper Belvedere Palace (Klimt's 'The Kiss' & Austrian Masters)",
+          mode: "CONFIRMED · €46 (2 Adults)",
+          color: "#d97706",
+          transit: "Upper Belvedere · Entry: 25 Dec 2026 at 09:30 AM (2 Tickets Valid)",
+          notes: "Head straight to the Gustav Klimt gallery ('The Kiss', 'Judith') while morning crowds are lightest, then explore Egon Schiele, Oskar Kokoschka, French Impressionists, and the Baroque Marble Hall overlooking the gardens."
+        },
+        {
+          time: "11:45 – 13:30",
+          title: "Belvedere K&K Christmas Market & Lunch",
+          mode: "Walk + Tram D Direct",
+          color: "#b91c1c",
+          transit: "Step right outside Upper Belvedere into the Christmas Market (Open 11:00 AM–5:00 PM on Dec 25)",
+          notes: "Enjoy warm Austrian snacks and views of the palace reflection pond, then hop on direct Tram D right outside Schloss Belvedere straight along the Ringstraße to Burgring / Kunsthistorisches Museum (~12 mins)."
+        },
+        {
+          time: "13:45 – 14:25",
+          title: "Maria-Theresien-Platz Christmas Village (Right Outside KHM)",
+          mode: "Walk (1 min)",
+          color: "#b45309",
+          transit: "Maria-Theresien-Platz (Open Dec 25: 11:00 AM – 4:00 PM)",
+          notes: "Stroll the Imperial Christmas Village framed by the twin Natural History and Art History Museums right before your 2:30 PM entry—it closes at 4:00 PM on Dec 25, so catching it before KHM is ideal!"
+        },
+        {
+          time: "14:30 – 17:15",
+          title: "BOOKED: Kunsthistorisches Museum (KHM) & Cupola Café",
+          mode: "CONFIRMED · 02:30 PM",
+          color: "#b45309",
+          transit: "Maria-Theresien-Platz · Entry: 25 Dec 2026 at 2:30 PM (€22.00 full price)",
+          notes: "Don't miss the world's largest Pieter Bruegel the Elder collection ('Tower of Babel', 'Hunters in the Snow'), Vermeer, Rembrandt, Rubens, Raphael, the Egyptian wing, and coffee beneath the gilded octagonal Cupola Café!",
+          tip: "IMPORTANT TICKET CHECK: Your KHM confirmation shows €22.00 (the price for 1 adult). If both of you are visiting KHM together, book a 2nd ticket for 2:30 PM online right away!"
+        },
+        {
+          time: "17:30 – 20:30",
+          title: "Christmas Day Evening: Rathausplatz Market (Open till 10 PM) & Dinner",
+          mode: "Walk + U2 / U1",
+          color: "#15803d",
+          transit: "Walk 8 min north from KHM to Rathausplatz (open till 10:00 PM) → U2/U1 back to ibis Wien Messe",
+          notes: "Enjoy the sparkling Christmas Day atmosphere at Rathausplatz and a warm festive dinner (reserve ahead for Dec 25 evening as well—many restaurants require holiday bookings)."
+        }
+      ],
+      dec26: [
+        {
+          time: "09:15 – 13:00",
+          title: "Schönbrunn Palace (Imperial Grand Tour) & Christmas Market",
+          mode: "Metro U1 + U4 (~25 min)",
+          color: "#16a34a",
+          transit: "U1 Vorgartenstraße → Karlsplatz → U4 to Schönbrunn (Market open 10:00 AM–7:00 PM)",
+          notes: "Tour Empress Sisi and Maria Theresa's 40 gilded state rooms (book timed Grand Tour tickets online), walk up to the Gloriette viewpoint if skies are clear, and browse the Parade Court Christmas Market."
+        },
+        {
+          time: "13:30 – 17:00",
+          title: "Hofburg Palace (Sisi Museum), State Hall & Classic Viennese Coffeehouse",
+          mode: "Metro U4 + Walk",
+          color: "#991b1b",
+          transit: "U4 Schönbrunn → Karlsplatz → Walk via Vienna State Opera & Albertina to Hofburg",
+          notes: "Explore the Hofburg Imperial Apartments or the breathtaking Baroque State Hall (Prunksaal) of the Austrian National Library, then indulge in Melange coffee & Kaiserschmarrn at Café Central, Demel, or Café Sacher."
+        },
+        {
+          time: "17:30 – 20:30",
+          title: "Prater Giant Ferris Wheel (Riesenrad) & Wintermarkt Next to Hotel",
+          mode: "U1 (5 min) + Walk",
+          color: "#7c3aed",
+          transit: "U1 Stephansplatz → Praterstern (2 stops) → Riesenradplatz → 5-min walk back to ibis Wien Messe",
+          notes: "Wrap up your Vienna stay right next to your hotel! Ride the iconic 1897 Giant Ferris Wheel (~€14.50) at night and enjoy live holiday music and warm punch at the Prater Winter Market (open till 10:00 PM)."
+        }
+      ],
+      dec27: [
+        {
+          time: "09:00 – 11:15",
+          title: "Relaxed Morning, Breakfast & Check-Out (by 12:00 PM)",
+          mode: "ibis Wien Messe",
+          color: "#0f172a",
+          transit: "Check-out deadline: Sunday Dec 27 at 12:00 PM",
+          notes: "Enjoy a leisurely Sunday morning—optionally take a quick 15-min walk to the Prater Hauptallee or Danube Island, then pack and check out by 11:15–11:45 AM."
+        },
+        {
+          time: "11:15 – 11:35",
+          title: "Direct Metro U1 to Wien Hauptbahnhof",
+          mode: "Metro U1 (11 min)",
+          color: "#dc2626",
+          transit: "2-min walk to U1 Vorgartenstraße → Direct U1 (6 stops) to Südtiroler Platz / Wien Hbf",
+          notes: "Covered by your Digital 7-Day VIENNA Ticket. Stop by Interspar Pronto or Anker Bakery inside Wien Hbf for lunch/snacks to bring aboard your Budapest train."
+        },
+        {
+          time: "12:40 – 15:19",
+          title: "Direct High-Speed Train: Wien Hauptbahnhof → Budapest-Keleti",
+          mode: "ÖBB Railjet / EC (~2h 40m)",
+          color: "#1d4ed8",
+          transit: "Wien Hbf → Direct ÖBB Railjet (hourly/bi-hourly) or RegioJet → Budapest-Keleti",
+          notes: "Smooth cross-border ride straight into central Budapest! Remember Hungary uses Hungarian Forints (HUF), though cards/Apple Pay/Google Pay work everywhere."
+        }
+      ]
+    };
+
+    const CHECKLIST_ITEMS = [
+      { id: "vie_khm_check", title: "Verify 2nd Ticket for Kunsthistorisches Museum (Dec 25 · 02:30 PM)", sub: "Order shows €22.00 (1 adult full price)—book a 2nd ticket if both of you are entering!" },
+      { id: "vie_belvedere", title: "Save Upper Belvedere PDF Tickets Offline (Dec 25 · 09:30 AM)", sub: "2 tickets (€46.00) confirmed · Strict 15-min entry window (arrive by 09:15 AM)" },
+      { id: "vie_dec24_dinner", title: "Reserve Christmas Eve (Dec 24) & Christmas Day (Dec 25) Dinners", sub: "Many Vienna restaurants close on Dec 24 evening or require advance holiday bookings" },
+      { id: "vie_wienmobil", title: "Download WienMobil App & Buy Digital 7-Day VIENNA Ticket (€25.20)", sub: "Covers all U1, U4, Tram D & bus rides Dec 24–27 (cheaper than three 24h passes)" },
+      { id: "vie_schonbrunn", title: "Book Timed Schönbrunn Palace Grand Tour Tickets (Sat Dec 26)", sub: "Christmas week slots sell out fast—book morning slot (~10:00 AM)" },
+      { id: "vie_trains", title: "Book ÖBB Railjet Trains: Salzburg→Wien Hbf (Dec 24) & Wien Hbf→Budapest (Dec 27)", sub: "Use ÖBB App so both trains use Wien Hauptbahnhof (direct U1 to ibis Wien Messe!)" },
+      { id: "vie_apps", title: "Install Wolt, Foodora / Lieferando & Bolt / Uber", sub: "Great backup for warm meals on Dec 24–25 when supermarkets are closed" }
+    ];
+
+    // Interactive State
+    let currentMapDay = "dec24";
+    let activeLegIdx = 0;
+    let isPlaying = false;
+    let speedMultiplier = 1;
+    let legProgress = 0;
+    let rafId = null;
+    let lastTime = 0;
+    let mapZoom = 1;
+
+    // Render Full Editorial Schedules
+    function renderFullSchedules() {
+      ["dec24", "dec25", "dec26", "dec27"].forEach(key => {
+        const container = document.getElementById(`full-${key}-list`);
+        if (!container) return;
+        container.innerHTML = "";
+        FULL_SCHEDULES[key].forEach(item => {
+          const el = document.createElement("div");
+          el.className = "timeline-item";
+          el.style.cursor = "default";
+          el.innerHTML = `
+            <div class="time-row">
+              <span class="time-badge">${item.time}</span>
+              <span class="mode-chip" style="background:${item.color};">${item.mode}</span>
+            </div>
+            <div class="item-title">${item.title}</div>
+            <div class="transit-strip">${item.transit}</div>
+            <p class="item-notes">${item.notes}</p>
+            ${item.tip ? `<div class="item-tip">${item.tip}</div>` : ""}
+          `;
+          container.appendChild(el);
+        });
+      });
+    }
+
+    // Render Collapsible Map Sequence Sidebar
+    function renderMapLegs() {
+      const routeData = MAP_ROUTES[currentMapDay];
+      document.getElementById("map-title").textContent = routeData.title;
+
+      const panelTitles = {
+        dec24: "Dec 24 Arrival & Christmas Eve Sequence (Click to Animate)",
+        dec25: "Dec 25 Belvedere → KHM Art Day Sequence (Click to Animate)",
+        dec26: "Dec 26 Schönbrunn & Hofburg Sequence (Click to Animate)",
+        dec27: "Dec 27 Wien Hbf → Budapest Sequence (Click to Animate)"
+      };
+      document.getElementById("legs-panel-title").textContent =
+        panelTitles[currentMapDay] || "Transit Sequence (Click to Animate)";
+
+      const listEl = document.getElementById("map-legs-list");
+      listEl.innerHTML = "";
+
+      routeData.legs.forEach((leg, idx) => {
+        const card = document.createElement("div");
+        card.className = `timeline-item ${idx === activeLegIdx ? "active-leg" : ""}`;
+        card.innerHTML = `
+          <div class="time-row">
+            <span class="time-badge">${leg.time}</span>
+            <span style="font-size:0.78rem;font-weight:700;color:#475569;">${leg.duration}</span>
+          </div>
+          <div class="item-title">${idx + 1}. ${leg.title}</div>
+          <div class="transit-strip">
+            <span class="mode-chip" style="background:${leg.color};">${leg.badge}</span>
+            <span>${leg.transit}</span>
+          </div>
+          <p class="item-notes">${leg.notes}</p>
+        `;
+        card.addEventListener("click", () => {
+          stopAnim();
+          activeLegIdx = idx;
+          legProgress = 0;
+          renderMapLegs();
+          renderSvgMap();
+        });
+        listEl.appendChild(card);
+      });
+
+      document.getElementById("btn-prev").disabled = activeLegIdx === 0;
+      document.getElementById("btn-next").disabled = activeLegIdx === routeData.legs.length - 1;
+    }
+
+    // Render Inline SVG Map
+    function renderSvgMap() {
+      const routeData = MAP_ROUTES[currentMapDay];
+      const routesLayer = document.getElementById("active-routes-layer");
+      const stopsLayer = document.getElementById("active-stops-layer");
+      routesLayer.innerHTML = "";
+      stopsLayer.innerHTML = "";
+
+      routeData.legs.forEach((leg, idx) => {
+        if (!leg.path || leg.path.length < 2) return;
+        const pts = leg.path.map(p => p.join(",")).join(" ");
+        const isCurrent = idx === activeLegIdx;
+
+        const casing = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        casing.setAttribute("points", pts);
+        casing.setAttribute("fill", "none");
+        casing.setAttribute("stroke", "#ffffff");
+        casing.setAttribute("stroke-width", isCurrent ? "8.5" : "5.5");
+        casing.setAttribute("stroke-linecap", "round");
+        casing.setAttribute("stroke-linejoin", "round");
+        routesLayer.appendChild(casing);
+
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        line.setAttribute("points", pts);
+        line.setAttribute("fill", "none");
+        line.setAttribute("stroke", leg.color);
+        line.setAttribute("stroke-width", isCurrent ? "5" : "3.2");
+        line.setAttribute("stroke-linecap", "round");
+        line.setAttribute("stroke-linejoin", "round");
+        line.setAttribute("opacity", isCurrent ? "1" : "0.42");
+        if (leg.badge === "WALK") {
+          line.setAttribute("stroke-dasharray", "7,6");
+        }
+        routesLayer.appendChild(line);
+      });
+
+      const stopIds = new Set();
+      routeData.legs.forEach(l => l.stops.forEach(s => stopIds.add(s)));
+
+      stopIds.forEach(id => {
+        const st = STOPS[id];
+        if (!st) return;
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+
+        const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        dot.setAttribute("cx", st.x);
+        dot.setAttribute("cy", st.y);
+        dot.setAttribute("r", id === "hotel" ? "8.5" : "7");
+        dot.setAttribute("fill", st.color);
+        dot.setAttribute("stroke", "#ffffff");
+        dot.setAttribute("stroke-width", "2.5");
+        dot.setAttribute("filter", "url(#pin-shadow)");
+        g.appendChild(dot);
+
+        let tx = st.x;
+        let ty = st.y - 13;
+        let anchor = "middle";
+        if (st.pos === "right") { tx = st.x + 12; ty = st.y - 2; anchor = "start"; }
+        else if (st.pos === "left") { tx = st.x - 12; ty = st.y - 2; anchor = "end"; }
+        else if (st.pos === "bottom") { tx = st.x; ty = st.y + 19; anchor = "middle"; }
+
+        const title = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        title.setAttribute("x", tx);
+        title.setAttribute("y", ty);
+        title.setAttribute("text-anchor", anchor);
+        title.setAttribute("font-size", "11");
+        title.setAttribute("font-weight", "800");
+        title.setAttribute("fill", "#0f172a");
+        title.setAttribute("paint-order", "stroke");
+        title.setAttribute("stroke", "#ffffff");
+        title.setAttribute("stroke-width", "3.5");
+        title.textContent = st.name;
+        g.appendChild(title);
+
+        const sub = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        sub.setAttribute("x", tx);
+        sub.setAttribute("y", ty + 12);
+        sub.setAttribute("text-anchor", anchor);
+        sub.setAttribute("font-size", "9.2");
+        sub.setAttribute("font-weight", "600");
+        sub.setAttribute("fill", "#475569");
+        sub.setAttribute("paint-order", "stroke");
+        sub.setAttribute("stroke", "#ffffff");
+        sub.setAttribute("stroke-width", "3");
+        sub.textContent = st.sub;
+        g.appendChild(sub);
+
+        stopsLayer.appendChild(g);
+      });
+
+      updateTravelerMarker();
+    }
+
+    // Path Interpolation for Smooth Marker Animation
+    function interpolatePath(path, t) {
+      if (!path || path.length === 0) return [642, 126];
+      if (path.length === 1 || t <= 0) return path[0];
+      if (t >= 1) return path[path.length - 1];
+
+      let total = 0;
+      const lens = [];
+      for (let i = 0; i < path.length - 1; i++) {
+        const d = Math.hypot(path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1]);
+        lens.push(d);
+        total += d;
+      }
+      if (total === 0) return path[0];
+
+      let target = t * total;
+      for (let i = 0; i < lens.length; i++) {
+        if (target <= lens[i] || i === lens.length - 1) {
+          const st = lens[i] === 0 ? 0 : target / lens[i];
+          return [
+            path[i][0] + (path[i + 1][0] - path[i][0]) * st,
+            path[i][1] + (path[i + 1][1] - path[i][1]) * st
+          ];
+        }
+        target -= lens[i];
+      }
+      return path[path.length - 1];
+    }
+
+    function updateTravelerMarker() {
+      const leg = MAP_ROUTES[currentMapDay].legs[activeLegIdx];
+      const hudMode = document.getElementById("hud-mode");
+      hudMode.textContent = leg.mode;
+      hudMode.style.background = leg.color;
+      document.getElementById("hud-title").textContent = `${leg.time}: ${leg.title}`;
+      document.getElementById("hud-duration").textContent = leg.duration;
+
+      const [x, y] = interpolatePath(leg.path, legProgress);
+      const marker = document.getElementById("traveler-marker");
+      marker.setAttribute("transform", `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
+      marker.querySelector("circle").setAttribute("fill", leg.color);
+      document.getElementById("traveler-badge").textContent = leg.badge.length > 5 ? "GO" : leg.badge;
+    }
+
+    function animateStep(ts) {
+      if (!isPlaying) return;
+      if (!lastTime) lastTime = ts;
+      const dt = (ts - lastTime) / 1000;
+      lastTime = ts;
+
+      const legs = MAP_ROUTES[currentMapDay].legs;
+      legProgress += (dt * speedMultiplier) / 2.5;
+
+      if (legProgress >= 1) {
+        if (activeLegIdx < legs.length - 1) {
+          activeLegIdx++;
+          legProgress = 0;
+          renderMapLegs();
+          renderSvgMap();
+        } else {
+          legProgress = 1;
+          updateTravelerMarker();
+          stopAnim();
+          return;
+        }
+      } else {
+        updateTravelerMarker();
+      }
+      rafId = requestAnimationFrame(animateStep);
+    }
+
+    function startAnim() {
+      const legs = MAP_ROUTES[currentMapDay].legs;
+      if (activeLegIdx === legs.length - 1 && legProgress >= 1) {
+        activeLegIdx = 0;
+        legProgress = 0;
+        renderMapLegs();
+        renderSvgMap();
+      }
+      isPlaying = true;
+      lastTime = 0;
+      document.getElementById("btn-play").innerHTML = "&#10074;&#10074; Pause";
+      rafId = requestAnimationFrame(animateStep);
+    }
+
+    function stopAnim() {
+      isPlaying = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      document.getElementById("btn-play").innerHTML = "&#9654; Play Route";
+    }
+
+    // Playback & Map Switcher Controls
+    document.getElementById("btn-play").addEventListener("click", () => {
+      if (isPlaying) stopAnim();
+      else startAnim();
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      stopAnim();
+      if (activeLegIdx > 0) {
+        activeLegIdx--;
+        legProgress = 0;
+        renderMapLegs();
+        renderSvgMap();
+      }
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      stopAnim();
+      const legs = MAP_ROUTES[currentMapDay].legs;
+      if (activeLegIdx < legs.length - 1) {
+        activeLegIdx++;
+        legProgress = 0;
+        renderMapLegs();
+        renderSvgMap();
+      }
+    });
+
+    document.querySelectorAll(".action-btn.speed").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".action-btn.speed").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        speedMultiplier = Number(btn.dataset.speed) || 1;
+      });
+    });
+
+    document.querySelectorAll(".map-day-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".map-day-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        stopAnim();
+        currentMapDay = btn.dataset.mapday;
+        activeLegIdx = 0;
+        legProgress = 0;
+        renderMapLegs();
+        renderSvgMap();
+      });
+    });
+
+    // Top Navigation Bar Filtering
+    document.querySelectorAll(".nav-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".nav-pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        const view = pill.dataset.view;
+
+        ["dec24", "dec25", "dec26", "dec27"].forEach(dayKey => {
+          const sec = document.getElementById(`section-${dayKey}`);
+          if (sec) sec.classList.toggle("hidden-section", view !== "all" && view !== dayKey);
+        });
+
+        if (["dec24", "dec25", "dec26", "dec27"].includes(view)) {
+          stopAnim();
+          currentMapDay = view;
+          activeLegIdx = 0;
+          legProgress = 0;
+          document.querySelectorAll(".map-day-btn").forEach(b => {
+            b.classList.toggle("active", b.dataset.mapday === view);
+          });
+          renderMapLegs();
+          renderSvgMap();
+        }
+      });
+    });
+
+    // Map Zoom Controls
+    function applyMapZoom() {
+      const vp = document.getElementById("map-viewport");
+      const cx = 420;
+      const cy = 240;
+      const tx = cx * (1 - mapZoom);
+      const ty = cy * (1 - mapZoom);
+      vp.setAttribute("transform", `translate(${tx.toFixed(1)}, ${ty.toFixed(1)}) scale(${mapZoom})`);
+    }
+
+    document.getElementById("btn-zoom-in").addEventListener("click", () => {
+      mapZoom = Math.min(1.8, +(mapZoom + 0.2).toFixed(1));
+      applyMapZoom();
+    });
+
+    document.getElementById("btn-zoom-out").addEventListener("click", () => {
+      mapZoom = Math.max(0.8, +(mapZoom - 0.2).toFixed(1));
+      applyMapZoom();
+    });
+
+    document.getElementById("btn-zoom-reset").addEventListener("click", () => {
+      mapZoom = 1;
+      applyMapZoom();
+    });
+
+    // Collapsible Transit Sequence Panel
+    const legsPanelHeader = document.getElementById("legs-panel-header");
+    const btnToggleLegs = document.getElementById("btn-toggle-legs");
+    const toggleLegsLabel = document.getElementById("toggle-legs-label");
+    const mapLegsList = document.getElementById("map-legs-list");
+
+    function toggleLegsPanel() {
+      const isCollapsed = mapLegsList.classList.toggle("is-collapsed");
+      legsPanelHeader.classList.toggle("is-collapsed", isCollapsed);
+      const expanded = String(!isCollapsed);
+      legsPanelHeader.setAttribute("aria-expanded", expanded);
+      btnToggleLegs.setAttribute("aria-expanded", expanded);
+      toggleLegsLabel.textContent = isCollapsed ? "Expand" : "Collapse";
+    }
+
+    legsPanelHeader.addEventListener("click", (e) => {
+      if (e.target.closest("#btn-toggle-legs")) return;
+      toggleLegsPanel();
+    });
+
+    btnToggleLegs.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleLegsPanel();
+    });
+
+    legsPanelHeader.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleLegsPanel();
+      }
+    });
+
+    // Print / Save PDF
+    document.getElementById("btn-print").addEventListener("click", () => {
+      window.print();
+    });
+
+    // LocalStorage Checklist
+    const STORAGE_KEY = "vienna_dec2026_checklist_v1";
+    function renderChecklist() {
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch (e) {
+        saved = {};
+      }
+
+      const container = document.getElementById("checklist-container");
+      container.innerHTML = "";
+
+      CHECKLIST_ITEMS.forEach(item => {
+        const isChecked = Boolean(saved[item.id]);
+        const label = document.createElement("label");
+        label.className = `check-item ${isChecked ? "checked" : ""}`;
+        label.innerHTML = `
+          <input type="checkbox" ${isChecked ? "checked" : ""} />
+          <span class="check-text">
+            <span class="check-title">${item.title}</span>
+            <span class="check-sub">${item.sub}</span>
+          </span>
+        `;
+        const cb = label.querySelector("input");
+        cb.addEventListener("change", () => {
+          saved[item.id] = cb.checked;
+          label.classList.toggle("checked", cb.checked);
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+          } catch (e) {}
+        });
+        container.appendChild(label);
+      });
+    }
+
+    document.getElementById("btn-reset-checks").addEventListener("click", () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      renderChecklist();
+    });
+
+    // Trip City Switcher (strip + arrows + keyboard + swipe on touch devices)
+    const TRIP_CITIES = [
+      { slug: "munich", name: "Munich", live: true },
+      { slug: "salzburg", name: "Salzburg", live: true },
+      { slug: "vienna", name: "Vienna", live: true },
+      { slug: "budapest", name: "Budapest", live: true },
+      { slug: "prague", name: "Prague", live: true }
+    ];
+    const CURRENT_CITY = "vienna";
+    const TRIP_BASE = "../";
+
+    const liveCities = TRIP_CITIES.filter(c => c.live);
+    const currentIdx = liveCities.findIndex(c => c.slug === CURRENT_CITY);
+
+    const cityPrevBtn = document.getElementById("city-prev");
+    const cityNextBtn = document.getElementById("city-next");
+
+    function updateCityArrows() {
+      cityPrevBtn.disabled = currentIdx <= 0;
+      cityNextBtn.disabled = currentIdx >= liveCities.length - 1;
+    }
+    updateCityArrows();
+
+    function goToCity(slug) {
+      window.location.href = TRIP_BASE + slug + "/";
+    }
+
+    cityPrevBtn.addEventListener("click", () => {
+      if (currentIdx > 0) goToCity(liveCities[currentIdx - 1].slug);
+    });
+    cityNextBtn.addEventListener("click", () => {
+      if (currentIdx < liveCities.length - 1) goToCity(liveCities[currentIdx + 1].slug);
+    });
+
+    // Keyboard: left/right arrows switch city (ignored while typing or on form controls)
+    document.addEventListener("keydown", (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+      if (e.key === "ArrowLeft" && currentIdx > 0) {
+        goToCity(liveCities[currentIdx - 1].slug);
+      } else if (e.key === "ArrowRight" && currentIdx < liveCities.length - 1) {
+        goToCity(liveCities[currentIdx + 1].slug);
+      }
+    });
+
+    // Horizontal swipe navigation between cities (touch devices only)
+    const swipeToast = document.createElement("div");
+    swipeToast.className = "city-toast";
+    document.body.appendChild(swipeToast);
+    let toastTimer = null;
+    function showCityToast(text) {
+      swipeToast.textContent = text;
+      swipeToast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => swipeToast.classList.remove("show"), 1100);
+    }
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchStartT = 0;
+    let swipeHandled = false;
+
+    document.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) { swipeHandled = true; return; }
+      const t = e.target;
+      swipeHandled = Boolean(t.closest(".svg-container, .map-legs-list, button, a, input, select, textarea, label, .nav-pills, .city-tabs"));
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchStartT = Date.now();
+    }, { passive: true });
+
+    document.addEventListener("touchend", (e) => {
+      if (swipeHandled) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      const dt = Date.now() - touchStartT;
+      const absX = Math.abs(dx);
+      if (dt < 650 && absX >= 70 && absX > Math.abs(dy) * 1.6) {
+        if (dx < 0 && currentIdx < liveCities.length - 1) {
+          showCityToast("→ " + liveCities[currentIdx + 1].name);
+          goToCity(liveCities[currentIdx + 1].slug);
+        } else if (dx > 0 && currentIdx > 0) {
+          showCityToast("← " + liveCities[currentIdx - 1].name);
+          goToCity(liveCities[currentIdx - 1].slug);
+        } else {
+          showCityToast(dx < 0 ? "Last city" : "First city");
+        }
+      }
+    }, { passive: true });
+
+    // Initialize Page on Window Load
+    window.onload = function () {
+      renderFullSchedules();
+      renderMapLegs();
+      renderSvgMap();
+      renderChecklist();
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,2111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Budapest Christmas Travel Hub · Dec 27–30, 2026</title>
+  <style>
+    /* Design Tokens & Responsive Variables */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: #ffffff;
+      --bg-muted: #f1f5f9;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-subtle: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --brand-blue: #1a73e8;
+      --brand-blue-dark: #1557b0;
+      --brand-blue-soft: #e8f0fe;
+      --danube-teal: #0f766e;
+      --opera-crimson: #9f1239;
+      --imperial-gold: #b45309;
+      --festive-gold-soft: #fef3c7;
+      --forest-green: #15803d;
+      --forest-soft: #dcfce7;
+      --m2-red: #dc2626;
+      --m1-yellow: #d97706;
+      --tram-gold: #ca8a04;
+      --cruise-blue: #0284c7;
+      --rail-indigo: #1d4ed8;
+      --walk-slate: #475569;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --radius-lg: 16px;
+      --radius-md: 12px;
+      --radius-sm: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Navigation Bar */
+    .site-navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border-subtle);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .navbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .site-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #0f766e, #9f1239);
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title {
+      font-weight: 700;
+      font-size: 1.02rem;
+      letter-spacing: -0.01em;
+    }
+
+    .nav-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .nav-pill {
+      padding: 8px 13px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .nav-pill:hover {
+      background: var(--bg-muted);
+      color: var(--text-primary);
+    }
+
+    .nav-pill.active {
+      background: var(--brand-blue-soft);
+      color: var(--brand-blue);
+      border-color: #bfdbfe;
+    }
+
+    .print-btn {
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s ease;
+    }
+
+    .print-btn:hover {
+      background: var(--bg-muted);
+    }
+
+    /* Danube Royal Hero Banner */
+    .hero-banner {
+      background: linear-gradient(135deg, #0b2d39 0%, #134e4a 48%, #4c1d3d 100%);
+      color: #ffffff;
+      padding: 36px 20px 42px;
+      border-bottom: 4px solid #f59e0b;
+    }
+
+    .hero-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #fde68a;
+      margin-bottom: 12px;
+    }
+
+    .hero-banner h1 {
+      font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.2;
+      margin-bottom: 10px;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: #e2e8f0;
+      max-width: 860px;
+      margin-bottom: 20px;
+    }
+
+    .meta-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .meta-chip {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: var(--radius-md);
+      padding: 9px 14px;
+      font-size: 0.84rem;
+    }
+
+    .meta-chip span {
+      display: block;
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    .meta-chip strong {
+      color: #ffffff;
+      font-weight: 700;
+    }
+
+    /* Main Content Container */
+    .page-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 24px 20px 56px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .section-heading {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 10px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--border-subtle);
+    }
+
+    .section-heading h2 {
+      font-size: 1.3rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      letter-spacing: -0.015em;
+    }
+
+    .section-heading p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* Alert Callouts */
+    .callout-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 14px;
+    }
+
+    .callout-box {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--danube-teal);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .callout-box.warning {
+      border-left-color: var(--opera-crimson);
+      background: #fffafb;
+    }
+
+    .callout-box.gold {
+      border-left-color: var(--imperial-gold);
+      background: #fffdf7;
+    }
+
+    .callout-box h3 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-primary);
+    }
+
+    .callout-box p {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* Info / Pass / App Cards */
+    .pass-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+    }
+
+    .pass-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pass-day {
+      font-size: 0.76rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--brand-blue);
+    }
+
+    .pass-name {
+      font-size: 1.02rem;
+      font-weight: 800;
+      color: var(--text-primary);
+      margin: 4px 0;
+    }
+
+    .pass-price {
+      display: inline-block;
+      background: var(--forest-soft);
+      color: var(--forest-green);
+      font-weight: 800;
+      font-size: 0.82rem;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    .pass-price.crimson {
+      background: #ffe4e6;
+      color: var(--opera-crimson);
+    }
+
+    .pass-price.gold {
+      background: var(--festive-gold-soft);
+      color: var(--imperial-gold);
+    }
+
+    .pass-price.blue {
+      background: var(--brand-blue-soft);
+      color: var(--brand-blue);
+    }
+
+    .pass-desc {
+      font-size: 0.84rem;
+      color: var(--text-secondary);
+    }
+
+    /* Interactive Map Workspace */
+    .map-workspace {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    @media (max-width: 980px) {
+      .map-workspace {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+
+    .card-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-subtle);
+      background: #fafbfc;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .card-header h3 {
+      font-size: 1rem;
+      font-weight: 700;
+    }
+
+    /* Collapsible Sequence Panel */
+    .collapsible-header {
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.15s ease;
+    }
+
+    .collapsible-header:hover {
+      background: #f1f5f9;
+    }
+
+    .collapse-toggle-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .collapse-toggle-btn:hover {
+      background: var(--bg-muted);
+      color: var(--text-primary);
+    }
+
+    .collapse-chevron {
+      display: inline-block;
+      transition: transform 0.2s ease;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+
+    .collapsible-header.is-collapsed .collapse-chevron {
+      transform: rotate(-90deg);
+    }
+
+    .timeline-list.is-collapsed {
+      display: none;
+    }
+
+    .map-day-switcher {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .map-day-btn {
+      padding: 6px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .map-day-btn.active {
+      background: var(--brand-blue);
+      color: #ffffff;
+      border-color: var(--brand-blue);
+    }
+
+    .svg-container {
+      position: relative;
+      background: #eef4fa;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    svg#transit-svg-map {
+      display: block;
+      width: 100%;
+      height: auto;
+      max-height: 500px;
+      user-select: none;
+    }
+
+    .zoom-stack {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      z-index: 10;
+    }
+
+    .zoom-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: rgba(255, 255, 255, 0.96);
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--text-primary);
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .zoom-btn:hover {
+      background: var(--bg-muted);
+    }
+
+    .live-hud {
+      margin: 12px;
+      margin-top: 0;
+      background: rgba(15, 23, 42, 0.93);
+      color: #ffffff;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.84rem;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.22);
+    }
+
+    .hud-badge {
+      padding: 3px 9px;
+      border-radius: 6px;
+      font-weight: 800;
+      font-size: 0.76rem;
+      color: #ffffff;
+    }
+
+    .animator-controls {
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: #ffffff;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .action-btn {
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: var(--text-primary);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .action-btn:hover:not(:disabled) {
+      background: var(--bg-muted);
+    }
+
+    .action-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .action-btn.primary {
+      background: var(--brand-blue);
+      color: #ffffff;
+      border-color: var(--brand-blue);
+    }
+
+    .action-btn.primary:hover {
+      background: var(--brand-blue-dark);
+    }
+
+    .action-btn.speed.active {
+      background: var(--text-primary);
+      color: #ffffff;
+      border-color: var(--text-primary);
+    }
+
+    .map-legend {
+      padding: 10px 18px 14px;
+      background: #fafbfc;
+      border-top: 1px solid var(--border-subtle);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 18px;
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .legend-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .legend-swatch {
+      width: 20px;
+      height: 4px;
+      border-radius: 2px;
+      display: inline-block;
+    }
+
+    /* Timeline Cards */
+    .timeline-list {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .timeline-item {
+      border: 1.5px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      background: #ffffff;
+      transition: all 0.16s ease;
+      cursor: pointer;
+    }
+
+    .timeline-item:hover {
+      border-color: #94a3b8;
+    }
+
+    .timeline-item.active-leg {
+      border-color: var(--brand-blue);
+      background: #f8fbff;
+      box-shadow: 0 4px 12px rgba(26, 115, 232, 0.08);
+    }
+
+    .time-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .time-badge {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--brand-blue);
+      background: var(--brand-blue-soft);
+      padding: 3px 9px;
+      border-radius: 6px;
+    }
+
+    .item-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .transit-strip {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border-subtle);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin: 6px 0;
+    }
+
+    .mode-chip {
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      padding: 1px 7px;
+      border-radius: 4px;
+    }
+
+    .item-notes {
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+      margin-top: 4px;
+    }
+
+    .item-tip {
+      margin-top: 8px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--festive-gold-soft);
+      border: 1px solid #fcd34d;
+      font-size: 0.8rem;
+      color: #78350f;
+      font-weight: 600;
+    }
+
+    /* Full Day Blocks */
+    .day-block {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .day-block.hidden-section {
+      display: none;
+    }
+
+    .day-header-card {
+      background: linear-gradient(90deg, #ffffff 0%, #f1f5f9 100%);
+      border: 1px solid var(--border-subtle);
+      border-left: 5px solid var(--danube-teal);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .day-header-card h3 {
+      font-size: 1.15rem;
+      font-weight: 800;
+    }
+
+    .day-header-card p {
+      font-size: 0.86rem;
+      color: var(--text-secondary);
+    }
+
+    /* Checklist Section */
+    .checklist-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 12px;
+      padding: 16px 18px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 13px;
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      background: #ffffff;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .check-item:hover {
+      background: #f8fafc;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--brand-blue);
+      cursor: pointer;
+    }
+
+    .check-item.checked .check-text {
+      text-decoration: line-through;
+      color: var(--text-muted);
+    }
+
+    .check-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      display: block;
+    }
+
+    .check-sub {
+      font-size: 0.79rem;
+      color: var(--text-secondary);
+      display: block;
+    }
+
+    /* Trip City Switcher Strip */
+    .city-strip {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 8px 20px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-top: 1px dashed var(--border-subtle);
+    }
+
+    .city-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: none;
+    }
+
+    .city-tabs::-webkit-scrollbar {
+      display: none;
+    }
+
+    .city-tab {
+      white-space: nowrap;
+      padding: 6px 13px;
+      border-radius: 999px;
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      transition: all 0.15s ease;
+      flex: 0 0 auto;
+      text-decoration: none;
+    }
+
+    .city-num {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--bg-muted);
+      color: var(--text-muted);
+      font-size: 0.68rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      flex: 0 0 auto;
+    }
+
+    .city-tab:hover {
+      border-color: var(--border-strong);
+      color: var(--text-primary);
+    }
+
+    .city-tab.active {
+      background: var(--brand-blue);
+      border-color: var(--brand-blue);
+      color: #ffffff;
+    }
+
+    .city-tab.active .city-num {
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+    }
+
+    .city-tab.soon {
+      opacity: 0.55;
+      cursor: default;
+    }
+
+    .city-tab.soon:hover {
+      border-color: var(--border-subtle);
+      color: var(--text-secondary);
+    }
+
+    .city-arrow {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-size: 1.05rem;
+      font-weight: 800;
+      line-height: 1;
+      cursor: pointer;
+      flex: 0 0 auto;
+    }
+
+    .city-arrow:hover:not(:disabled) {
+      background: var(--bg-muted);
+    }
+
+    .city-arrow:disabled {
+      opacity: 0.35;
+      cursor: default;
+    }
+
+    /* City swipe toast (mobile / iPad) */
+    .city-toast {
+      position: fixed;
+      left: 50%;
+      bottom: 26px;
+      transform: translateX(-50%) translateY(8px);
+      background: rgba(15, 23, 42, 0.92);
+      color: #ffffff;
+      padding: 9px 18px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+      z-index: 90;
+      white-space: nowrap;
+    }
+
+    .city-toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    @media print {
+      .site-navbar, .city-strip, .city-toast, .animator-controls, .zoom-stack, .map-day-switcher, .collapse-toggle-btn {
+        display: none !important;
+      }
+      .day-block.hidden-section {
+        display: flex !important;
+      }
+      .timeline-list.is-collapsed {
+        display: flex !important;
+      }
+      body {
+        background: #ffffff;
+      }
+      .card, .pass-card, .callout-box {
+        box-shadow: none;
+        border: 1px solid #cbd5e1;
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <nav class="site-navbar" aria-label="Primary Navigation">
+    <div class="navbar-inner">
+      <a href="#top" class="site-brand">
+        <div class="brand-icon">BUD</div>
+        <span class="brand-title">Budapest Christmas Travel Hub</span>
+      </a>
+
+      <div class="nav-pills" role="tablist" aria-label="Itinerary Views">
+        <button type="button" class="nav-pill active" data-view="all">All Days (Dec 27–30)</button>
+        <button type="button" class="nav-pill" data-view="dec27">Dec 27 · Buda &amp; Markets</button>
+        <button type="button" class="nav-pill" data-view="dec28">Dec 28 · Nutcracker &amp; Baths</button>
+        <button type="button" class="nav-pill" data-view="dec29">Dec 29 · Parliament &amp; Cruise</button>
+        <button type="button" class="nav-pill" data-view="dec30">Dec 30 · 05:30 Train</button>
+      </div>
+
+      <button type="button" class="print-btn" id="btn-print">&#128424; Print / Save PDF</button>
+    </div>
+    <!-- Trip City Switcher Strip -->
+    <div class="city-strip" role="navigation" aria-label="Trip cities">
+      <button type="button" class="city-arrow" id="city-prev" title="Previous city" aria-label="Previous city">&lsaquo;</button>
+      <div class="city-tabs" id="city-tabs">
+        <a class="city-tab" href="../munich/"><span class="city-num">1</span>Munich</a>
+        <a class="city-tab" href="../salzburg/"><span class="city-num">2</span>Salzburg</a>
+        <a class="city-tab" href="../vienna/"><span class="city-num">3</span>Vienna</a>
+        <a class="city-tab active" href="./" aria-current="page"><span class="city-num">4</span>Budapest</a>
+        <a class="city-tab" href="../prague/"><span class="city-num">5</span>Prague</a>
+      </div>
+      <button type="button" class="city-arrow" id="city-next" title="Next city" aria-label="Next city">&rsaquo;</button>
+    </div>
+  </nav>
+
+  <!-- Hero Header -->
+  <header class="hero-banner" id="top">
+    <div class="hero-inner">
+      <div class="hero-kicker">Dec 27 – Dec 30, 2026 · Vienna → Budapest → Prague · 2 Adults</div>
+      <h1>Budapest Holiday Itinerary, Nutcracker Opera &amp; Transit Hub</h1>
+      <p class="hero-subtitle">
+        Designed around your direct Metro M2 base at <strong>Mercure Budapest Castle Hill</strong> (<code>#QTFPFVNM</code>), your confirmed <strong>Monday Dec 28 (11:00 AM)</strong> matinee of <strong>The Nutcracker at the Hungarian State Opera</strong>, steaming <strong>Széchenyi Thermal Baths</strong>, evening <strong>Christmas Markets &amp; Danube Cruise</strong>, and your early <strong>05:30 AM Wed Dec 30 train (`ČD EC 280`)</strong> to Prague.
+      </p>
+      <div class="meta-chips">
+        <div class="meta-chip">
+          <span>Hotel &amp; Booking Ref</span>
+          <strong>Mercure Budapest Castle Hill · #QTFPFVNM</strong>
+        </div>
+        <div class="meta-chip">
+          <span>Address &amp; Transit</span>
+          <strong>Krisztina körút 41–43 (2 min to Déli pályaudvar M2)</strong>
+        </div>
+        <div class="meta-chip">
+          <span>BOOKED · Mon Dec 28 (11:00 AM)</span>
+          <strong>The Nutcracker · Hungarian State Opera (Andrássy út 22)</strong>
+        </div>
+        <div class="meta-chip">
+          <span>Check-In / Early Departure</span>
+          <strong>Sun Dec 27 (15:00) → Wed Dec 30 (05:30 AM ČD EC 280)</strong>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="page-container">
+
+    <!-- Smart Budapest Guardrails -->
+    <section aria-label="Budapest Key Guardrails">
+      <div class="callout-grid">
+        <div class="callout-box">
+          <h3>Mercure Castle Hill = Direct Red Metro M2 Superpower</h3>
+          <p><strong>Déli pályaudvar (M2 Terminus)</strong> is 2 minutes from your hotel! It connects you with <strong>zero transfers</strong> straight from <strong>Budapest-Keleti</strong> (14 min) on arrival, 2 stops to <strong>Parliament (Kossuth Lajos tér)</strong>, and 3 stops to <strong>Deák Ferenc tér</strong> for the Opera &amp; Christmas markets!</p>
+        </div>
+        <div class="callout-box gold">
+          <h3>Mon Dec 28: Opera + Széchenyi Baths = 1 Historic Line!</h3>
+          <p>After your <strong>11:00 AM Nutcracker</strong> matinee finishes (~1:15 PM), step right outside the Hungarian State Opera onto <strong>Yellow Metro M1</strong> (continental Europe's oldest underground!)—it takes you straight up Andrássy Avenue in <strong>8 minutes</strong> to <strong>Heroes' Square &amp; Széchenyi Thermal Baths</strong>!</p>
+        </div>
+        <div class="callout-box warning">
+          <h3>Early Wed Dec 30 Departure (05:30 AM from Nyugati!)</h3>
+          <p>Although hotel check-out is 12:00, your confirmed <strong>ČD EC 280 train to Prague</strong> departs <strong>Budapest-Nyugati at 05:30 AM</strong> (Carriage 369, Seats 22 &amp; 28). Note it leaves from <strong>Nyugati</strong> (not Keleti!)—pre-book a <strong>04:45 AM Bolt</strong> (~12 min, ~3,000 HUF) the night before!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Transit Pass, Markets & Apps Guide -->
+    <section aria-label="Budapest Transit Pass, Markets and Apps">
+      <div class="section-heading">
+        <div>
+          <h2>Best 2026 Budapest Transit Pass, Christmas Markets &amp; Apps</h2>
+          <p>Skip the expensive Budapest Card—here is the smartest 72-hour transit pass, exact market dates, and top local apps.</p>
+        </div>
+      </div>
+      <div class="pass-grid">
+        <div class="pass-card">
+          <div>
+            <div class="pass-day">Best Transit Pass · Dec 27–30</div>
+            <div class="pass-name">72-Hour Budapest-Travelcard (BudapestGO App)</div>
+            <span class="pass-price">5,750 HUF / adult (~&euro;15 · Unlimited!)</span>
+            <p class="pass-desc">Activate at <strong>~15:25 on Sun Dec 27</strong> when arriving at Keleti—it stays valid for 72 full hours until <strong>15:25 on Wed Dec 30</strong>! Covers Metro M1–M4, scenic Tram 2, Castle Bus 16/16A, and all city transit. <em>(Scan QR codes when entering metro/front-door buses; carry passport/ID for mobile pass!)</em></p>
+          </div>
+        </div>
+        <div class="pass-card">
+          <div>
+            <div class="pass-day">Open During Your Stay (Dec 27–29)</div>
+            <div class="pass-name">2026 Budapest Christmas Markets</div>
+            <span class="pass-price crimson">Vörösmarty Crafts End Dec 28!</span>
+            <p class="pass-desc"><strong>Advent Bazilika (St. Stephen's):</strong> Open daily <strong>11:00–22:00</strong> through Jan 1! Catch the free 3D Light Projection on the Basilica façade every 30 min from <strong>17:30</strong>.<br/><strong>Vörösmarty Classic Xmas:</strong> Open <strong>11:00–21:00</strong> (craft stalls close after <strong>Mon Dec 28</strong>—visit Sun Dec 27 evening!).</p>
+          </div>
+        </div>
+        <div class="pass-card">
+          <div>
+            <div class="pass-day">Rideshare, Food Delivery &amp; Money</div>
+            <div class="pass-name">Bolt · Wolt · Foodora · Pay in HUF</div>
+            <span class="pass-price gold">Bolt is Essential for 04:45 AM Train</span>
+            <p class="pass-desc"><strong>Bolt</strong> is Budapest's #1 licensed taxi app (transparent pricing, never hail random street cabs). For warm meals delivered straight to Mercure Budapest Castle Hill, use <strong>Wolt</strong> or <strong>Foodora</strong>. Always pay by card in <strong>HUF</strong> (decline EUR/INR conversion)!</p>
+          </div>
+        </div>
+        <div class="pass-card">
+          <div>
+            <div class="pass-day">Must-Prebook Experiences</div>
+            <div class="pass-name">Parliament · Széchenyi · Danube Cruise</div>
+            <span class="pass-price blue">Book Online Ahead for Dec 28–29</span>
+            <p class="pass-desc"><strong>Parliament Tours</strong> sell out weeks ahead (book official <em>jegymester.hu</em>). Buy <strong>Széchenyi Baths</strong> fast-track tickets (with cabin) for Mon Dec 28 afternoon, and reserve a <strong>Tue Dec 29 evening Danube Cruise</strong> (e.g., Legenda) for golden night views.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Route Map & Collapsible Transit Sequence -->
+    <section aria-label="Interactive Budapest Route Map and Animator">
+      <div class="section-heading">
+        <div>
+          <h2>Interactive Budapest Route Mapper &amp; Transit Animator</h2>
+          <p>Switch between Arrival &amp; Buda Castle (Dec 27), Nutcracker Opera &amp; Baths (Dec 28), Parliament &amp; Danube Cruise (Dec 29), and 05:30 AM Prague Train (Dec 30).</p>
+        </div>
+      </div>
+
+      <div class="map-workspace">
+        <!-- Left: Vector Map -->
+        <div class="card">
+          <div class="card-header">
+            <h3 id="map-title">Dec 27 (Sun): Budapest-Keleti → Mercure Castle Hill → Fisherman's Bastion &amp; Markets</h3>
+            <div class="map-day-switcher">
+              <button type="button" class="map-day-btn active" data-mapday="dec27">Dec 27 · Buda</button>
+              <button type="button" class="map-day-btn" data-mapday="dec28">Dec 28 · Opera</button>
+              <button type="button" class="map-day-btn" data-mapday="dec29">Dec 29 · Danube</button>
+              <button type="button" class="map-day-btn" data-mapday="dec30">Dec 30 · EC 280</button>
+            </div>
+          </div>
+
+          <div class="svg-container">
+            <div class="zoom-stack">
+              <button type="button" class="zoom-btn" id="btn-zoom-in" title="Zoom In">+</button>
+              <button type="button" class="zoom-btn" id="btn-zoom-out" title="Zoom Out">&minus;</button>
+              <button type="button" class="zoom-btn" id="btn-zoom-reset" title="Reset View" style="font-size:0.74rem;">Fit</button>
+            </div>
+
+            <svg id="transit-svg-map" viewBox="0 0 820 500" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stylized Budapest Transit Map">
+              <defs>
+                <pattern id="map-grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#dce6f2" stroke-width="1" />
+                </pattern>
+                <filter id="pin-shadow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="2" stdDeviation="2.2" flood-color="#0f172a" flood-opacity="0.22" />
+                </filter>
+              </defs>
+
+              <g id="map-viewport" transform="translate(0,0) scale(1)">
+                <rect x="-200" y="-200" width="1220" height="900" fill="#eef4fa" />
+                <rect x="-200" y="-200" width="1220" height="900" fill="url(#map-grid)" />
+
+                <!-- Budapest Geographic Landmarks (Buda West / Danube Center / Pest East) -->
+                <g id="bg-budapest">
+                  <!-- Buda Castle Hill Park -->
+                  <ellipse cx="268" cy="252" rx="64" ry="82" fill="#d5eedb" stroke="#86efac" stroke-width="1.5" />
+                  <text x="268" y="324" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">BUDA CASTLE HILL</text>
+
+                  <!-- City Park (Városliget) -->
+                  <ellipse cx="705" cy="112" rx="68" ry="44" fill="#d5eedb" stroke="#86efac" stroke-width="1.5" />
+                  <text x="705" y="148" font-size="9" font-weight="800" fill="#166534" text-anchor="middle">CITY PARK (VÁROSLIGET)</text>
+
+                  <!-- Danube River (North to South dividing Buda & Pest) -->
+                  <path d="M 358 0 Q 350 130 364 250 Q 378 365 408 500" fill="none" stroke="#93c5fd" stroke-width="32" stroke-linecap="round" />
+                  <text x="364" y="256" font-size="11" font-weight="800" fill="#1e3a8a" transform="rotate(-84 364 256)" text-anchor="middle">DANUBE RIVER</text>
+
+                  <!-- Chain Bridge Marker -->
+                  <line x1="342" y1="268" x2="386" y2="264" stroke="#b45309" stroke-width="4" />
+
+                  <!-- Buda vs Pest Labels -->
+                  <text x="145" y="64" font-size="13" font-weight="800" fill="#94a3b8" letter-spacing="2">BUDA (WEST)</text>
+                  <text x="545" y="64" font-size="13" font-weight="800" fill="#94a3b8" letter-spacing="2">PEST (EAST)</text>
+
+                  <!-- Pest Historic Center Highlight -->
+                  <ellipse cx="478" cy="285" rx="82" ry="68" fill="rgba(255,255,255,0.6)" stroke="#f59e0b" stroke-width="2.5" stroke-dasharray="6,4" />
+                </g>
+
+                <!-- Dynamic Active Route Polylines -->
+                <g id="active-routes-layer"></g>
+
+                <!-- Dynamic Stops & Labels -->
+                <g id="active-stops-layer"></g>
+
+                <!-- Animated Traveler Marker -->
+                <g id="traveler-marker" transform="translate(724, 265)" filter="url(#pin-shadow)">
+                  <circle cx="0" cy="0" r="14" fill="#dc2626" stroke="#ffffff" stroke-width="3" />
+                  <text id="traveler-badge" x="0" y="4" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle">M2</text>
+                </g>
+              </g>
+            </svg>
+          </div>
+
+          <div class="live-hud">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="hud-badge" id="hud-mode" style="background:#dc2626;">Metro M2 Direct</span>
+              <strong id="hud-title">15:25 – 15:45: Budapest-Keleti → Mercure Budapest Castle Hill</strong>
+            </div>
+            <span id="hud-duration" style="color:#fde68a;font-weight:700;">~16 mins</span>
+          </div>
+
+          <div class="animator-controls">
+            <div class="btn-row">
+              <button type="button" class="action-btn primary" id="btn-play">&#9654; Play Route</button>
+              <button type="button" class="action-btn" id="btn-prev">&larr; Prev Leg</button>
+              <button type="button" class="action-btn" id="btn-next">Next Leg &rarr;</button>
+            </div>
+            <div class="btn-row">
+              <span style="font-size:0.78rem;font-weight:600;color:#64748b;">Speed:</span>
+              <button type="button" class="action-btn speed active" data-speed="1">1x</button>
+              <button type="button" class="action-btn speed" data-speed="2">2x</button>
+            </div>
+          </div>
+
+          <div class="map-legend">
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--m2-red);"></span>Metro M2 (Direct from Hotel)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--m1-yellow);"></span>Historic Metro M1 (Opera ↔ Baths)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--tram-gold);"></span>Scenic Tram 2 (Danube)</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:var(--cruise-blue);"></span>Danube Cruise / Bolt / Rail</span>
+            <span class="legend-item"><span class="legend-swatch" style="background:repeating-linear-gradient(90deg, #475569 0 5px, transparent 5px 9px);"></span>Walk</span>
+          </div>
+        </div>
+
+        <!-- Right: Collapsible Transit Sequence -->
+        <div class="card" id="legs-panel-card">
+          <div class="card-header collapsible-header" id="legs-panel-header" role="button" tabindex="0" aria-expanded="true" aria-controls="map-legs-list">
+            <h3 id="legs-panel-title">Dec 27 Arrival &amp; Buda Castle Sequence (Click to Animate)</h3>
+            <button type="button" class="collapse-toggle-btn" id="btn-toggle-legs" aria-expanded="true" aria-controls="map-legs-list">
+              <span id="toggle-legs-label">Collapse</span>
+              <span class="collapse-chevron" aria-hidden="true">&#9662;</span>
+            </button>
+          </div>
+          <div class="timeline-list" id="map-legs-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Day-by-Day Editorial Schedules -->
+    <section class="day-block" id="section-dec27" aria-label="Sun Dec 27 Schedule">
+      <div class="day-header-card">
+        <div>
+          <h3>Day 1 · Sunday, December 27, 2026 — Vienna Arrival, Fisherman's Bastion &amp; Christmas Markets</h3>
+          <p>Arrive Budapest-Keleti &rarr; Direct M2 (14 min) to Mercure Budapest Castle Hill (<code>#QTFPFVNM</code>, Check-in 15:00) &rarr; Fisherman's Bastion twilight views &rarr; St. Stephen's Basilica 3D Light Show &amp; Vörösmarty Market.</p>
+        </div>
+        <span class="pass-price">Activate 72h Budapest-Travelcard (5,750 HUF)</span>
+      </div>
+      <div class="timeline-list" style="padding:0;" id="full-dec27-list"></div>
+    </section>
+
+    <section class="day-block" id="section-dec28" aria-label="Mon Dec 28 Nutcracker Schedule">
+      <div class="day-header-card" style="border-left-color:#9f1239;">
+        <div>
+          <h3>Day 2 · Monday, December 28, 2026 — BOOKED: The Nutcracker (11:00 AM), Opera &amp; Széchenyi Baths</h3>
+          <p>Direct M2 + M1 to Hungarian State Opera for your 11:00 AM matinee &rarr; Lunch on Andrássy Ave &rarr; Historic M1 straight to Heroes' Square &amp; steaming Széchenyi Thermal Baths &rarr; Jewish Quarter evening.</p>
+        </div>
+        <span class="pass-price crimson">BOOKED: The Nutcracker · 11:00 AM Opera</span>
+      </div>
+      <div class="timeline-list" style="padding:0;" id="full-dec28-list"></div>
+    </section>
+
+    <section class="day-block" id="section-dec29" aria-label="Tue Dec 29 Parliament and Cruise Schedule">
+      <div class="day-header-card" style="border-left-color:#0284c7;">
+        <div>
+          <h3>Day 3 · Tuesday, December 29, 2026 — Parliament, Tram 2, Great Market Hall &amp; Danube Night Cruise</h3>
+          <p>2-stop M2 to Hungarian Parliament &amp; Shoes on the Danube &rarr; Scenic Tram 2 to Great Market Hall lunch &rarr; Dohány Synagogue / Historic Café &rarr; Illuminated Danube Night Cruise &rarr; Early pack for 05:30 AM train!</p>
+        </div>
+        <span class="pass-price blue">Covered by 72h Pass · Pack for 04:45 AM Bolt!</span>
+      </div>
+      <div class="timeline-list" style="padding:0;" id="full-dec29-list"></div>
+    </section>
+
+    <section class="day-block" id="section-dec30" aria-label="Wed Dec 30 Prague Train Departure">
+      <div class="day-header-card" style="border-left-color:#1d4ed8;">
+        <div>
+          <h3>Day 4 · Wednesday, December 30, 2026 — 04:45 AM Bolt &amp; 05:30 AM ČD EC 280 Train to Prague</h3>
+          <p>Early check-out from Mercure Budapest Castle Hill &rarr; 12-min Bolt to Budapest-Nyugati &rarr; Confirmed 05:30 AM České dráhy EC 280 (Carriage 369, Seats 22 &amp; 28) arriving Prague hl.n. at 12:23 PM.</p>
+        </div>
+        <span class="pass-price gold">CONFIRMED: 05:30 Nyugati → 12:23 Prague hl.n.</span>
+      </div>
+      <div class="timeline-list" style="padding:0;" id="full-dec30-list"></div>
+    </section>
+
+    <!-- Interactive Checklist -->
+    <section class="card" aria-label="Budapest Pre-Trip Checklist">
+      <div class="card-header">
+        <div>
+          <h3>Budapest Holiday Prep &amp; Booking Checklist</h3>
+          <p style="font-size:0.8rem;color:#64748b;">Saved automatically in your browser</p>
+        </div>
+        <button type="button" class="action-btn" id="btn-reset-checks">Reset Checklist</button>
+      </div>
+      <div class="checklist-grid" id="checklist-container"></div>
+    </section>
+
+  </main>
+
+  <script>
+    // Map Landmarks on 820x500 Budapest Vector Canvas
+    const STOPS = {
+      keleti: { id: "keleti", name: "Budapest-Keleti", sub: "Arrival from Vienna · M2", x: 724, y: 265, color: "#1d4ed8", pos: "bottom" },
+      hotel: { id: "hotel", name: "Mercure Castle Hill", sub: "#QTFPFVNM · Déli M2 (2 min)", x: 178, y: 254, color: "#0f172a", pos: "left" },
+      bastion: { id: "bastion", name: "Fisherman's Bastion", sub: "Matthias Church & Castle Hill", x: 264, y: 215, color: "#0f766e", pos: "top" },
+      basilica: { id: "basilica", name: "St. Stephen's Basilica", sub: "Advent Market & 3D Light Show", x: 454, y: 244, color: "#b91c1c", pos: "top" },
+      vorosmarty: { id: "vorosmarty", name: "Vörösmarty Square", sub: "Classic Xmas (Crafts till Dec 28)", x: 438, y: 312, color: "#b45309", pos: "right" },
+      opera: { id: "opera", name: "Hungarian State Opera", sub: "BOOKED Dec 28 · 11:00 AM", x: 525, y: 214, color: "#9f1239", pos: "right" },
+      szechenyi: { id: "szechenyi", name: "Széchenyi Baths & Heroes' Sq", sub: "Historic M1 (8 min from Opera)", x: 705, y: 112, color: "#d97706", pos: "left" },
+      szimpla: { id: "szimpla", name: "Jewish Quarter & Ruin Bars", sub: "Dohány Synagogue & Szimpla Kert", x: 542, y: 298, color: "#7c3aed", pos: "right" },
+      parliament: { id: "parliament", name: "Hungarian Parliament", sub: "M2 (2 stops) · Shoes on Danube", x: 414, y: 162, color: "#dc2626", pos: "right" },
+      market: { id: "market", name: "Great Market Hall", sub: "Scenic Tram 2 · Goulash & Paprika", x: 472, y: 416, color: "#ca8a04", pos: "right" },
+      cruise: { id: "cruise", name: "Danube Night Cruise Pier", sub: "Vigadó tér · Illuminated Bridges", x: 406, y: 318, color: "#0284c7", pos: "left" },
+      nyugati: { id: "nyugati", name: "Budapest-Nyugati", sub: "05:30 AM ČD EC 280 → Prague", x: 486, y: 122, color: "#1d4ed8", pos: "top" }
+    };
+
+    // Animated Map Route Legs
+    const MAP_ROUTES = {
+      dec27: {
+        title: "Dec 27 (Sun): Budapest-Keleti → Mercure Castle Hill → Fisherman's Bastion & Markets",
+        legs: [
+          {
+            time: "15:25 – 15:45",
+            title: "Direct Metro M2: Budapest-Keleti → Mercure Budapest Castle Hill",
+            mode: "Metro M2 Direct",
+            badge: "M2",
+            color: "#dc2626",
+            duration: "~16 mins",
+            transit: "Arrive Keleti from Vienna → Activate 72h Pass (5,750 HUF) → Direct M2 (6 stops) to Déli pályaudvar → 2-min walk",
+            notes: "Zero transfers! Check directly into Mercure Budapest Castle Hill (Booking #QTFPFVNM; check-in opens 15:00) and freshen up.",
+            path: [[724, 265], [568, 272], [456, 286], [364, 268], [264, 258], [178, 254]],
+            stops: ["keleti", "hotel"]
+          },
+          {
+            time: "16:15 – 17:45",
+            title: "Buda Castle Hill, Matthias Church & Fisherman's Bastion Twilight",
+            mode: "Walk (12 min)",
+            badge: "WALK",
+            color: "#0f766e",
+            duration: "Golden Hour",
+            transit: "Walk up Castle Hill from Mercure (or Bus 16/16A from Széll Kálmán tér) → Fisherman's Bastion",
+            notes: "Right in your hotel's backyard! Watch the Hungarian Parliament ignite in golden lights across the Danube at dusk—free entry to the lower Bastion terraces!",
+            path: [[178, 254], [224, 232], [264, 215]],
+            stops: ["hotel", "bastion"]
+          },
+          {
+            time: "18:00 – 20:30",
+            title: "St. Stephen's Basilica 3D Light Show & Vörösmarty Christmas Market",
+            mode: "Metro M2 + Walk",
+            badge: "M2",
+            color: "#b91c1c",
+            duration: "Festive Evening",
+            transit: "M2 (Batthyány/Déli → Deák Ferenc tér) → Advent Bazilika (3D Light Show every 30 min) → Vörösmarty tér",
+            notes: "Catch Vörösmarty Square's craft stalls before they close after Dec 28! Sample hot chimney cake (Kürtőskalács), mulled wine, and traditional Hungarian dinner.",
+            path: [[264, 215], [364, 240], [454, 244], [438, 312], [178, 254]],
+            stops: ["bastion", "basilica", "vorosmarty", "hotel"]
+          }
+        ]
+      },
+      dec28: {
+        title: "Dec 28 (Mon): BOOKED Nutcracker (11:00 AM) → Historic M1 → Széchenyi Thermal Baths",
+        legs: [
+          {
+            time: "09:50 – 10:20",
+            title: "Metro M2 + Historic Yellow M1 to Hungarian State Opera",
+            mode: "M2 + M1",
+            badge: "M1",
+            color: "#9f1239",
+            duration: "~18 mins",
+            transit: "Déli pályaudvar → M2 (3 stops) to Deák Ferenc tér → Historic Yellow M1 (2 stops) to Opera",
+            notes: "CONFIRMED BOOKING: The Nutcracker at 11:00 AM (Hungarian State Opera, Andrássy út 22). Arrive by 10:30 AM to admire the gilded Neo-Renaissance foyer and check coats!",
+            path: [[178, 254], [364, 268], [456, 286], [492, 248], [525, 214]],
+            stops: ["hotel", "opera"]
+          },
+          {
+            time: "15:00 – 18:30",
+            title: "Historic Metro M1 Straight to Heroes' Square & Széchenyi Thermal Baths",
+            mode: "Metro M1 Direct",
+            badge: "M1",
+            color: "#d97706",
+            duration: "~8 mins",
+            transit: "After lunch near Opera → Board M1 right outside Opera → 6 stops to Széchenyi fürdő",
+            notes: "See Heroes' Square & Vajdahunyad Castle ice rink, then sink into the steaming 38°C outdoor pools of Széchenyi Thermal Baths under winter night lights! (Pack swimwear & flip-flops).",
+            path: [[525, 214], [615, 162], [705, 112]],
+            stops: ["opera", "szechenyi"]
+          },
+          {
+            time: "19:00 – 21:15",
+            title: "Jewish Quarter Dinner & Szimpla Kert Ruin Bar → M2 Back to Mercure",
+            mode: "M1 + Walk + M2",
+            badge: "M2",
+            color: "#7c3aed",
+            duration: "Evening Out",
+            transit: "M1 Széchenyi fürdő → Opera/Deák → Walk to Kazinczy utca (Szimpla Kert / Mazel Tov) → M2 to Déli",
+            notes: "Experience Budapest's world-famous ruin-bar atmosphere and hearty Hungarian/Middle Eastern dinner before a 6-minute direct M2 ride home.",
+            path: [[705, 112], [542, 298], [456, 286], [178, 254]],
+            stops: ["szechenyi", "szimpla", "hotel"]
+          }
+        ]
+      },
+      dec29: {
+        title: "Dec 29 (Tue): Parliament (M2) → Scenic Tram 2 → Great Market Hall & Danube Night Cruise",
+        legs: [
+          {
+            time: "09:30 – 12:00",
+            title: "Direct Metro M2 (2 Stops!) to Hungarian Parliament & Shoes on the Danube",
+            mode: "Metro M2 (6 min)",
+            badge: "M2",
+            color: "#dc2626",
+            duration: "~8 mins",
+            transit: "Déli pályaudvar → M2 (2 stops) to Kossuth Lajos tér → Walk 5 min south to Shoes on the Danube",
+            notes: "Tour Europe's most dramatic Gothic-Revival Parliament building (book timed tickets online early!), then pause at the poignant riverside Shoes on the Danube Bank memorial.",
+            path: [[178, 254], [295, 212], [414, 162]],
+            stops: ["hotel", "parliament"]
+          },
+          {
+            time: "12:15 – 14:30",
+            title: "Iconic Riverside Tram 2 to Great Market Hall (Nagyvásárcsarnok)",
+            mode: "Scenic Tram 2",
+            badge: "TRAM 2",
+            color: "#ca8a04",
+            duration: "~12 mins",
+            transit: "Kossuth Lajos tér → Board Tram 2 hugging the Danube past Chain Bridge → Fővám tér",
+            notes: "Voted one of the world's most scenic tram rides! Grab traditional Goulash, Lángos, and Hungarian paprika gifts inside the 1897 Great Market Hall.",
+            path: [[414, 162], [404, 240], [412, 330], [472, 416]],
+            stops: ["parliament", "market"]
+          },
+          {
+            time: "18:00 – 20:00",
+            title: "Illuminated Danube Evening Cruise → Early Pack at Mercure",
+            mode: "Danube Cruise",
+            badge: "CRUISE",
+            color: "#0284c7",
+            duration: "1h Cruise",
+            transit: "Board at Vigadó tér / Dock 7 → Glide past glowing Parliament & Buda Castle → M2 back to Mercure",
+            notes: "The ultimate Budapest finale! Return to Mercure by ~20:30 to pack suitcases and schedule your 04:45 AM Bolt for tomorrow's Prague train.",
+            path: [[472, 416], [406, 318], [364, 240], [360, 160], [406, 318], [178, 254]],
+            stops: ["market", "cruise", "hotel"]
+          }
+        ]
+      },
+      dec30: {
+        title: "Dec 30 (Wed): 04:45 AM Bolt to Budapest-Nyugati → 05:30 AM ČD EC 280 to Prague",
+        legs: [
+          {
+            time: "04:45 – 05:02",
+            title: "Early Check-Out & Bolt Direct: Mercure Castle Hill → Budapest-Nyugati",
+            mode: "Bolt Taxi (~12 min)",
+            badge: "BOLT",
+            color: "#0284c7",
+            duration: "~12–15 mins",
+            transit: "Drop keys at 24/7 reception by 04:45 AM → Bolt across Margaret Bridge directly to Budapest-Nyugati (~3,000 HUF)",
+            notes: "REMINDER: Your Prague train departs from Budapest-NYUGATI (NOT Keleti!). Arriving by 05:05 AM gives you a calm 25-minute buffer to find your platform and Carriage 369.",
+            path: [[178, 254], [295, 165], [375, 128], [486, 122]],
+            stops: ["hotel", "nyugati"]
+          },
+          {
+            time: "05:30 – 12:23",
+            title: "CONFIRMED: České dráhy EC 280 (Budapest-Nyugati → Prague hlavní nádraží)",
+            mode: "ČD EC 280 · 6h 53m",
+            badge: "EC 280",
+            color: "#1d4ed8",
+            duration: "6h 53m",
+            transit: "2nd Class · Carriage 369 · Seats 22 & 28 · Direct EuroCity north along the Danube Bend to Prague",
+            notes: "Non-transferable Early-Bird ticket valid only on EC 280. Enjoy coffee or breakfast in the ČD dining car as you travel through Slovakia into Prague!",
+            path: [[486, 122], [580, 62], [685, 25]],
+            stops: ["nyugati"]
+          }
+        ]
+      }
+    };
+
+    // Detailed Full-Page Schedules
+    const FULL_SCHEDULES = {
+      dec27: [
+        {
+          time: "12:40 – 15:19",
+          title: "Direct Train from Vienna: Wien Hbf → Budapest-Keleti",
+          mode: "ÖBB Railjet (~2h 40m)",
+          color: "#1d4ed8",
+          transit: "Wien Hauptbahnhof → Direct high-speed train into Budapest-Keleti pályaudvar",
+          notes: "Welcome to Hungary! Before exiting the station, open the BudapestGO app and buy your 72-hour Budapest-travelcard (5,750 HUF / adult) — it activates in 2 minutes and covers your entire stay."
+        },
+        {
+          time: "15:25 – 16:00",
+          title: "Direct Metro M2 to Mercure Budapest Castle Hill (Check-In 15:00)",
+          mode: "Metro M2 (14 min)",
+          color: "#dc2626",
+          transit: "Keleti pályaudvar → Direct Red Line M2 (6 stops) to Déli pályaudvar → 2-min walk to Krisztina körút 41–43",
+          notes: "Check into Mercure Budapest Castle Hill (Booking #QTFPFVNM; 3 nights, 2 adults). Drop bags, layer up warmly, and step right out toward Castle Hill!"
+        },
+        {
+          time: "16:15 – 17:45",
+          title: "Buda Castle Hill, Matthias Church & Fisherman's Bastion at Twilight",
+          mode: "Walk (12 min)",
+          color: "#0f766e",
+          transit: "Walk up the scenic Castle steps from Mercure (or ride Bus 16/16A) → Szentháromság tér",
+          notes: "Catch Budapest's single most famous postcard view right at blue hour (~4:15–5:00 PM) as the Hungarian Parliament lights up in gold across the Danube."
+        },
+        {
+          time: "18:00 – 20:30",
+          title: "St. Stephen's Basilica (Advent Bazilika 3D Light Show) & Vörösmarty Market",
+          mode: "Metro M2 + Walk",
+          color: "#b91c1c",
+          transit: "M2 to Deák Ferenc tér → Walk 4 min to St. Stephen's Basilica → Walk 8 min to Vörösmarty Square",
+          notes: "Watch the 3D light-painting show projected onto St. Stephen's Basilica (runs every 30 min from 17:30) and browse Vörösmarty Classic Xmas craft stalls (last day for crafts is Mon Dec 28!).",
+          tip: "Must-Try Street Food: Warm cinnamon/walnut Kürtőskalács (chimney cake), garlic-cheese Lángos, or a cozy sit-down dinner at Retek Bisztró / Hungarikum Bisztró (reserve ahead!)."
+        }
+      ],
+      dec28: [
+        {
+          time: "09:50 – 10:30",
+          title: "Direct M2 + Historic Yellow M1 to Hungarian State Opera",
+          mode: "Metro M2 + M1 (~18 min)",
+          color: "#9f1239",
+          transit: "Déli pályaudvar → M2 (3 stops) to Deák Ferenc tér → Historic Yellow M1 (2 stops) to Opera",
+          notes: "Arrive by 10:30 AM at Andrássy út 22 so you have time to check coats, admire Miklós Ybl's gilded marble staircases, and take photos before the curtain rises!"
+        },
+        {
+          time: "11:00 – 13:15",
+          title: "BOOKED: The Nutcracker at Hungarian State Opera (Matinee)",
+          mode: "CONFIRMED · 11:00 AM",
+          color: "#9f1239",
+          transit: "Magyar Állami Operaház · Monday, Dec 28, 2026 at 11:00 AM",
+          notes: "Enjoy Hungary's beloved holiday ballet tradition inside one of Europe's most acoustically and visually stunning opera houses. Smart-casual/festive winter attire is ideal."
+        },
+        {
+          time: "13:30 – 15:00",
+          title: "Lunch Along Andrássy Avenue / Liszt Ferenc Square",
+          mode: "Walk (2–5 min)",
+          color: "#475569",
+          transit: "Step outside the Opera to Callas Café, Menza (Liszt Ferenc tér), or nearby District VI bistros",
+          notes: "Fuel up before your afternoon thermal bath session—remember to bring a small daypack with swimwear, flip-flops, and a towel (or rent a towel at Széchenyi)."
+        },
+        {
+          time: "15:15 – 18:30",
+          title: "Heroes' Square, City Park Ice Rink & Széchenyi Thermal Baths",
+          mode: "Historic Metro M1 (8 min)",
+          color: "#d97706",
+          transit: "Board M1 right at Opera → 6 stops straight to Széchenyi fürdő (in City Park)",
+          notes: "Admire the Millennium Monument at Heroes' Square and Vajdahunyad Castle's fairy-tale ice rink, then soak in Széchenyi's steaming 38°C outdoor thermal pools as winter dusk falls!",
+          tip: "Thermal Bath Tip: Book Széchenyi 'With Cabin' tickets online ahead so you have a private changing cabin and skip the cashier line."
+        },
+        {
+          time: "19:00 – 21:15",
+          title: "Jewish Quarter Dinner & Szimpla Kert Ruin Bar",
+          mode: "M1 + Walk + M2 Home",
+          color: "#7c3aed",
+          transit: "M1 back to Opera/Deák → Walk to Kazinczy utca (Szimpla Kert / Mazel Tov) → Direct M2 back to Déli",
+          notes: "Wrap up your Opera & Baths day with dinner in Pest's lively Jewish Quarter and a drink inside Budapest's iconic original ruin bar, Szimpla Kert."
+        }
+      ],
+      dec29: [
+        {
+          time: "09:30 – 12:00",
+          title: "Hungarian Parliament Building & Shoes on the Danube Bank",
+          mode: "Metro M2 (2 Stops · 6 min)",
+          color: "#dc2626",
+          transit: "Déli pályaudvar → M2 (2 stops) to Kossuth Lajos tér → Walk 5 min south along the river",
+          notes: "Marvel at the Holy Crown of Hungary and the gilded Grand Staircase inside Parliament (pre-book timed English tour tickets on jegymester.hu!), then walk down to the Shoes on the Danube memorial."
+        },
+        {
+          time: "12:15 – 14:30",
+          title: "Scenic Riverside Tram 2 → Great Market Hall (Nagyvásárcsarnok) Lunch",
+          mode: "Scenic Tram 2 (12 min)",
+          color: "#ca8a04",
+          transit: "Kossuth Lajos tér → Board Tram 2 along the Danube embankment → Alight at Fővám tér",
+          notes: "Browse Budapest's grand 1897 market hall for sweet/hot Hungarian paprika, Tokaji wine, and lace downstairs, then head upstairs for authentic Goulash, Lángos, and strudel."
+        },
+        {
+          time: "14:45 – 17:15",
+          title: "Dohány Street Synagogue, Váci Utca & Historic Budapest Coffeehouse",
+          mode: "Walk / Tram",
+          color: "#b45309",
+          transit: "Stroll north along Váci utca → Dohány Street Synagogue (or Café Gerbeaud / New York Café)",
+          notes: "Visit Europe's largest synagogue (Dohány Street) or warm up with Dobos Torte and coffee at Café Gerbeaud (Vörösmarty tér) or opulent New York Café."
+        },
+        {
+          time: "18:00 – 20:00",
+          title: "Illuminated Danube Evening Sightseeing Cruise",
+          mode: "Danube Boat Cruise",
+          color: "#0284c7",
+          transit: "Board at Vigadó tér (Dock 7 / Legenda) → 1-hour glass-roof cruise past Parliament, Castle & Bridges",
+          notes: "Seeing Budapest's UNESCO riverbanks glowing gold from the water is unforgettable—book a heated glass-top evening boat (~18:00 or 18:30) with audio guide and welcome drink.",
+          tip: "EARLY NIGHT REMINDER: Head back to Mercure Castle Hill by 20:30, pack completely, grab morning snacks/water for the train, and schedule a 04:45 AM Bolt to Budapest-Nyugati!"
+        }
+      ],
+      dec30: [
+        {
+          time: "04:45 – 05:05",
+          title: "Early Check-Out from Mercure Budapest Castle Hill & Bolt to Nyugati",
+          mode: "Bolt Taxi (~12 min)",
+          color: "#0284c7",
+          transit: "Drop keys at 24/7 reception (Ref #QTFPFVNM) → Bolt directly to Budapest-Nyugati (~2,500–3,500 HUF)",
+          notes: "Double-check the station name: your train leaves from Budapest-NYUGATI pályaudvar (NOT Keleti!). Arriving by 05:05 AM gives you a stress-free 25 minutes to board."
+        },
+        {
+          time: "05:30 – 12:23",
+          title: "CONFIRMED: České dráhy EC 280 (Budapest-Nyugati → Prague hlavní nádraží)",
+          mode: "ČD EC 280 · 2nd Class",
+          color: "#1d4ed8",
+          transit: "Depart 05:30 Budapest-Nyugati (6h 53m) → Arrive 12:23 Praha hl.n. · Carriage 369 · Seats 22 & 28",
+          notes: "Early-Bird Ticket Europe Refundable (non-transferable; valid only on EC 280). Settle in, grab a hot coffee or breakfast in the ČD dining car, and enjoy the ride to Prague for New Year's Eve!"
+        }
+      ]
+    };
+
+    const CHECKLIST_ITEMS = [
+      { id: "bud_opera", title: "Save 'The Nutcracker' Tickets Offline (Mon Dec 28 · 11:00 AM)", sub: "Hungarian State Opera (Andrássy út 22) · Arrive by 10:30 AM for coat check" },
+      { id: "bud_hotel", title: "Keep Mercure Budapest Castle Hill Ref #QTFPFVNM Handy", sub: "Krisztina körút 41–43 · Direct M2 to Déli pályaudvar (2-min walk)" },
+      { id: "bud_bkk", title: "Download BudapestGO App & Buy 72h Travelcard (5,750 HUF)", sub: "Activate ~15:25 on Sun Dec 27 · Carry original Passport/ID for mobile pass!" },
+      { id: "bud_parliament", title: "Book Timed Hungarian Parliament Tour Tickets (Tue Dec 29 AM)", sub: "Official site: jegymester.hu — December slots sell out early!" },
+      { id: "bud_baths", title: "Book Széchenyi Thermal Baths Tickets + Pack Swimwear & Flip-Flops", sub: "Planned for Mon Dec 28 afternoon right after Opera via historic M1" },
+      { id: "bud_cruise", title: "Reserve Tue Dec 29 Evening Danube Sightseeing Cruise (~18:00)", sub: "Heated glass-roof boat from Vigadó tér for illuminated Parliament views" },
+      { id: "bud_bolt", title: "Install Bolt & Wolt / Foodora Apps Before Arrival", sub: "Pre-book 04:45 AM Bolt on Wed Dec 30 to Budapest-NYUGATI for 05:30 EC 280!" }
+    ];
+
+    // Interactive State
+    let currentMapDay = "dec27";
+    let activeLegIdx = 0;
+    let isPlaying = false;
+    let speedMultiplier = 1;
+    let legProgress = 0;
+    let rafId = null;
+    let lastTime = 0;
+    let mapZoom = 1;
+
+    // Render Full Editorial Schedules
+    function renderFullSchedules() {
+      ["dec27", "dec28", "dec29", "dec30"].forEach(key => {
+        const container = document.getElementById(`full-${key}-list`);
+        if (!container) return;
+        container.innerHTML = "";
+        FULL_SCHEDULES[key].forEach(item => {
+          const el = document.createElement("div");
+          el.className = "timeline-item";
+          el.style.cursor = "default";
+          el.innerHTML = `
+            <div class="time-row">
+              <span class="time-badge">${item.time}</span>
+              <span class="mode-chip" style="background:${item.color};">${item.mode}</span>
+            </div>
+            <div class="item-title">${item.title}</div>
+            <div class="transit-strip">${item.transit}</div>
+            <p class="item-notes">${item.notes}</p>
+            ${item.tip ? `<div class="item-tip">${item.tip}</div>` : ""}
+          `;
+          container.appendChild(el);
+        });
+      });
+    }
+
+    // Render Collapsible Map Sequence Sidebar
+    function renderMapLegs() {
+      const routeData = MAP_ROUTES[currentMapDay];
+      document.getElementById("map-title").textContent = routeData.title;
+
+      const panelTitles = {
+        dec27: "Dec 27 Arrival & Buda Castle Sequence (Click to Animate)",
+        dec28: "Dec 28 Nutcracker Opera & Baths Sequence (Click to Animate)",
+        dec29: "Dec 29 Parliament, Tram 2 & Cruise Sequence (Click to Animate)",
+        dec30: "Dec 30 Early Nyugati & EC 280 Sequence (Click to Animate)"
+      };
+      document.getElementById("legs-panel-title").textContent =
+        panelTitles[currentMapDay] || "Transit Sequence (Click to Animate)";
+
+      const listEl = document.getElementById("map-legs-list");
+      listEl.innerHTML = "";
+
+      routeData.legs.forEach((leg, idx) => {
+        const card = document.createElement("div");
+        card.className = `timeline-item ${idx === activeLegIdx ? "active-leg" : ""}`;
+        card.innerHTML = `
+          <div class="time-row">
+            <span class="time-badge">${leg.time}</span>
+            <span style="font-size:0.78rem;font-weight:700;color:#475569;">${leg.duration}</span>
+          </div>
+          <div class="item-title">${idx + 1}. ${leg.title}</div>
+          <div class="transit-strip">
+            <span class="mode-chip" style="background:${leg.color};">${leg.badge}</span>
+            <span>${leg.transit}</span>
+          </div>
+          <p class="item-notes">${leg.notes}</p>
+        `;
+        card.addEventListener("click", () => {
+          stopAnim();
+          activeLegIdx = idx;
+          legProgress = 0;
+          renderMapLegs();
+          renderSvgMap();
+        });
+        listEl.appendChild(card);
+      });
+
+      document.getElementById("btn-prev").disabled = activeLegIdx === 0;
+      document.getElementById("btn-next").disabled = activeLegIdx === routeData.legs.length - 1;
+    }
+
+    // Render Inline SVG Map
+    function renderSvgMap() {
+      const routeData = MAP_ROUTES[currentMapDay];
+      const routesLayer = document.getElementById("active-routes-layer");
+      const stopsLayer = document.getElementById("active-stops-layer");
+      routesLayer.innerHTML = "";
+      stopsLayer.innerHTML = "";
+
+      routeData.legs.forEach((leg, idx) => {
+        if (!leg.path || leg.path.length < 2) return;
+        const pts = leg.path.map(p => p.join(",")).join(" ");
+        const isCurrent = idx === activeLegIdx;
+
+        const casing = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        casing.setAttribute("points", pts);
+        casing.setAttribute("fill", "none");
+        casing.setAttribute("stroke", "#ffffff");
+        casing.setAttribute("stroke-width", isCurrent ? "8.5" : "5.5");
+        casing.setAttribute("stroke-linecap", "round");
+        casing.setAttribute("stroke-linejoin", "round");
+        routesLayer.appendChild(casing);
+
+        const line = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+        line.setAttribute("points", pts);
+        line.setAttribute("fill", "none");
+        line.setAttribute("stroke", leg.color);
+        line.setAttribute("stroke-width", isCurrent ? "5" : "3.2");
+        line.setAttribute("stroke-linecap", "round");
+        line.setAttribute("stroke-linejoin", "round");
+        line.setAttribute("opacity", isCurrent ? "1" : "0.42");
+        if (leg.badge === "WALK") {
+          line.setAttribute("stroke-dasharray", "7,6");
+        }
+        routesLayer.appendChild(line);
+      });
+
+      const stopIds = new Set();
+      routeData.legs.forEach(l => l.stops.forEach(s => stopIds.add(s)));
+
+      stopIds.forEach(id => {
+        const st = STOPS[id];
+        if (!st) return;
+        const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+
+        const dot = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        dot.setAttribute("cx", st.x);
+        dot.setAttribute("cy", st.y);
+        dot.setAttribute("r", id === "hotel" ? "8.5" : "7");
+        dot.setAttribute("fill", st.color);
+        dot.setAttribute("stroke", "#ffffff");
+        dot.setAttribute("stroke-width", "2.5");
+        dot.setAttribute("filter", "url(#pin-shadow)");
+        g.appendChild(dot);
+
+        let tx = st.x;
+        let ty = st.y - 13;
+        let anchor = "middle";
+        if (st.pos === "right") { tx = st.x + 12; ty = st.y - 2; anchor = "start"; }
+        else if (st.pos === "left") { tx = st.x - 12; ty = st.y - 2; anchor = "end"; }
+        else if (st.pos === "bottom") { tx = st.x; ty = st.y + 19; anchor = "middle"; }
+
+        const title = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        title.setAttribute("x", tx);
+        title.setAttribute("y", ty);
+        title.setAttribute("text-anchor", anchor);
+        title.setAttribute("font-size", "11");
+        title.setAttribute("font-weight", "800");
+        title.setAttribute("fill", "#0f172a");
+        title.setAttribute("paint-order", "stroke");
+        title.setAttribute("stroke", "#ffffff");
+        title.setAttribute("stroke-width", "3.5");
+        title.textContent = st.name;
+        g.appendChild(title);
+
+        const sub = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        sub.setAttribute("x", tx);
+        sub.setAttribute("y", ty + 12);
+        sub.setAttribute("text-anchor", anchor);
+        sub.setAttribute("font-size", "9.2");
+        sub.setAttribute("font-weight", "600");
+        sub.setAttribute("fill", "#475569");
+        sub.setAttribute("paint-order", "stroke");
+        sub.setAttribute("stroke", "#ffffff");
+        sub.setAttribute("stroke-width", "3");
+        sub.textContent = st.sub;
+        g.appendChild(sub);
+
+        stopsLayer.appendChild(g);
+      });
+
+      updateTravelerMarker();
+    }
+
+    // Path Interpolation for Smooth Marker Animation
+    function interpolatePath(path, t) {
+      if (!path || path.length === 0) return [178, 254];
+      if (path.length === 1 || t <= 0) return path[0];
+      if (t >= 1) return path[path.length - 1];
+
+      let total = 0;
+      const lens = [];
+      for (let i = 0; i < path.length - 1; i++) {
+        const d = Math.hypot(path[i + 1][0] - path[i][0], path[i + 1][1] - path[i][1]);
+        lens.push(d);
+        total += d;
+      }
+      if (total === 0) return path[0];
+
+      let target = t * total;
+      for (let i = 0; i < lens.length; i++) {
+        if (target <= lens[i] || i === lens.length - 1) {
+          const st = lens[i] === 0 ? 0 : target / lens[i];
+          return [
+            path[i][0] + (path[i + 1][0] - path[i][0]) * st,
+            path[i][1] + (path[i + 1][1] - path[i][1]) * st
+          ];
+        }
+        target -= lens[i];
+      }
+      return path[path.length - 1];
+    }
+
+    function updateTravelerMarker() {
+      const leg = MAP_ROUTES[currentMapDay].legs[activeLegIdx];
+      const hudMode = document.getElementById("hud-mode");
+      hudMode.textContent = leg.mode;
+      hudMode.style.background = leg.color;
+      document.getElementById("hud-title").textContent = `${leg.time}: ${leg.title}`;
+      document.getElementById("hud-duration").textContent = leg.duration;
+
+      const [x, y] = interpolatePath(leg.path, legProgress);
+      const marker = document.getElementById("traveler-marker");
+      marker.setAttribute("transform", `translate(${x.toFixed(1)}, ${y.toFixed(1)})`);
+      marker.querySelector("circle").setAttribute("fill", leg.color);
+      document.getElementById("traveler-badge").textContent = leg.badge.length > 5 ? "GO" : leg.badge;
+    }
+
+    function animateStep(ts) {
+      if (!isPlaying) return;
+      if (!lastTime) lastTime = ts;
+      const dt = (ts - lastTime) / 1000;
+      lastTime = ts;
+
+      const legs = MAP_ROUTES[currentMapDay].legs;
+      legProgress += (dt * speedMultiplier) / 2.5;
+
+      if (legProgress >= 1) {
+        if (activeLegIdx < legs.length - 1) {
+          activeLegIdx++;
+          legProgress = 0;
+          renderMapLegs();
+          renderSvgMap();
+        } else {
+          legProgress = 1;
+          updateTravelerMarker();
+          stopAnim();
+          return;
+        }
+      } else {
+        updateTravelerMarker();
+      }
+      rafId = requestAnimationFrame(animateStep);
+    }
+
+    function startAnim() {
+      const legs = MAP_ROUTES[currentMapDay].legs;
+      if (activeLegIdx === legs.length - 1 && legProgress >= 1) {
+        activeLegIdx = 0;
+        legProgress = 0;
+        renderMapLegs();
+        renderSvgMap();
+      }
+      isPlaying = true;
+      lastTime = 0;
+      document.getElementById("btn-play").innerHTML = "&#10074;&#10074; Pause";
+      rafId = requestAnimationFrame(animateStep);
+    }
+
+    function stopAnim() {
+      isPlaying = false;
+      if (rafId) cancelAnimationFrame(rafId);
+      document.getElementById("btn-play").innerHTML = "&#9654; Play Route";
+    }
+
+    // Playback & Map Switcher Controls
+    document.getElementById("btn-play").addEventListener("click", () => {
+      if (isPlaying) stopAnim();
+      else startAnim();
+    });
+
+    document.getElementById("btn-prev").addEventListener("click", () => {
+      stopAnim();
+      if (activeLegIdx > 0) {
+        activeLegIdx--;
+        legProgress = 0;
+        renderMapLegs();
+        renderSvgMap();
+      }
+    });
+
+    document.getElementById("btn-next").addEventListener("click", () => {
+      stopAnim();
+      const legs = MAP_ROUTES[currentMapDay].legs;
+      if (activeLegIdx < legs.length - 1) {
+        activeLegIdx++;
+        legProgress = 0;
+        renderMapLegs();
+        renderSvgMap();
+      }
+    });
+
+    document.querySelectorAll(".action-btn.speed").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".action-btn.speed").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        speedMultiplier = Number(btn.dataset.speed) || 1;
+      });
+    });
+
+    document.querySelectorAll(".map-day-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".map-day-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        stopAnim();
+        currentMapDay = btn.dataset.mapday;
+        activeLegIdx = 0;
+        legProgress = 0;
+        renderMapLegs();
+        renderSvgMap();
+      });
+    });
+
+    // Top Navigation Bar Filtering
+    document.querySelectorAll(".nav-pill").forEach(pill => {
+      pill.addEventListener("click", () => {
+        document.querySelectorAll(".nav-pill").forEach(p => p.classList.remove("active"));
+        pill.classList.add("active");
+        const view = pill.dataset.view;
+
+        ["dec27", "dec28", "dec29", "dec30"].forEach(dayKey => {
+          const sec = document.getElementById(`section-${dayKey}`);
+          if (sec) sec.classList.toggle("hidden-section", view !== "all" && view !== dayKey);
+        });
+
+        if (["dec27", "dec28", "dec29", "dec30"].includes(view)) {
+          stopAnim();
+          currentMapDay = view;
+          activeLegIdx = 0;
+          legProgress = 0;
+          document.querySelectorAll(".map-day-btn").forEach(b => {
+            b.classList.toggle("active", b.dataset.mapday === view);
+          });
+          renderMapLegs();
+          renderSvgMap();
+        }
+      });
+    });
+
+    // Map Zoom Controls
+    function applyMapZoom() {
+      const vp = document.getElementById("map-viewport");
+      const cx = 420;
+      const cy = 240;
+      const tx = cx * (1 - mapZoom);
+      const ty = cy * (1 - mapZoom);
+      vp.setAttribute("transform", `translate(${tx.toFixed(1)}, ${ty.toFixed(1)}) scale(${mapZoom})`);
+    }
+
+    document.getElementById("btn-zoom-in").addEventListener("click", () => {
+      mapZoom = Math.min(1.8, +(mapZoom + 0.2).toFixed(1));
+      applyMapZoom();
+    });
+
+    document.getElementById("btn-zoom-out").addEventListener("click", () => {
+      mapZoom = Math.max(0.8, +(mapZoom - 0.2).toFixed(1));
+      applyMapZoom();
+    });
+
+    document.getElementById("btn-zoom-reset").addEventListener("click", () => {
+      mapZoom = 1;
+      applyMapZoom();
+    });
+
+    // Collapsible Transit Sequence Panel
+    const legsPanelHeader = document.getElementById("legs-panel-header");
+    const btnToggleLegs = document.getElementById("btn-toggle-legs");
+    const toggleLegsLabel = document.getElementById("toggle-legs-label");
+    const mapLegsList = document.getElementById("map-legs-list");
+
+    function toggleLegsPanel() {
+      const isCollapsed = mapLegsList.classList.toggle("is-collapsed");
+      legsPanelHeader.classList.toggle("is-collapsed", isCollapsed);
+      const expanded = String(!isCollapsed);
+      legsPanelHeader.setAttribute("aria-expanded", expanded);
+      btnToggleLegs.setAttribute("aria-expanded", expanded);
+      toggleLegsLabel.textContent = isCollapsed ? "Expand" : "Collapse";
+    }
+
+    legsPanelHeader.addEventListener("click", (e) => {
+      if (e.target.closest("#btn-toggle-legs")) return;
+      toggleLegsPanel();
+    });
+
+    btnToggleLegs.addEventListener("click", (e) => {
+      e.stopPropagation();
+      toggleLegsPanel();
+    });
+
+    legsPanelHeader.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        toggleLegsPanel();
+      }
+    });
+
+    // Print / Save PDF
+    document.getElementById("btn-print").addEventListener("click", () => {
+      window.print();
+    });
+
+    // LocalStorage Checklist
+    const STORAGE_KEY = "budapest_dec2026_checklist_v1";
+    function renderChecklist() {
+      let saved = {};
+      try {
+        saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+      } catch (e) {
+        saved = {};
+      }
+
+      const container = document.getElementById("checklist-container");
+      container.innerHTML = "";
+
+      CHECKLIST_ITEMS.forEach(item => {
+        const isChecked = Boolean(saved[item.id]);
+        const label = document.createElement("label");
+        label.className = `check-item ${isChecked ? "checked" : ""}`;
+        label.innerHTML = `
+          <input type="checkbox" ${isChecked ? "checked" : ""} />
+          <span class="check-text">
+            <span class="check-title">${item.title}</span>
+            <span class="check-sub">${item.sub}</span>
+          </span>
+        `;
+        const cb = label.querySelector("input");
+        cb.addEventListener("change", () => {
+          saved[item.id] = cb.checked;
+          label.classList.toggle("checked", cb.checked);
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(saved));
+          } catch (e) {}
+        });
+        container.appendChild(label);
+      });
+    }
+
+    document.getElementById("btn-reset-checks").addEventListener("click", () => {
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      renderChecklist();
+    });
+
+    // Trip City Switcher (strip + arrows + keyboard + swipe on touch devices)
+    const TRIP_CITIES = [
+      { slug: "munich", name: "Munich", live: true },
+      { slug: "salzburg", name: "Salzburg", live: true },
+      { slug: "vienna", name: "Vienna", live: true },
+      { slug: "budapest", name: "Budapest", live: true },
+      { slug: "prague", name: "Prague", live: true }
+    ];
+    const CURRENT_CITY = "budapest";
+    const TRIP_BASE = "../";
+
+    const liveCities = TRIP_CITIES.filter(c => c.live);
+    const currentIdx = liveCities.findIndex(c => c.slug === CURRENT_CITY);
+
+    const cityPrevBtn = document.getElementById("city-prev");
+    const cityNextBtn = document.getElementById("city-next");
+
+    function updateCityArrows() {
+      cityPrevBtn.disabled = currentIdx <= 0;
+      cityNextBtn.disabled = currentIdx >= liveCities.length - 1;
+    }
+    updateCityArrows();
+
+    function goToCity(slug) {
+      window.location.href = TRIP_BASE + slug + "/";
+    }
+
+    cityPrevBtn.addEventListener("click", () => {
+      if (currentIdx > 0) goToCity(liveCities[currentIdx - 1].slug);
+    });
+    cityNextBtn.addEventListener("click", () => {
+      if (currentIdx < liveCities.length - 1) goToCity(liveCities[currentIdx + 1].slug);
+    });
+
+    // Keyboard: left/right arrows switch city (ignored while typing or on form controls)
+    document.addEventListener("keydown", (e) => {
+      if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+      const t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.tagName === "SELECT" || t.isContentEditable)) return;
+      if (e.key === "ArrowLeft" && currentIdx > 0) {
+        goToCity(liveCities[currentIdx - 1].slug);
+      } else if (e.key === "ArrowRight" && currentIdx < liveCities.length - 1) {
+        goToCity(liveCities[currentIdx + 1].slug);
+      }
+    });
+
+    // Horizontal swipe navigation between cities (touch devices only)
+    const swipeToast = document.createElement("div");
+    swipeToast.className = "city-toast";
+    document.body.appendChild(swipeToast);
+    let toastTimer = null;
+    function showCityToast(text) {
+      swipeToast.textContent = text;
+      swipeToast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => swipeToast.classList.remove("show"), 1100);
+    }
+
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let touchStartT = 0;
+    let swipeHandled = false;
+
+    document.addEventListener("touchstart", (e) => {
+      if (e.touches.length !== 1) { swipeHandled = true; return; }
+      const t = e.target;
+      swipeHandled = Boolean(t.closest(".svg-container, .map-legs-list, button, a, input, select, textarea, label, .nav-pills, .city-tabs"));
+      touchStartX = e.touches[0].clientX;
+      touchStartY = e.touches[0].clientY;
+      touchStartT = Date.now();
+    }, { passive: true });
+
+    document.addEventListener("touchend", (e) => {
+      if (swipeHandled) return;
+      const dx = e.changedTouches[0].clientX - touchStartX;
+      const dy = e.changedTouches[0].clientY - touchStartY;
+      const dt = Date.now() - touchStartT;
+      const absX = Math.abs(dx);
+      if (dt < 650 && absX >= 70 && absX > Math.abs(dy) * 1.6) {
+        if (dx < 0 && currentIdx < liveCities.length - 1) {
+          showCityToast("→ " + liveCities[currentIdx + 1].name);
+          goToCity(liveCities[currentIdx + 1].slug);
+        } else if (dx > 0 && currentIdx > 0) {
+          showCityToast("← " + liveCities[currentIdx - 1].name);
+          goToCity(liveCities[currentIdx - 1].slug);
+        } else {
+          showCityToast(dx < 0 ? "Last city" : "First city");
+        }
+      }
+    }, { passive: true });
+
+    // Initialize Page on Window Load
+    window.onload = function () {
+      renderFullSchedules();
+      renderMapLegs();
+      renderSvgMap();
+      renderChecklist();
+    };
+  </script>
+</body>
+</html>

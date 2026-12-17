@@ -940,8 +940,8 @@
       <div class="city-tabs" id="city-tabs">
         <a class="city-tab" href="../munich/"><span class="city-num">1</span>Munich</a>
         <a class="city-tab active" href="./" aria-current="page"><span class="city-num">2</span>Salzburg</a>
-        <a class="city-tab soon" aria-disabled="true" tabindex="-1"><span class="city-num">3</span>Vienna</a>
-        <a class="city-tab soon" aria-disabled="true" tabindex="-1"><span class="city-num">4</span>Budapest</a>
+        <a class="city-tab" href="../vienna/"><span class="city-num">3</span>Vienna</a>
+        <a class="city-tab" href="../budapest/"><span class="city-num">4</span>Budapest</a>
         <a class="city-tab" href="../prague/"><span class="city-num">5</span>Prague</a>
       </div>
       <button type="button" class="city-arrow" id="city-next" title="Next city" aria-label="Next city">&rsaquo;</button>
@@ -1926,8 +1926,8 @@
     const TRIP_CITIES = [
       { slug: "munich", name: "Munich", live: true },
       { slug: "salzburg", name: "Salzburg", live: true },
-      { slug: "vienna", name: "Vienna", live: false },
-      { slug: "budapest", name: "Budapest", live: false },
+      { slug: "vienna", name: "Vienna", live: true },
+      { slug: "budapest", name: "Budapest", live: true },
       { slug: "prague", name: "Prague", live: true }
     ];
     const CURRENT_CITY = "salzburg";

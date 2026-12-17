@@ -18,6 +18,8 @@ const nextConfig: NextConfig = {
       { source: "/munich", destination: "/munich/index.html", permanent: false },
       { source: "/salzburg", destination: "/salzburg/index.html", permanent: false },
       { source: "/prague", destination: "/prague/index.html", permanent: false },
+      { source: "/vienna", destination: "/vienna/index.html", permanent: false },
+      { source: "/budapest", destination: "/budapest/index.html", permanent: false },
     ];
   },
   /* config options here */

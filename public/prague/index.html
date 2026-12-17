@@ -781,6 +781,7 @@
       display: block;
     }
 
+    /* Trip City Switcher Strip */
     .city-strip {
       max-width: 1240px;
       margin: 0 auto;
@@ -952,15 +953,14 @@
 
       <button type="button" class="print-btn" id="btn-print">&#128424; Print / Save PDF</button>
     </div>
-
     <!-- Trip City Switcher Strip -->
     <div class="city-strip" role="navigation" aria-label="Trip cities">
       <button type="button" class="city-arrow" id="city-prev" title="Previous city" aria-label="Previous city">&lsaquo;</button>
       <div class="city-tabs" id="city-tabs">
         <a class="city-tab" href="../munich/"><span class="city-num">1</span>Munich</a>
         <a class="city-tab" href="../salzburg/"><span class="city-num">2</span>Salzburg</a>
-        <a class="city-tab soon" aria-disabled="true" tabindex="-1"><span class="city-num">3</span>Vienna</a>
-        <a class="city-tab soon" aria-disabled="true" tabindex="-1"><span class="city-num">4</span>Budapest</a>
+        <a class="city-tab" href="../vienna/"><span class="city-num">3</span>Vienna</a>
+        <a class="city-tab" href="../budapest/"><span class="city-num">4</span>Budapest</a>
         <a class="city-tab active" href="./" aria-current="page"><span class="city-num">5</span>Prague</a>
       </div>
       <button type="button" class="city-arrow" id="city-next" title="Next city" aria-label="Next city">&rsaquo;</button>
@@ -973,9 +973,13 @@
       <div class="hero-kicker">Dec 30, 2026 – Jan 3, 2027 · Budapest → Prague → Bengaluru</div>
       <h1>Prague New Year's Eve Itinerary, Apps &amp; Transit Hub</h1>
       <p class="hero-subtitle">
-        Optimized around your <strong>1:00 PM arrival from Budapest (Wed Dec 30)</strong>, your ultra-central base at <strong>ibis Praha Old Town</strong>, a smart <strong>New Year's Eve plan</strong>, Czech delivery &amp; transit apps, and your <strong>10:20 AM Sunday flight from PRG Terminal 1 to Bengaluru</strong>.
+        Optimized around your <strong>12:23 PM arrival at Praha hl.n. on České dráhy EC 280 (Wed Dec 30)</strong>, your ultra-central base at <strong>ibis Praha Old Town</strong>, a smart <strong>New Year's Eve plan</strong>, Czech delivery &amp; transit apps, and your <strong>10:20 AM Sunday flight from PRG Terminal 1 to Bengaluru</strong>.
       </p>
       <div class="meta-chips">
+        <div class="meta-chip">
+          <span>Outbound Train · Wed Dec 30</span>
+          <strong>ČD EC 280 · 05:30 Budapest-Nyugati → 12:23 Praha hl.n. (Car 369 · Seats 22, 28)</strong>
+        </div>
         <div class="meta-chip">
           <span>Hotel &amp; Booking Ref</span>
           <strong>ibis Praha Old Town · #QVNDJVRT</strong>
@@ -1110,7 +1114,7 @@
         <!-- Left: Vector Map -->
         <div class="card">
           <div class="card-header">
-            <h3 id="map-title">Dec 30 (Wed): Budapest Arrival → ibis Praha Old Town → Old Town &amp; Josefov</h3>
+            <h3 id="map-title">Dec 30 (Wed): EC 280 Arrival (12:23) → ibis Praha Old Town → Josefov &amp; Old Town</h3>
             <div class="map-day-switcher">
               <button type="button" class="map-day-btn active" data-mapday="dec30">Dec 30 · Arrival</button>
               <button type="button" class="map-day-btn" data-mapday="dec31">Dec 31 · Castle &amp; NYE</button>
@@ -1172,20 +1176,21 @@
                 <g id="active-stops-layer"></g>
 
                 <!-- Animated Traveler Marker -->
-                <g id="traveler-marker" transform="translate(658, 295)" filter="url(#pin-shadow)">
+                <g id="traveler-marker" transform="translate(662, 286)" filter="url(#pin-shadow)">
                   <circle cx="0" cy="0" r="14" fill="#16a34a" stroke="#ffffff" stroke-width="3" />
-                  <text id="traveler-badge" x="0" y="4" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle">RAIL</text>
+                  <text id="traveler-badge" x="0" y="4" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle">WALK</text>
                 </g>
               </g>
             </svg>
+
           </div>
 
           <div class="live-hud">
             <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-              <span class="hud-badge" id="hud-mode" style="background:#16a34a;">Arrive ~1:00 PM</span>
-              <strong id="hud-title">13:00 – 13:20: Praha hl.n. / Florenc → ibis Praha Old Town</strong>
+              <span class="hud-badge" id="hud-mode" style="background:#16a34a;">EC 280 · 12:23 PM</span>
+              <strong id="hud-title">12:23 – 12:45: Praha hlavní nádraží → ibis Praha Old Town</strong>
             </div>
-            <span id="hud-duration" style="color:#fde68a;font-weight:700;">10 min walk</span>
+            <span id="hud-duration" style="color:#fde68a;font-weight:700;">10–12 mins</span>
           </div>
 
           <div class="animator-controls">
@@ -1228,8 +1233,8 @@
     <section class="day-block" id="section-dec30" aria-label="Wed Dec 30 Schedule">
       <div class="day-header-card">
         <div>
-          <h3>Day 1 · Wednesday, December 30, 2026 — Budapest Arrival, Josefov &amp; Old Town Lights</h3>
-          <p>Arrive ~1:00 PM &rarr; 10-min walk to ibis Praha Old Town (Bag Drop; Check-in 15:00) &rarr; Jewish Quarter (avoiding Sat Shabbat!) &rarr; Old Town Christmas Market &amp; Charles Bridge by night.</p>
+          <h3>Day 1 · Wednesday, December 30, 2026 — EC 280 Arrival (12:23 PM), Josefov &amp; Old Town Lights</h3>
+          <p>05:30 Budapest-Nyugati → 12:23 Praha hl.n. (ČD EC 280 · Car 369) &rarr; 10-min walk to ibis Praha Old Town (Bag Drop; Check-in 15:00) &rarr; Lunch &amp; Jewish Quarter &rarr; Old Town Market &amp; Charles Bridge.</p>
         </div>
         <span class="pass-price">Transit Needed: None (100% Walkable!)</span>
       </div>
@@ -1297,40 +1302,41 @@
   <script>
     // Map Landmarks on 820x500 Prague Vector Canvas
     const STOPS = {
-      hlavni: { id: "hlavni", name: "Praha hl.n. / Florenc", sub: "Arrive ~1:00 PM from Budapest", x: 662, y: 286, color: "#16a34a", pos: "bottom" },
+      hlavni: { id: "hlavni", name: "Praha hlavní nádraží", sub: "ČD EC 280 Arr. 12:23 (Car 369)", x: 662, y: 286, color: "#16a34a", pos: "bottom" },
       hotel: { id: "hotel", name: "ibis Praha Old Town", sub: "Na Poříčí 5 · #QVNDJVRT", x: 584, y: 214, color: "#0f172a", pos: "right" },
-      oldtown: { id: "oldtown", name: "Old Town Square & Clock", sub: "Christmas Market (Open till Jan 6)", x: 492, y: 252, color: "#b91c1c", pos: "bottom" },
-      josefov: { id: "josefov", name: "Josefov (Jewish Quarter)", sub: "Visit Dec 30 (Closed Sat Shabbat)", x: 468, y: 204, color: "#b45309", pos: "top" },
-      bridge: { id: "bridge", name: "Charles Bridge", sub: "Iconic Gothic Statues & Views", x: 392, y: 266, color: "#991b1b", pos: "bottom" },
-      castle: { id: "castle", name: "Prague Castle & St. Vitus", sub: "Tram 22 · Arrive 09:30 AM", x: 262, y: 190, color: "#d97706", pos: "top" },
-      malastrana: { id: "malastrana", name: "Malá Strana (Lesser Town)", sub: "Nerudova St. & Czech Lunch", x: 318, y: 248, color: "#15803d", pos: "left" },
-      letna: { id: "letna", name: "Letná Park / River Cruise", sub: "NYE Midnight Skyline (By 10:30 PM)", x: 448, y: 118, color: "#6d28d9", pos: "top" },
-      petrin: { id: "petrin", name: "Petřín Lookout & Strahov", sub: "Funicular Included in 72h Pass", x: 242, y: 310, color: "#15803d", pos: "left" },
-      vysehrad: { id: "vysehrad", name: "Vyšehrad Fortress", sub: "Golden-Hour River Sunset", x: 432, y: 448, color: "#dc2626", pos: "right" },
-      wenceslas: { id: "wenceslas", name: "Wenceslas Sq & Dancing House", sub: "National Museum & Riverside", x: 525, y: 342, color: "#b45309", pos: "right" },
-      veleslavin: { id: "veleslavin", name: "Nádraží Veleslavín (Metro A)", sub: "Transfer to Trolleybus 59", x: 215, y: 112, color: "#16a34a", pos: "bottom" },
-      airport: { id: "airport", name: "PRG Airport (Terminal 1)", sub: "10:20 AM Flight to Bengaluru", x: 96, y: 84, color: "#1d4ed8", pos: "right" }
+      josefov: { id: "josefov", name: "Josefov (Jewish Quarter)", sub: "Visit Dec 30 (Closed Sat)", x: 468, y: 204, color: "#b45309", pos: "top" },
+      oldtown: { id: "oldtown", name: "Old Town Square & Clock", sub: "Market Open till Jan 6!", x: 495, y: 254, color: "#b91c1c", pos: "right" },
+      charles: { id: "charles", name: "Charles Bridge", sub: "Illuminated River Crossing", x: 394, y: 266, color: "#991b1b", pos: "bottom" },
+      castle: { id: "castle", name: "Prague Castle & St. Vitus", sub: "Tram 22 to Pražský hrad", x: 264, y: 190, color: "#dc2626", pos: "top" },
+      malastrana: { id: "malastrana", name: "Malá Strana (Lesser Town)", sub: "John Lennon Wall & Cafés", x: 332, y: 256, color: "#d97706", pos: "left" },
+      letna: { id: "letna", name: "Letná Park / River Cruise", sub: "NYE Midnight Viewpoint", x: 448, y: 122, color: "#6d28d9", pos: "top" },
+      petrin: { id: "petrin", name: "Petřín Tower & Funicular", sub: "Covered by 72h PID Pass", x: 242, y: 312, color: "#15803d", pos: "left" },
+      dancing: { id: "dancing", name: "Dancing House & Náplavka", sub: "Vltava Riverside Stroll", x: 408, y: 368, color: "#0284c7", pos: "right" },
+      vysehrad: { id: "vysehrad", name: "Vyšehrad Fortress", sub: "Jan 1 Golden Sunset Views", x: 432, y: 448, color: "#15803d", pos: "right" },
+      wenceslas: { id: "wenceslas", name: "Wenceslas Sq & Museum", sub: "Sat Jan 2 Morning", x: 572, y: 326, color: "#b45309", pos: "right" },
+      veleslavin: { id: "veleslavin", name: "Nádraží Veleslavín (Metro A)", sub: "Transfer to Trolleybus 59", x: 185, y: 132, color: "#16a34a", pos: "bottom" },
+      airport: { id: "airport", name: "PRG Airport · Terminal 1", sub: "10:20 AM Flight → Bengaluru", x: 78, y: 92, color: "#1d4ed8", pos: "right" }
     };
 
     // Animated Map Route Legs
     const MAP_ROUTES = {
       dec30: {
-        title: "Dec 30 (Wed): Budapest Arrival → ibis Praha Old Town → Josefov & Old Town",
+        title: "Dec 30 (Wed): EC 280 Arrival (12:23) → ibis Praha Old Town → Josefov & Old Town",
         legs: [
           {
-            time: "13:00 – 13:20",
-            title: "Arrive from Budapest & Walk to ibis Praha Old Town",
+            time: "12:23 – 12:45",
+            title: "Arrive on ČD EC 280 (Praha hl.n.) & Walk to ibis Praha Old Town",
             mode: "Walk (10 min)",
             badge: "WALK",
             color: "#16a34a",
-            duration: "10 mins",
-            transit: "Praha hl.n. (10-min walk or Tram 5/26) or ÚAN Florenc (8-min walk) → Na Poříčí 5",
-            notes: "Drop your suitcases at ibis Praha Old Town (Booking #QVNDJVRT; standard check-in 15:00) and grab a quick Czech lunch nearby at Palladium or Café Imperial.",
+            duration: "10–12 mins",
+            transit: "Praha hlavní nádraží (Carriage 369 · Seats 22, 28) → Walk via Hybernská (or Tram 5/26) → Na Poříčí 5",
+            notes: "Arriving at 12:23 PM gives you a relaxed buffer! Drop your suitcases at ibis Praha Old Town (Booking #QVNDJVRT; check-in 15:00) and grab a warm Czech lunch at Palladium or Café Imperial.",
             path: [[662, 286], [625, 250], [584, 214]],
             stops: ["hlavni", "hotel"]
           },
           {
-            time: "14:00 – 16:00",
+            time: "13:45 – 16:00",
             title: "Josefov (Jewish Quarter) — Before Saturday Shabbat!",
             mode: "Walk (10 min)",
             badge: "WALK",
@@ -1342,28 +1348,16 @@
             stops: ["hotel", "josefov"]
           },
           {
-            time: "16:15 – 18:15",
-            title: "Check-In, Old Town Square Market & Astronomical Clock",
-            mode: "Walk (6 min)",
+            time: "16:15 – 19:30",
+            title: "Old Town Square Christmas Market, Astronomical Clock & Charles Bridge",
+            mode: "Walk (Loop)",
             badge: "WALK",
             color: "#b91c1c",
-            duration: "6 min walk",
-            transit: "Powder Tower → Celetná Street → Old Town Square Christmas Market (Open till Jan 6)",
-            notes: "See the giant glowing Christmas tree, Astronomical Clock chime on the hour, and sip hot Svařák (mulled wine). Swing by ibis to check in anytime after 15:00.",
-            path: [[468, 204], [492, 252]],
-            stops: ["josefov", "oldtown"]
-          },
-          {
-            time: "18:30 – 20:30",
-            title: "Evening Stroll Across Illuminated Charles Bridge & Dinner",
-            mode: "Walk (8 min)",
-            badge: "WALK",
-            color: "#475569",
-            duration: "8 min walk",
-            transit: "Karlova Street → Charles Bridge night lights → Return to ibis Praha Old Town",
-            notes: "Charles Bridge is magical after dusk with Prague Castle glowing above the Vltava. Dine in Old Town or order Wolt/Foodora back to your room.",
-            path: [[492, 252], [392, 266], [492, 252], [584, 214]],
-            stops: ["oldtown", "bridge", "hotel"]
+            duration: "Evening Stroll",
+            transit: "Josefov → Old Town Square (Astronomical Clock) → Karlova St → Charles Bridge → Back to ibis",
+            notes: "Prague's Old Town Square Christmas Market stays open until Jan 6! Catch the lit-up tree, mulled wine (Svařák), and twilight reflections on Charles Bridge before returning to your hotel.",
+            path: [[468, 204], [495, 254], [394, 266], [495, 254], [584, 214]],
+            stops: ["josefov", "oldtown", "charles", "hotel"]
           }
         ]
       },
@@ -1372,108 +1366,108 @@
         legs: [
           {
             time: "09:00 – 09:30",
-            title: "Activate 72h PID Pass & Ride to Prague Castle",
-            mode: "Metro B/A + Tram 22",
+            title: "Activate 72h PID Pass (340 CZK) & Ride Tram 22 up to Prague Castle",
+            mode: "Tram 22",
             badge: "TRAM 22",
             color: "#dc2626",
             duration: "~22 mins",
-            transit: "Activate 340 CZK 72h pass in PID Lítačka → Metro B/A to Malostranská → Tram 22 to Pražský hrad",
-            notes: "Activating at 09:00 AM keeps your pass valid right through Sun Jan 3 at 09:00 AM (covering your PRG airport ride!). Arrive early for St. Vitus Cathedral & Golden Lane.",
-            path: [[584, 214], [468, 204], [358, 196], [262, 190]],
+            transit: "Walk to Náměstí Republiky / Národní třída → Scenic Tram 22 uphill to Pražský hrad",
+            notes: "Activating your 72-hour pass at 09:00 AM keeps it valid all the way to Sun Jan 3 at 09:00 AM (covering your airport trip too!). Arriving early beats NYE tour groups at St. Vitus Cathedral.",
+            path: [[584, 214], [495, 254], [394, 266], [332, 232], [264, 190]],
             stops: ["hotel", "castle"]
           },
           {
-            time: "12:30 – 15:30",
-            title: "Walk Down Nerudova St. to Malá Strana & Charles Bridge",
+            time: "12:15 – 15:00",
+            title: "Walk Downhill through Malá Strana, Lennon Wall & Charles Bridge",
             mode: "Walk (Downhill)",
             badge: "WALK",
-            color: "#15803d",
-            duration: "20 min walk",
-            transit: "Prague Castle → Nerudova Street → Malá Strana Lunch → Kampa Island & Charles Bridge",
-            notes: "Enjoy an all-downhill baroque walk with classic Czech lunch (roast duck or svíčková) before crossing Charles Bridge back toward Old Town.",
-            path: [[262, 190], [318, 248], [392, 266], [492, 252], [584, 214]],
-            stops: ["castle", "malastrana", "bridge", "hotel"]
+            color: "#d97706",
+            duration: "Scenic Stroll",
+            transit: "Golden Lane → Old Castle Stairs → Nerudova / Malá Strana Lunch → Charles Bridge → ibis",
+            notes: "Walking downhill from the castle saves your knees! Stop for warm Czech lunch in Malá Strana, then return to ibis Praha Old Town by 3:30 PM to rest and dress warm for NYE.",
+            path: [[264, 190], [332, 256], [394, 266], [495, 254], [584, 214]],
+            stops: ["castle", "malastrana", "charles", "hotel"]
           },
           {
             time: "19:30 – 00:30",
-            title: "New Year's Eve Dinner / River Cruise & Letná Midnight Views",
-            mode: "Walk / Tram 17",
+            title: "New Year's Eve Celebration: River Cruise OR Dinner + Letná Park",
+            mode: "NYE Walk / Tram",
             badge: "NYE",
             color: "#6d28d9",
-            duration: "~15 mins",
-            transit: "Reserved NYE Dinner or Vltava Cruise (Čechův most) → Letná Park by 22:30 → Walk Home",
-            notes: "Skip crowded Wenceslas Square! Watch midnight skyline fireworks from Letná Park or a river cruise deck, then walk 15–20 min back to ibis Praha Old Town.",
-            path: [[584, 214], [505, 162], [448, 118], [518, 172], [584, 214]],
+            duration: "Midnight Toast",
+            transit: "ibis Praha Old Town → Dinner / Vltava Cruise Pier (Čechův most) or Letná Park Metronome",
+            notes: "Skip the crowded Wenceslas Square crush! Enjoy a pre-booked Vltava NYE Cruise or watch midnight over Prague's bridges from Letná Park, then walk 18–20 min back to ibis.",
+            path: [[584, 214], [512, 175], [448, 122], [512, 175], [584, 214]],
             stops: ["hotel", "letna"]
           }
         ]
       },
       jan12: {
-        title: "Jan 1–2 (Fri–Sat): Petřín Hill, Vyšehrad Sunset & Wenceslas / Dancing House",
+        title: "Jan 1–2 (Fri–Sat): Petřín Hill, Vyšehrad Sunset, Dancing House & Wenceslas Sq",
         legs: [
           {
-            time: "Jan 1 · 12:30",
-            title: "Tram 22 to Petřín Hill, Lookout Tower & Strahov Views",
+            time: "Jan 1 · 11:30",
+            title: "Tram 22 to Újezd & Petřín Hill Funicular + Lookout Tower",
             mode: "Tram + Funicular",
-            badge: "TRAM",
+            badge: "PETŘÍN",
             color: "#15803d",
             duration: "~20 mins",
-            transit: "Náměstí Republiky → Tram to Újezd → Petřín Funicular (FREE on 72h pass!) to Lookout Tower",
-            notes: "Panoramic New Year's Day views over Prague's red rooftops. Walk 10 min north to Strahov Monastery courtyard for iconic skyline photos.",
-            path: [[584, 214], [450, 266], [345, 292], [242, 310]],
+            transit: "ibis → Tram to Újezd → Petřín Funicular (free with 72h PID Pass!) → Lookout Tower",
+            notes: "After a relaxed New Year's morning brunch, ride up Petřín Hill for crisp winter panoramas over Prague Castle and red rooftops.",
+            path: [[584, 214], [495, 254], [394, 266], [305, 300], [242, 312]],
             stops: ["hotel", "petrin"]
           },
           {
-            time: "Jan 1 · 15:30",
-            title: "Tram 17 Along the Vltava to Vyšehrad Fortress Sunset",
+            time: "Jan 1 · 14:45",
+            title: "Riverside Tram 17 to Vyšehrad Fortress for New Year Sunset",
             mode: "Tram 17",
             badge: "TRAM 17",
             color: "#dc2626",
             duration: "~18 mins",
-            transit: "Riverside Tram 17 south to Výtoň → Walk up to Vyšehrad ramparts (~16:12 winter sunset)",
-            notes: "Peaceful medieval fortress overlooking the river bend—much quieter than Prague Castle and stunning at dusk.",
-            path: [[242, 310], [375, 360], [432, 448]],
-            stops: ["petrin", "vysehrad"]
+            transit: "Walk/Tram across Vltava → Tram 17 south along river to Výtoň → Climb to Vyšehrad",
+            notes: "Quiet, atmospheric medieval walls overlooking the Vltava bend—catch the ~4:15 PM winter sunset, then warm up with traditional Czech New Year lentil soup (Čočka).",
+            path: [[242, 312], [385, 345], [408, 368], [432, 448]],
+            stops: ["petrin", "dancing", "vysehrad"]
           },
           {
-            time: "Jan 2 · 10:00",
-            title: "Wenceslas Square, National Museum, Dancing House & Palladium",
-            mode: "Metro / Walk",
-            badge: "METRO",
+            time: "Jan 2 · 10:30",
+            title: "Sat Jan 2 Loop: Wenceslas Square, Dancing House & Palladium Shopping",
+            mode: "Walk + Metro/Tram",
+            badge: "CITY",
             color: "#b45309",
-            duration: "~15 mins",
-            transit: "ibis Praha Old Town → Wenceslas Square & National Museum → Dancing House → Palladium Mall",
-            notes: "Explore New Town's grand boulevard, snap photos at the Dancing House, and grab last-minute Czech souvenirs & snacks at Palladium Mall (2 min from hotel).",
-            path: [[432, 448], [525, 342], [584, 214]],
-            stops: ["vysehrad", "wenceslas", "hotel"]
+            duration: "Relaxed Day",
+            transit: "ibis → Wenceslas Square & National Museum → Dancing House & Náplavka → Palladium Mall",
+            notes: "Supermarkets and shops reopen fully on Sat Jan 2! Pick up Bohemian crystal, Manufaktura gifts, or snacks at Palladium (2 min from ibis) before packing for your early Sunday flight.",
+            path: [[584, 214], [572, 326], [408, 368], [495, 254], [584, 214]],
+            stops: ["hotel", "wenceslas", "dancing"]
           }
         ]
       },
       jan3: {
-        title: "Jan 3 (Sun): Early 06:45 AM Airport Transfer to PRG Terminal 1 (10:20 AM → BLR)",
+        title: "Jan 3 (Sun): Early PRG Airport Transfer (06:45 AM) → 10:20 AM Flight to Bengaluru",
         legs: [
           {
-            time: "06:45 – 07:10",
-            title: "Option A (Fastest): Bolt / Uber Direct to PRG Terminal 1",
+            time: "06:45 – 07:15",
+            title: "Option A (Fastest · Recommended): Bolt / Uber Direct to PRG Terminal 1",
             mode: "Bolt / Uber",
-            badge: "BOLT",
-            color: "#1d4ed8",
-            duration: "25–30 mins",
+            badge: "TAXI",
+            color: "#6d28d9",
+            duration: "~25–30 mins",
             transit: "Door-to-door from ibis Praha Old Town (Na Poříčí 5) → PRG Terminal 1 (~500–650 CZK)",
-            notes: "Sunday morning traffic is very light. Flights to Bengaluru (Non-Schengen) depart from Terminal 1—arriving by 07:20 AM gives 3 full hours for bags, VAT refund & passport control.",
-            path: [[584, 214], [380, 152], [215, 112], [96, 84]],
+            notes: "With luggage on a cold Sunday morning before a long-haul flight to Bengaluru, Bolt or Uber Airport is stress-free and puts you at Terminal 1 by ~7:15 AM (3 full hours before departure).",
+            path: [[584, 214], [380, 150], [185, 118], [78, 92]],
             stops: ["hotel", "airport"]
           },
           {
-            time: "06:45 – 07:35",
-            title: "Option B (Free on 72h PID Pass): Metro B → A → Trolleybus 59",
+            time: "06:40 – 07:28",
+            title: "Option B (Free on Active 72h Pass): Metro B → Metro A → Trolleybus 59",
             mode: "Metro + Bus 59",
             badge: "BUS 59",
             color: "#16a34a",
-            duration: "~48 mins",
-            transit: "Náměstí Republiky (Metro B) → Můstek (Metro A) → Nádraží Veleslavín → Trolleybus 59 to T1",
-            notes: "Completely covered (including luggage!) if you activated your 72h PID Pass at 09:00 AM on Dec 31. Trolleybus 59 runs every 5–10 minutes directly to Terminal 1.",
-            path: [[584, 214], [492, 252], [350, 175], [215, 112], [96, 84]],
+            duration: "~45 mins",
+            transit: "Náměstí Republiky (Metro B, 1 stop to Můstek) → Metro A to Nádraží Veleslavín → Trolleybus 59 to Terminal 1",
+            notes: "Your 72-hour PID Pass (activated Thu Dec 31 at 09:00 AM) is still valid until 09:00 AM Sun Jan 3—covering both you and your luggage all the way to PRG Terminal 1 for 0 CZK extra!",
+            path: [[584, 214], [515, 278], [345, 200], [185, 132], [78, 92]],
             stops: ["hotel", "veleslavin", "airport"]
           }
         ]
@@ -1484,15 +1478,24 @@
     const FULL_SCHEDULES = {
       dec30: [
         {
-          time: "13:00 – 13:30",
-          title: "Arrive in Prague from Budapest & Drop Bags at ibis Praha Old Town",
-          mode: "Walk (10 min)",
+          time: "05:30 – 12:23",
+          title: "Outbound Train: České dráhy EC 280 (Budapest-Nyugati → Prague hlavní nádraží)",
+          mode: "ČD EC 280 · 2nd Class",
           color: "#16a34a",
-          transit: "Praha hlavní nádraží (10–12 min walk or Tram 5/26) OR ÚAN Florenc (8 min walk) → Na Poříčí 5",
-          notes: "Your hotel (Booking #QVNDJVRT) is ideally located right beside Náměstí Republiky and Palladium Mall. Drop luggage at reception (check-in opens 15:00) and grab a coffee or quick Czech lunch nearby."
+          transit: "Depart 05:30 Budapest-Nyugati (6h 53m) → Arrive 12:23 Praha hl.n. · Carriage 369 · Seats 22 & 28",
+          notes: "Fare: Early-Bird Ticket Europe Refundable (2nd Class). Non-transferable and valid ONLY on the booked train (00:00 on Dec 30 until 24:00 Dec 31; no route changes or travel beyond Prague).",
+          tip: "Fare Rule & Tip: Can be cancelled for a €3 fee only until midnight on Tue Dec 29 (day before departure). Grab breakfast/coffee before boarding at 05:30—or visit the ČD dining car!"
         },
         {
-          time: "14:00 – 16:00",
+          time: "12:25 – 13:30",
+          title: "Walk to ibis Praha Old Town (Bag Drop) & Welcome Lunch",
+          mode: "Walk (10–12 min)",
+          color: "#475569",
+          transit: "Praha hlavní nádraží → Walk 10–12 min north via Hybernská (or Tram 5/26) → Na Poříčí 5",
+          notes: "Drop your suitcases at ibis Praha Old Town reception (Booking #QVNDJVRT; standard check-in opens at 15:00) and enjoy a relaxed Czech lunch right next door at Café Imperial or Palladium Mall."
+        },
+        {
+          time: "13:45 – 16:00",
           title: "Josefov (Jewish Quarter) — Spanish Synagogue & Old Jewish Cemetery",
           mode: "Walk (10 min)",
           color: "#b45309",
@@ -1500,164 +1503,132 @@
           notes: "Smart scheduling: Jewish Quarter museums are CLOSED on Saturdays (Shabbat) and busy on Jan 1—visiting on Wed Dec 30 afternoon (last entry 16:00) lets you see Europe's oldest active synagogue smoothly."
         },
         {
-          time: "16:00 – 18:15",
-          title: "Hotel Check-In (15:00+), Powder Tower & Old Town Square Christmas Market",
-          mode: "Walk (6 min)",
+          time: "16:15 – 19:30",
+          title: "Check-In (15:00+), Old Town Square Market & Charles Bridge Lights",
+          mode: "Walk (Loop)",
           color: "#b91c1c",
-          transit: "Check in at ibis Praha Old Town → Powder Tower (2 min) → Celetná St. → Old Town Square",
-          notes: "Prague's famous Christmas Market runs right through January 6! Watch the Astronomical Clock chime on the hour, admire the giant tree, and enjoy hot Svařák (mulled wine) & fresh Trdelník.",
-          tip: "Stock-Up Tip: Pop into Albert Supermarket inside Palladium Mall (2 min from hotel) for water, snacks & fruit before Jan 1 holiday closures."
-        },
-        {
-          time: "18:30 – 21:00",
-          title: "Charles Bridge Night Lights & Welcome Czech Dinner",
-          mode: "Walk (8 min)",
-          color: "#475569",
-          transit: "Old Town Square → Karlova St. → Charles Bridge → Dinner in Old Town (or Wolt/Foodora)",
-          notes: "Walk across Charles Bridge under the gas lamps with Prague Castle illuminated ahead. For dinner, try Lokál Dlouhááá (classic Pilsner & Czech dishes), Kantýna, or order cozy Wolt delivery to your hotel."
+          transit: "Old Town Square (Astronomical Clock) → Karlova St → Charles Bridge → Back to Na Poříčí 5",
+          notes: "Prague's Old Town Square Christmas Market stays open until Jan 6! Watch the Astronomical Clock strike the hour, grab hot Svařák (mulled wine) or Trdelník, and stroll Charles Bridge at twilight.",
+          tip: "Supermarket Tip: Pop into Albert Supermarket inside Palladium Mall (2 min from hotel) to grab bottled water & snacks before Jan 1 holiday closures."
         }
       ],
       dec31: [
         {
-          time: "09:00 – 09:30",
-          title: "Activate 72-Hour PID Pass (340 CZK) & Ride Tram 22 to Prague Castle",
-          mode: "PID Lítačka + Tram 22",
+          time: "09:00 – 12:00",
+          title: "Activate 72h PID Pass & Tour Prague Castle Complex Early",
+          mode: "Tram 22 (72h Pass)",
           color: "#dc2626",
-          transit: "Activate 72h pass at 09:00 AM → Metro B/A to Malostranská → Tram 22 uphill to Pražský hrad",
-          notes: "Activating at 09:00 AM today means this single 340 CZK pass covers Dec 31, Jan 1, Jan 2, AND your Sun Jan 3 morning ride to PRG Airport (valid until Sun 09:00 AM)!",
-          tip: "Reminder: Activate your digital ticket in the PID Lítačka app 2 minutes BEFORE stepping onto the metro/tram."
+          transit: "Activate 340 CZK 72h pass in PID Lítačka at 09:00 AM → Tram 22 uphill to Pražský hrad",
+          notes: "Beat the NYE crowds inside St. Vitus Cathedral, Old Royal Palace, St. George's Basilica, and Golden Lane (Circuit B ticket). Note: Castle interiors close earlier (~4:00 PM) on Dec 31."
         },
         {
-          time: "09:30 – 12:30",
-          title: "Prague Castle Complex: St. Vitus Cathedral, Old Royal Palace & Golden Lane",
-          mode: "Castle Walk",
+          time: "12:15 – 15:00",
+          title: "Downhill Stroll: Malá Strana, John Lennon Wall & Czech Lunch",
+          mode: "Walk (Scenic)",
           color: "#d97706",
-          transit: "Enter via Powder Bridge or 2nd Courtyard (security check is fastest before 10:00 AM)",
-          notes: "Explore the stained glass of St. Vitus Cathedral, St. George's Basilica, and tiny colorful cottages along Golden Lane (check NYE early closing—usually 15:00–16:00 on Dec 31)."
+          transit: "Old Castle Stairs → Nerudova St → St. Nicholas Church → Kampa Island → Charles Bridge",
+          notes: "Enjoy a hearty Czech lunch in Malá Strana (e.g., Lokál U Bílé kuželky or Malostranská Beseda) before heading back to ibis Praha Old Town around 3:00–3:30 PM to rest and layer up."
         },
         {
-          time: "12:30 – 15:30",
-          title: "Downhill Walk via Nerudova Street, Malá Strana Lunch & Kampa Island",
-          mode: "Walk (Downhill)",
-          color: "#15803d",
-          transit: "Prague Castle → Nerudova St. → Malostranské náměstí → John Lennon Wall → Charles Bridge",
-          notes: "Stop for a hearty Czech lunch in Malá Strana (Lokál U Bílé kuželky or U Glaubiců), stroll Kampa Island & the Lennon Wall, and walk back across Charles Bridge in daylight."
-        },
-        {
-          time: "16:00 – 18:30",
-          title: "Warm Up & Recharge at ibis Praha Old Town",
-          mode: "Hotel Break",
-          color: "#0f172a",
-          transit: "Return to Na Poříčí 5 · Rest & layer up for cold midnight temperatures (-1°C to 3°C)",
-          notes: "Essential NYE pacing! Rest your feet, charge phones/power banks, and put on thermal layers, gloves, and warm socks before heading out for the evening."
-        },
-        {
-          time: "19:30 – 00:45",
-          title: "New Year's Eve Celebration & Midnight Countdown",
-          mode: "NYE Plan",
+          time: "18:30 – 00:30",
+          title: "New Year's Eve Dinner, Vltava Cruise or Letná Park Countdown",
+          mode: "NYE Celebration",
           color: "#6d28d9",
-          transit: "Choice of: Vltava River Dinner Cruise (Čechův most) OR Reserved Dinner + Letná Park (by 22:30)",
-          notes: "Prague bans pyrotechnics in the center, so skip Wenceslas Square's chaotic crowds. Enjoy a warm dinner cruise or watch midnight fireworks across the skyline from Letná Park or Alšovo nábřeží, then walk 15–20 min back to your hotel (avoiding surge-priced taxis).",
-          tip: "NYE Booking Alert: Reserve your NYE dinner table, river cruise, or Municipal House concert ASAP—walk-ins are nearly impossible on Dec 31."
+          transit: "Choose Option 1 (Vltava River Cruise), Option 2 (Dinner + Letná Park), or Option 3 (Municipal House Concert)",
+          notes: "Avoid Wenceslas Square after 10:00 PM due to dense crowds and rogue firecrackers. Metro lines A/B/C run extended service until ~2:30 AM, and Letná Park / Čechův most are an easy 15–20 min walk back to ibis.",
+          tip: "Cold Night Backup: If you prefer a cozy night in after early sightseeing, Wolt & Foodora deliver hot Indian, Czech, or Asian meals straight to ibis reception (order before 8:00 PM on NYE!)."
         }
       ],
       jan1: [
         {
-          time: "10:30 – 12:15",
-          title: "Relaxed New Year's Day Brunch (Open Cafés & Restaurants)",
-          mode: "Metro / Walk",
-          color: "#15803d",
-          transit: "Hotel breakfast OR walk to Café Imperial (2 min) / Eska in Karlín (12 min) / Café Savoy",
-          notes: "Enjoy a slow New Year's morning! Note that large supermarkets (>200m²) are closed on Jan 1 by Czech law, but cafés, restaurants, Christmas markets, and Wolt/Foodora are open."
+          time: "10:00 – 11:30",
+          title: "Relaxed New Year's Day Brunch near Old Town / Karlín",
+          mode: "Walk (5–10 min)",
+          color: "#475569",
+          transit: "Try Café Imperial (3 min walk), Café Louvre, or Eska / Můj šálek kávy in Karlín",
+          notes: "Prague wakes up slowly on Jan 1! Most major cafés, restaurants, and the Old Town Christmas Market stay open, though big supermarkets (>200m²) are closed by law."
         },
         {
-          time: "12:30 – 15:00",
-          title: "Petřín Hill, Lookout Tower & Strahov Monastery Viewpoint",
+          time: "11:45 – 14:30",
+          title: "Petřín Hill Funicular, Lookout Tower & Strahov Monastery Views",
           mode: "Tram + Funicular",
-          color: "#16a34a",
-          transit: "Tram to Újezd → Petřín Funicular (included in 72h PID Pass!) → Strahov Monastery",
-          notes: "Climb the mini-Eiffel Petřín Tower for sweeping 360° winter views, visit the Mirror Maze, and stroll over to Strahov Monastery's terrace (and historic brewery)."
+          color: "#15803d",
+          transit: "Tram 22 to Újezd → Petřín Funicular (FREE with your 72h PID Pass!) → Petřín Tower & Mirror Maze",
+          notes: "Climb Prague's mini Eiffel Tower for panoramic winter views over the entire city, then walk 10 minutes to Strahov Monastery's courtyard viewpoint."
         },
         {
-          time: "15:30 – 17:30",
-          title: "Vyšehrad Fortress & Golden-Hour Sunset Over the Vltava",
+          time: "14:45 – 17:30",
+          title: "Vyšehrad Fortress Sunset & Traditional Czech New Year Lentil Dinner",
           mode: "Tram 17",
           color: "#dc2626",
-          transit: "Scenic riverside Tram 17 south to Výtoň → 10-min walk up to Vyšehrad ramparts",
-          notes: "Watch the ~16:12 PM winter sunset from Vyšehrad's peaceful medieval walls, visit the Basilica of St. Peter & St. Paul, and see the Slavín Cemetery (Dvořák & Smetana)."
-        },
-        {
-          time: "18:00 – 20:30",
-          title: "Old Town Market Mulled Wine & Traditional Czech New Year Dinner",
-          mode: "Metro C / Walk",
-          color: "#b45309",
-          transit: "Metro C (Vyšehrad) or Tram 17 back to Old Town",
-          notes: "Follow Czech New Year's Day tradition by trying lentil soup (Čočka) for prosperity in 2027—or treat yourself to a cozy Indian/Asian feast via Wolt if you're craving spice!"
+          transit: "Tram 17 south along the Vltava to Výtoň → Walk up to Vyšehrad ramparts",
+          notes: "Watch the ~4:15 PM New Year's Day sunset over the Vltava River from peaceful fortress walls, then enjoy traditional Czech New Year lentil soup (Čočka na kyselo — said to bring wealth in the new year!)."
         }
       ],
       jan2: [
         {
-          time: "09:30 – 12:30",
+          time: "10:00 – 13:00",
           title: "Wenceslas Square, National Museum & Lucerna Passage",
-          mode: "Walk (10 min)",
+          mode: "Walk (12 min)",
           color: "#b45309",
-          transit: "Walk south from ibis Praha Old Town via Na Příkopě to Wenceslas Square",
-          notes: "Tour the grand neo-Renaissance National Museum (dome viewpoint!) and peek inside Art Nouveau Lucerna Passage to see David Černý's famous upside-down horse statue."
+          transit: "Walk south via Na Příkopě to Wenceslas Square → National Museum Historic Building",
+          notes: "Admire the grand dome of the National Museum, spot David Černý's upside-down horse sculpture inside Lucerna Passage, and see the rotating Franz Kafka Head near Národní třída."
         },
         {
-          time: "13:00 – 15:30",
-          title: "Dancing House, Náplavka Riverside & Café Slavia",
+          time: "13:30 – 16:30",
+          title: "Dancing House, Náplavka Riverside & Powder Tower",
           mode: "Tram 17 / Walk",
-          color: "#dc2626",
-          transit: "Walk or Tram to Jiráskovo náměstí (Dancing House) → Stroll north along the Vltava",
-          notes: "Photograph the iconic curved Dancing House, stroll the riverside embankment (feed swans / browse Saturday market stalls if running), and warm up with strudel at historic Café Slavia."
+          color: "#0284c7",
+          transit: "Walk/Tram to Jiráskovo náměstí (Dancing House) → Stroll Náplavka → Return via Powder Tower",
+          notes: "Grab a rooftop coffee at the Dancing House Glass Bar for river views, then stop by Powder Tower & Municipal House (right next to your hotel)."
         },
         {
-          time: "16:00 – 19:00",
-          title: "Last-Minute Shopping at Palladium Mall & Packing for Early Flight",
+          time: "17:00 – 21:00",
+          title: "Last-Minute Shopping at Palladium Mall, Farewell Dinner & Pack",
           mode: "Walk (2 min)",
           color: "#0f172a",
-          transit: "Palladium Mall & Kotva area right across from ibis Praha Old Town",
-          notes: "Pick up Bohemian crystal, garnet jewelry, Becherovka, or Czech chocolates. Remember to ask for Tax-Free (VAT refund) forms on purchases over 2,000 CZK in a single store!",
-          tip: "Early Night Tip: Pack tonight and check in online for your 10:20 AM PRG → BLR flight so your 06:45 AM departure is stress-free."
+          transit: "Palladium Mall & Albert Supermarket (2 min from ibis) → Final Czech Feast",
+          notes: "Pick up souvenirs (Bohemian glass, Manufaktura beer cosmetics, Czech wafers), check in online for your Sun Jan 3 flight to Bengaluru, and pack all liquids/VAT-refund items before an early night.",
+          tip: "VAT Refund Tip: Keep tax-free shopping receipts & unused goods accessible—you must get Customs stamps at PRG Terminal 1 BEFORE checking in your suitcases!"
         }
       ],
       jan3: [
         {
-          time: "06:30 – 06:45 AM",
-          title: "Early Check-Out from ibis Praha Old Town",
+          time: "06:15 – 06:45",
+          title: "Early Check-Out from ibis Praha Old Town (Booking #QVNDJVRT)",
           mode: "Hotel Check-Out",
           color: "#0f172a",
-          transit: "Na Poříčí 5 · Drop room key at 24-hour reception (standard check-out is 12:00)",
-          notes: "Leaving at 06:45 AM puts you at PRG Terminal 1 around 07:15–07:35 AM—giving a smooth ~3-hour buffer for your 10:20 AM international flight to Bengaluru."
+          transit: "Standard checkout is 12:00, so drop keys at 24/7 reception by 06:45 AM",
+          notes: "Leave with 3.5 hours before your 10:20 AM international flight to Bengaluru (PRG Terminal 1 · Non-Schengen)."
         },
         {
-          time: "06:45 – 07:30 AM",
-          title: "Transfer to Václav Havel Airport Prague (PRG — Terminal 1)",
-          mode: "Bolt/Uber OR Bus 59",
+          time: "06:45 – 07:25",
+          title: "Airport Transfer to PRG Terminal 1 (Bolt/Uber OR Free Metro + Bus 59)",
+          mode: "Bolt/Uber or PID Pass",
           color: "#1d4ed8",
-          transit: "Option A: Bolt/Uber (~25–30 min, 500–650 CZK) · Option B: Free on 72h Pass (Metro B→A→Trolleybus 59, ~48 min)",
-          notes: "Non-Schengen flights (to Bengaluru) depart from TERMINAL 1. (Option C: Airport Express bus from Praha hl.n. costs 200 CZK/person, ~35–40 min).",
-          tip: "VAT Refund Reminder: If claiming Tax-Free refunds, get Czech Customs stamps at Terminal 1 Departure Hall BEFORE checking in your luggage!"
+          transit: "Fastest: Bolt/Uber (~25–30 min, ~500–650 CZK) · Free on 72h Pass: Metro B→A (Veleslavín) + Trolleybus 59 (~45 min)",
+          notes: "Both options drop you directly outside Václav Havel Airport Prague (PRG) Terminal 1 (Non-Schengen flights). Your 72h PID Pass stays valid until 09:00 AM!"
         },
         {
-          time: "10:20 AM",
-          title: "Depart PRG Terminal 1 → Bengaluru (BLR)",
-          mode: "International Flight",
-          color: "#16a34a",
-          transit: "PRG Terminal 1 (Non-Schengen) · Passport Control & Security at Gate",
-          notes: "Note that at PRG Terminal 1, security screening happens right at the individual departure gate area—head to your gate ~45–50 minutes before boarding. Safe flight home!"
+          time: "07:25 – 10:20",
+          title: "VAT Refund Stamp, Bag Drop, Passport Control & 10:20 AM Flight to Bengaluru",
+          mode: "PRG Terminal 1 → BLR",
+          color: "#15803d",
+          transit: "Terminal 1 Departure Hall → Customs VAT Stamp (if needed) → Check-In → Passport Control → Gate",
+          notes: "Note that at PRG Terminal 1, security screening is located directly at the boarding gates (so don't linger too long in the main concourse before heading to your gate). Safe flight home to Bengaluru!"
         }
       ]
     };
 
     const CHECKLIST_ITEMS = [
+      { id: "prg_train", title: "ČD EC 280 Train: Wed Dec 30 · 05:30 Budapest-Nyugati → 12:23 Praha hl.n.", sub: "2nd Class · Carriage 369, Seats 22 & 28 · Non-transferable (Booked train only; €3 cancel cutoff midnight Dec 29)" },
       { id: "prg_apps", title: "Download PID Lítačka, Bolt, Uber, Wolt & Foodora", sub: "Add your payment card before arriving from Budapest" },
-      { id: "prg_nye", title: "Book New Year's Eve Dinner / River Cruise / Concert (Dec 31)", sub: "Top Prague NYE spots sell out weeks ahead; confirm re-entry if watching midnight outside" },
-      { id: "prg_pass", title: "Activate 72h PID Pass (340 CZK) on Thu Dec 31 at 09:00 AM", sub: "Valid until Sun Jan 3 at 09:00 AM—covers Dec 31, Jan 1, Jan 2 & PRG Airport Bus 59" },
-      { id: "prg_stockup", title: "Buy Water & Snacks at Palladium Albert on Dec 30/31", sub: "Large Czech supermarkets (>200m²) are closed by law on Fri Jan 1" },
-      { id: "prg_czk", title: "Always Pay in CZK on Card & Avoid Euronet ATMs", sub: "Decline dynamic currency conversion (EUR/INR) to save 10–15%" },
-      { id: "prg_flight", title: "Check-In Online Sat Jan 2 & Set 06:00 AM Alarm for Sun Jan 3", sub: "Leave ibis Praha Old Town by 06:45 AM for PRG Terminal 1 (10:20 AM → BLR)" }
+      { id: "prg_nye", title: "Book New Year's Eve (Dec 31) Dinner, Cruise or Concert", sub: "Vltava River Cruises & Municipal House concerts sell out early" },
+      { id: "prg_pass", title: "Wait until Thu Dec 31 (09:00 AM) to Activate 72h PID Pass", sub: "340 CZK pass will cover Dec 31, Jan 1, Jan 2 & Sun Jan 3 Airport Bus 59!" },
+      { id: "prg_hotel", title: "Keep ibis Praha Old Town Ref #QVNDJVRT Handy", sub: "Na Poříčí 5 · Bag drop available on Dec 30 before 15:00 check-in" },
+      { id: "prg_groceries", title: "Stock Up on Water/Snacks at Palladium Albert Before Jan 1", sub: "Large Czech supermarkets are closed by law on Fri Jan 1" },
+      { id: "prg_czk", title: "Always Pay by Card in CZK (Decline EUR/INR Conversion)", sub: "Avoid Euronet ATMs; use Czech bank ATMs (KB, ČSOB, Česká spořitelna) if needed" },
+      { id: "prg_flight", title: "Online Check-In on Sat Jan 2 for 10:20 AM PRG → Bengaluru", sub: "Leave ibis by 06:45 AM Sun Jan 3 for PRG Terminal 1 (Non-Schengen)" }
     ];
 
     // Interactive State
@@ -1699,10 +1670,11 @@
     function renderMapLegs() {
       const routeData = MAP_ROUTES[currentMapDay];
       document.getElementById("map-title").textContent = routeData.title;
+
       const panelTitles = {
         dec30: "Dec 30 Arrival & Old Town Sequence (Click to Animate)",
         dec31: "Dec 31 Castle & NYE Sequence (Click to Animate)",
-        jan12: "Jan 1–2 Views & City Sequence (Click to Animate)",
+        jan12: "Jan 1–2 Scenic & City Sequence (Click to Animate)",
         jan3: "Jan 3 PRG Airport Transfer Options (Click to Animate)"
       };
       document.getElementById("legs-panel-title").textContent =
@@ -1749,7 +1721,7 @@
       stopsLayer.innerHTML = "";
 
       routeData.legs.forEach((leg, idx) => {
-        if (leg.path.length < 2) return;
+        if (!leg.path || leg.path.length < 2) return;
         const pts = leg.path.map(p => p.join(",")).join(" ");
         const isCurrent = idx === activeLegIdx;
 
@@ -1833,7 +1805,7 @@
       updateTravelerMarker();
     }
 
-    // Smooth Marker Interpolation
+    // Path Interpolation for Smooth Marker Animation
     function interpolatePath(path, t) {
       if (!path || path.length === 0) return [584, 214];
       if (path.length === 1 || t <= 0) return path[0];
@@ -1972,7 +1944,7 @@
       });
     });
 
-    // Top Navigation Filtering
+    // Top Navigation Bar Filtering
     document.querySelectorAll(".nav-pill").forEach(pill => {
       pill.addEventListener("click", () => {
         document.querySelectorAll(".nav-pill").forEach(p => p.classList.remove("active"));
@@ -2063,7 +2035,7 @@
     });
 
     // LocalStorage Checklist
-    const STORAGE_KEY = "prague_nye_2026_checklist_v1";
+    const STORAGE_KEY = "prague_nye2026_checklist_v1";
     function renderChecklist() {
       let saved = {};
       try {
@@ -2109,8 +2081,8 @@
     const TRIP_CITIES = [
       { slug: "munich", name: "Munich", live: true },
       { slug: "salzburg", name: "Salzburg", live: true },
-      { slug: "vienna", name: "Vienna", live: false },
-      { slug: "budapest", name: "Budapest", live: false },
+      { slug: "vienna", name: "Vienna", live: true },
+      { slug: "budapest", name: "Budapest", live: true },
       { slug: "prague", name: "Prague", live: true }
     ];
     const CURRENT_CITY = "prague";
