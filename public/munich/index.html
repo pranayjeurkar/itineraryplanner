@@ -489,10 +489,8 @@
     }
 
     .live-hud {
-      position: absolute;
-      bottom: 12px;
-      left: 12px;
-      right: 12px;
+      margin: 12px;
+      margin-top: 0;
       background: rgba(15, 23, 42, 0.93);
       color: #ffffff;
       padding: 10px 14px;
@@ -1118,14 +1116,14 @@
                 </g>
               </g>
             </svg>
+          </div>
 
-            <div class="live-hud">
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <span class="hud-badge" id="hud-mode" style="background:#16a34a;">S-Bahn S1 / S8</span>
-                <strong id="hud-title">09:00 AM: MUC Airport Terminal 1 &rarr; Donnersbergerbrücke</strong>
-              </div>
-              <span id="hud-duration" style="color:#fde68a;font-weight:700;">~41 mins</span>
+          <div class="live-hud">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="hud-badge" id="hud-mode" style="background:#16a34a;">S-Bahn S1 / S8</span>
+              <strong id="hud-title">09:00 AM: MUC Airport Terminal 1 &rarr; Donnersbergerbrücke</strong>
             </div>
+            <span id="hud-duration" style="color:#fde68a;font-weight:700;">~41 mins</span>
           </div>
 
           <div class="animator-controls">

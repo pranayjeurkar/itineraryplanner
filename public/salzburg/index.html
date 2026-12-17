@@ -488,10 +488,8 @@
     }
 
     .live-hud {
-      position: absolute;
-      bottom: 12px;
-      left: 12px;
-      right: 12px;
+      margin: 12px;
+      margin-top: 0;
       background: rgba(15, 23, 42, 0.93);
       color: #ffffff;
       padding: 10px 14px;
@@ -1129,14 +1127,14 @@
                 </g>
               </g>
             </svg>
+          </div>
 
-            <div class="live-hud">
-              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-                <span class="hud-badge" id="hud-mode" style="background:#16a34a;">BRB RE 5</span>
-                <strong id="hud-title">09:55 – 11:46: Direct BRB RE 5 Train from Munich Hbf to Salzburg Hbf</strong>
-              </div>
-              <span id="hud-duration" style="color:#fde68a;font-weight:700;">1h 51m</span>
+          <div class="live-hud">
+            <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+              <span class="hud-badge" id="hud-mode" style="background:#16a34a;">BRB RE 5</span>
+              <strong id="hud-title">09:55 – 11:46: Direct BRB RE 5 Train from Munich Hbf to Salzburg Hbf</strong>
             </div>
+            <span id="hud-duration" style="color:#fde68a;font-weight:700;">1h 51m</span>
           </div>
 
           <div class="animator-controls">
