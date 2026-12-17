@@ -940,8 +940,8 @@
     <div class="city-strip" role="navigation" aria-label="Trip cities">
       <button type="button" class="city-arrow" id="city-prev" title="Previous city" aria-label="Previous city">&lsaquo;</button>
       <div class="city-tabs" id="city-tabs">
-        <a class="city-tab" href="/itineraryplanner/munich/"><span class="city-num">1</span>Munich</a>
-        <a class="city-tab active" href="/itineraryplanner/salzburg/" aria-current="page"><span class="city-num">2</span>Salzburg</a>
+        <a class="city-tab" href="../munich/"><span class="city-num">1</span>Munich</a>
+        <a class="city-tab active" href="./" aria-current="page"><span class="city-num">2</span>Salzburg</a>
         <a class="city-tab soon" aria-disabled="true" tabindex="-1"><span class="city-num">3</span>Vienna</a>
         <a class="city-tab soon" aria-disabled="true" tabindex="-1"><span class="city-num">4</span>Budapest</a>
         <a class="city-tab soon" aria-disabled="true" tabindex="-1"><span class="city-num">5</span>Prague</a>
@@ -1933,7 +1933,7 @@
       { slug: "prague", name: "Prague", live: false }
     ];
     const CURRENT_CITY = "salzburg";
-    const TRIP_BASE = "/itineraryplanner/";
+    const TRIP_BASE = "../";
 
     const liveCities = TRIP_CITIES.filter(c => c.live);
     const currentIdx = liveCities.findIndex(c => c.slug === CURRENT_CITY);
